@@ -1049,6 +1049,7 @@ VIEWS.map = d => {
   g += plots.map(s => `<text class="ml" x="${s.cx}" y="${s.cy}"${up(s.cx, s.cy)} style="font-size:${fs(s)}px">${esc(s.no)}</text>` + ((d.plots[s.no] || {}).pp ? `<circle cx="${s.cx + s.w / 2 - 3}" cy="${s.cy - s.h / 2 + 3}" r="1.8" fill="#dc2626" stroke="#fff" stroke-width=".5" pointer-events="none"/>` : '')).join('');
   g += d.shapes.filter(s => s.kind === 'park' || s.kind === 'commercial').map(s => `<text class="ml" x="${s.cx}" y="${s.cy}"${up(s.cx, s.cy)} style="font-size:${s.kind === 'park' ? 7 : 5}px;fill:#64748b">${esc(s.no === 'PARK' ? t('map.park') : s.no)}</text>`).join('');
   g += unk.map(s => `<text class="mql" x="${s.cx}" y="${s.cy}"${up(s.cx, s.cy)}>?</text>`).join('');
+  if (d.watermark) { const v = d.view, cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2; g += `<text class="mctx-n" x="${cx}" y="${cy}"${up(cx, cy)} style="font-size:${Math.round(Math.min(v[2], v[3]) * .14)}px" pointer-events="none">${esc(d.watermark)}</text>`; }
   g += d.texts.map(x => `<text class="mst" transform="translate(${x.x} ${x.y}) rotate(${(x.r ? -90 : 0) + A})">${esc(x.t)}</text>`).join('');
   const proc = MAP_HALF.reduce((a, x) => a + cnt(x), 0), soldAll = cnt('sold') + proc + cnt('registered');
   const tot = plots.filter(p => d.plots[p.no]).length || 1, bs = mapBtnStyle();
@@ -1113,7 +1114,7 @@ VIEWS.map = d => {
     <span class="mgrp"><button class="mctl" onclick="mapZoom(.7)" title="Zoom in">+</button><button class="mctl" onclick="mapZoom(1.4)" title="Zoom out">−</button><button class="mctl" onclick="mapFit()" title="${t('map.fit')}">⤢ <span class="mlbl">${t('map.fit')}</span></button></span>
     <span class="mgrp"><button class="mctl" aria-pressed="${!R}" onclick="mapRotate(0)" title="${t('map.portrait')}">▯ <span class="mlbl">${t('map.portrait')}</span></button><button class="mctl" aria-pressed="${R}" onclick="mapRotate(90)" title="${t('map.landscape')}">▭ <span class="mlbl">${t('map.landscape')}</span></button><button class="mctl" onclick="mapTurn(90)" title="${t('map.rot_left')}">⟲</button><button class="mctl" onclick="mapTurn(-90)" title="${t('map.rot_right')}">⟳</button></span>${d.ctx ? `<button class="mctl" aria-pressed="${mapAll()}" onclick="mapToggleAll()" title="${t('map.area_all_t')}">🗺 <span class="mlbl">${t('map.area_all')}</span></button>` : ''}</div></div>
   </div></div>
-  <div id="map-box" class="card p-0${mapBgDark() ? ' mdark' : ''}" style="background:${mapBg()}"><svg id="map-svg"><g${A ? ` transform="rotate(${-A})"` : ''}>${g}</g></svg>${d.watermark ? `<div class="map-wm">${esc(d.watermark)}</div>` : ''}<div id="map-tip"></div></div>`;
+  <div id="map-box" class="card p-0${mapBgDark() ? ' mdark' : ''}" style="background:${mapBg()}"><svg id="map-svg"><g${A ? ` transform="rotate(${-A})"` : ''}>${g}</g></svg><div id="map-tip"></div></div>`;
 };
 function mapDim() {
   const fs = mapFList(), ok = v => !fs.length || fs.includes(v) || (fs.includes('sold') && (MAP_HALF.includes(v) || v === 'registered')), inSt = no => !S.mapSt || String(no).split('.')[0] === S.mapSt, inP = no => !S.mapPer || S.mapPer.nos.includes(no), inSz = no => !S.mapSz || String((S.data.plots[no] || {}).size) === S.mapSz;

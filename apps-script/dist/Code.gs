@@ -1677,6 +1677,7 @@ var Views = (function () {
       unread: unread,
       theme: setting('theme', ''),
       perms: Auth.myPerms(u),
+      app_url: webAppUrl(),
     };
   }
 

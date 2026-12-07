@@ -1170,7 +1170,7 @@ const mapAll = () => !!(S.mapAll && S.data && S.data.ctx);
 function mapToggleAll() { S.mapAll = !S.mapAll; S.mapVB = null; render(); }
 /** Neighbouring society, road and bridge, drawn faintly (no clicks). */
 function mapCtxSvg(d) {
-  const c = d.ctx, b = c.bbox, v = d.view, x0 = Math.min(b[0], v[0]) - 60, x1 = Math.max(b[2], v[0] + v[2]) + 60, [jx, jy] = c.join.from, [, ty] = c.join.to, ry = jy + 8, rh = Math.max(12, ty - jy - 16);
+  const c = d.ctx, b = c.bbox, v = d.view, x0 = Math.min(b[0], v[0]) - 60, x1 = Math.max(b[2], v[0] + v[2]) + 60, [jx, fy] = c.join.from, [, toy] = c.join.to, jy = Math.min(fy, toy), ty = Math.max(fy, toy), ry = jy + 8, rh = Math.max(12, ty - jy - 16);
   const lbl = (x, y, txt, sz, cls) => `<text class="${cls}" x="${x}" y="${y}"${mapUp(x, y)} style="font-size:${sz}px">${esc(txt)}</text>`;
   let g = `<g class="mctx" pointer-events="none">`;
   g += c.parks.map(p => `<path d="${p}" fill="#e3f1dd"/>`).join('');
@@ -1185,7 +1185,7 @@ function mapCtxSvg(d) {
 function mapUp(x, y) { const a = mapAng(); return a ? ` transform="rotate(${a} ${x} ${y})"` : ''; }
 function mapPt(x, y) { const a = mapAng(); return a === 90 ? [y, -x] : a === 180 ? [-x, -y] : a === 270 ? [-y, x] : [x, y]; }
 function mapScr(s) { const [cx, cy] = mapPt(s.cx, s.cy), r = mapRot(); return { cx, cy, w: r ? s.h : s.w, h: r ? s.w : s.h }; }
-function mapFit() { const box = document.getElementById('map-box'); if (!box) return; const v0 = mapAll() ? (b => { const v = S.data.view, x = Math.min(b[0], v[0]) - 20, y = b[1] - 20; return [x, y, Math.max(b[2], v[0] + v[2]) + 20 - x, v[1] + v[3] - y]; })(S.data.ctx.bbox) : S.data.view, pc = [mapPt(v0[0], v0[1]), mapPt(v0[0] + v0[2], v0[1] + v0[3])], v = [Math.min(pc[0][0], pc[1][0]), Math.min(pc[0][1], pc[1][1]), Math.abs(pc[0][0] - pc[1][0]), Math.abs(pc[0][1] - pc[1][1])], a = box.clientWidth / box.clientHeight, va = v[2] / v[3];
+function mapFit() { const box = document.getElementById('map-box'); if (!box) return; const v0 = mapAll() ? (b => { const v = S.data.view, x = Math.min(b[0], v[0]) - 20, y = Math.min(b[1], v[1]) - 20; return [x, y, Math.max(b[2], v[0] + v[2]) + 20 - x, Math.max(b[3], v[1] + v[3]) + 20 - y]; })(S.data.ctx.bbox) : S.data.view, pc = [mapPt(v0[0], v0[1]), mapPt(v0[0] + v0[2], v0[1] + v0[3])], v = [Math.min(pc[0][0], pc[1][0]), Math.min(pc[0][1], pc[1][1]), Math.abs(pc[0][0] - pc[1][0]), Math.abs(pc[0][1] - pc[1][1])], a = box.clientWidth / box.clientHeight, va = v[2] / v[3];
   S.mapVB = va > a ? [v[0], v[1] - (v[2] / a - v[3]) / 2, v[2], v[2] / a] : [v[0] - (v[3] * a - v[2]) / 2, v[1], v[3] * a, v[3]]; mapSetVB(); }
 function mapZoom(f, cx, cy) { const box = document.getElementById('map-box'), r = box.getBoundingClientRect(), v = S.mapVB; cx = cx === undefined ? r.width / 2 : cx; cy = cy === undefined ? r.height / 2 : cy;
   const px = v[0] + v[2] * cx / r.width, py = v[1] + v[3] * cy / r.height, w = Math.min(4000, Math.max(40, v[2] * f)), k = w / v[2];

@@ -1098,7 +1098,6 @@ VIEWS.map = d => {
     .ml{font-weight:600;fill:#0f172a;text-anchor:middle;dominant-baseline:central;pointer-events:none}.mst{font-size:4.6px;fill:#64748b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .mq{fill:#fee2e2;stroke:#ef4444;stroke-width:1;stroke-dasharray:2.5 1.5;cursor:pointer}.mql{font-size:7px;font-weight:700;fill:#ef4444;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     #map-tip{position:absolute;display:none;pointer-events:none;background:#0f172a;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-125%);z-index:3}</style>
-  <div class="flex flex-wrap items-center gap-3 mb-3"><h1 class="text-xl font-semibold">${t('map.title')}</h1>${projTag()}</div>
   <div class="mtb" data-bs="${bs}"><div class="mchips">${chipsHtml}</div><div class="mctls">
     <select id="map-st" class="mctl num" onchange="mapStreet(this.value)" aria-label="${t('map.street')}"><option value="">${t('map.all_streets')}</option>${[...new Set(plots.map(p => String(p.no).split('.')[0]))].sort((a, b) => a - b).map(x => `<option value="${esc(x)}" ${S.mapSt === x ? 'selected' : ''}>${t('map.street')} ${esc(x)}</option>`).join('')}</select>
     <select id="map-sz" class="mctl num" onchange="mapSize(this.value)" aria-label="${t('map.size')}"><option value="">${t('map.all_sizes')}</option>${mapSizes(plots, d).map(([z, n]) => `<option value="${esc(z)}" ${S.mapSz === z ? 'selected' : ''}>${esc(z)} ${t('area.marla')} (${n})</option>`).join('')}</select>

@@ -2616,6 +2616,7 @@ var SiteMap = (function () {
       view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see, watermark: str(setting('map_watermark', 'Royal City')) === '-' ? '' : setting('map_watermark', 'Royal City'),
       shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note }; }),
       plots: byNo,
+      north: num(setting('map_north', '135')), // compass: north's bearing on the drawing, clockwise from the top (RG2 PDF: N points bottom-right)
       ctx: typeof MapContext !== 'undefined' ? MapContext.forProject(projectId) : null,
     };
   }

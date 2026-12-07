@@ -126,6 +126,7 @@ function confirmDecision(ref, decision, token) {
 function api(token, action, payload) {
   try {
     if (action === 'login') return { ok: true, data: Auth.login(payload.email, payload.password) };
+    if (action === 'tabLogin') return { ok: true, data: Auth.tabLogin(payload && payload.code) };
     var user = Auth.userFromToken(token);
     var handler = API[action];
     if (!handler) fail('err.unknown_action');
@@ -170,6 +171,7 @@ function include(name) { return HtmlService.createHtmlOutputFromFile(name).getCo
 /** Action table. write:true runs under the script lock. */
 var API = {
   logout: { fn: function (u) { Auth.logout(u); return true; } },
+  tabCode: { fn: function (u) { return Auth.tabCode(u); } },
   me: { fn: function (u) { return Auth.publicUser(u); } },
   setLocale: { write: true, fn: function (u, p) { Db.update('Users', u.id, { locale: p.locale === 'ur' ? 'ur' : 'en' }); return true; } },
   changePassword: { write: true, fn: function (u, p) { return Auth.changePassword(u, p.current, p.password); } },

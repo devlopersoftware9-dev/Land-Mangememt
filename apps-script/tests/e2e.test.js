@@ -363,6 +363,14 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   ok(denied, 'backup: only admin can send');
 }
 
+// ---------------- new browser tab: one-use code swaps for the same session
+{
+  const code = api(acc, 'tabCode', {});
+  const r = ctx.api(null, 'tabLogin', { code }); ok(r.ok && r.data.token === acc && r.data.user.role === 'accounts', 'new tab: code logs in with the same session');
+  ok(!ctx.api(null, 'tabLogin', { code }).ok, 'new tab: code works only once');
+  ok(!ctx.api(null, 'tabLogin', { code: 'nope' }).ok && !ctx.api(null, 'tabCode', {}).ok, 'new tab: bad code / no login refused');
+}
+
 // ---------------- society map + privacy permissions
 {
   const seed = JSON.parse(fs.readFileSync(path.join(dir, 'tests/fixtures/rg2_map.json'), 'utf8'));

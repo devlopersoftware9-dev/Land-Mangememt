@@ -30,6 +30,20 @@ var Auth = (function () {
 
   function logout(u) { CacheService.getScriptCache().remove('s_' + u._token); }
 
+  /** New browser tab: a one-use code (2 min) that the new tab swaps for the same session. */
+  function tabCode(u) {
+    var code = randomToken();
+    CacheService.getScriptCache().put('t_' + code, u._token, 120);
+    return code;
+  }
+  function tabLogin(code) {
+    var c = CacheService.getScriptCache(), tok = code && c.get('t_' + str(code));
+    if (!tok) fail('err.session');
+    c.remove('t_' + str(code));
+    var u = userFromToken(tok);
+    return { token: tok, user: publicUser(u) };
+  }
+
   function hasRole(u, role) { return u.role === 'admin' || u.role === role; }
 
   /** require(user, 'accounts', 'registry_officer') – admin always passes. */
@@ -90,7 +104,7 @@ var Auth = (function () {
 
   return {
     login: login, userFromToken: userFromToken, logout: logout, hasRole: hasRole, require: require,
-    permMap: permMap, allowed: allowed, need: need, myPerms: myPerms,
+    tabCode: tabCode, tabLogin: tabLogin, permMap: permMap, allowed: allowed, need: need, myPerms: myPerms,
     publicUser: publicUser, setPassword: setPassword, changePassword: changePassword, saveUser: saveUser,
   };
 })();

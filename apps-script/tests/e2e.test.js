@@ -59,7 +59,7 @@ const ctx = {
   HtmlService: {},
 };
 vm.createContext(ctx);
-for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs']) {
+for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'SiteMap.gs']) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 }
 
@@ -363,6 +363,29 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   ok(denied, 'backup: only admin can send');
 }
 
+// ---------------- society map + privacy permissions
+{
+  const seed = JSON.parse(fs.readFileSync(path.join(dir, 'tests/fixtures/rg2_map.json'), 'utf8'));
+  const r1 = ctx.SiteMap.importSeed(seed, 'RG2'); ok(r1.added === seed.items.length, 'map: shapes imported (' + r1.added + ')');
+  ok(ctx.SiteMap.importSeed(seed, 'RG2').kept === seed.items.length, 'map: import runs only once');
+  const all = { map: ['accounts', 'land_management', 'registry_officer', 'viewer'], see_name: ['accounts', 'land_management'], see_phone: ['accounts'], see_cnic: ['accounts'], see_amount: ['accounts'] };
+  const keep = ctx.Auth.permMap(); api(admin, 'savePermissions', { map: Object.assign({}, keep, all) });
+  const ma = api(admin, 'mapView', { project_id: pid }), sold = Object.keys(ma.plots).find(k => ma.plots[k].cust);
+  ok(ma.shapes.length === seed.items.length && ma.base.length > 1000 && sold, 'map: admin gets shapes, drawing and a sold plot ' + sold);
+  ok(ma.plots[sold].cust.name && ma.plots[sold].cust.phone !== undefined && ma.see.phone && ma.see.cnic, 'map: admin sees name / phone / cnic');
+  const mc = api(acc, 'mapView', { project_id: pid }); ok(mc.plots[sold].cust.name && mc.see.phone, 'map: accounts sees name + phone');
+  const ml = api(lm, 'mapView', { project_id: pid });
+  ok(ml.plots[sold].cust.name && ml.plots[sold].cust.phone === '' && ml.plots[sold].cust.cnic === '' && !ml.see.phone, 'map: land mgmt sees name, phone + cnic hidden');
+  const gl = api(lm, 'plotGrid', { project_id: pid }).rows.find(r => r.customer);
+  ok(gl && gl.phone === '' && gl.cnic === '', 'privacy: plots grid hides phone / cnic too');
+  api(admin, 'savePermissions', { map: Object.assign({}, keep, all, { see_name: ['accounts'] }) });
+  const gl2 = api(lm, 'plotGrid', { project_id: pid }).rows.find(r => r.customer);
+  ok(gl2.customer === '•••' && api(lm, 'mapView', { project_id: pid }).plots[sold].cust.name === '', 'privacy: name hidden when not allowed');
+  api(admin, 'savePermissions', { map: Object.assign({}, keep, all, { map: [] }) });
+  ok(!apiErr(lm, 'mapView', { project_id: pid }).ok, 'map: page blocked without the map permission');
+  api(admin, 'savePermissions', { map: Object.assign({}, keep, all) });
+}
+
 // ---------------- render every screen with real data (EN + UR)
 {
   const ui = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },
@@ -375,7 +398,7 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
     dashboard: api(admin, 'dashboard', { project_id: pid }), plots: api(admin, 'plots', { project_id: pid }), plot: api(admin, 'plot', { id: plot.id }),
     registry: api(admin, 'registryList', { project_id: pid }), case: api(admin, 'registryCase', { id: caseId }), approvals: api(admin, 'approvals', { project_id: pid }),
     approval: api(admin, 'approval', { id: cs.approvals[0].id }), customers: api(admin, 'customers', {}), customer: api(admin, 'customer', { id: c1 }),
-    land: api(admin, 'land', { project_id: pid }), settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
+    land: api(admin, 'land', { project_id: pid }), map: api(admin, 'mapView', { project_id: pid }), settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
   };
   for (const lang of ['en', 'ur']) {
     ui.S.lang = lang;

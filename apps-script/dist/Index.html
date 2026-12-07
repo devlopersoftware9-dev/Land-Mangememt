@@ -165,13 +165,14 @@ setTimeout(function () { var a = document.getElementById('app'); if (a && !a.inn
 // ===================================================================== i18n
 const I18N = {
 en: {
-  perm: { sell: 'Sell plot (Sold tick)', payment_clear: 'Payment Clear tick', fard_demand: 'Fard demand', cancel_sale: 'Cancel sale', repurchase: 'Repurchase (wapas liya)',
+  perm: { map: 'See the society map', see_name: 'See customer name', see_phone: 'See customer phone no.', see_cnic: 'See customer CNIC', see_amount: 'See pending amount (Rs)', sell: 'Sell plot (Sold tick)', payment_clear: 'Payment Clear tick', fard_demand: 'Fard demand', cancel_sale: 'Cancel sale', repurchase: 'Repurchase (wapas liya)',
     transfer: 'Transfer to another customer', construction: 'Construction status', edit_plot: 'Edit plot details (size, E/W)', customers: 'Add / edit customers',
     land: 'Land purchase, intiqals, parcels', send_approval: 'Send Fard approval email', verify_approval: 'Check & Verify director reply', fard_jari: 'Select intiqal + Fard Jari',
     fard_received: 'Fard received', hand_over_fard: 'Hand over fard (Raasta A)', client_registry: 'Record client registry (Raasta A)', expense: 'Registry expense sheet + email',
     expense_paid: 'Expense Paid tick', registry_done: 'Registry done', record_in_office: 'Record registry in office', hand_over: 'Hand over registry', cancel_case: 'Cancel registry file' },
   qc: { show_all: 'Show all {n} with full status', format: 'Format', format_setting: 'Status check format', f_A: 'A · Timeline', f_B: 'B · List', f_C: 'C · Tiles', f_D: 'D · Badges', location: 'Location', go: 'Check', ph: 'Plot no / CNIC / name', title: 'Status check', none: 'Nothing found. Write the plot no (e.g. 21.10), CNIC, phone or name.', no_customer: 'Not sold – with the company', sold: 'Sold', unsold: 'Not sold (available)', paid: 'Payment clear', unpaid: 'Payment not clear', reg_process: 'Registry in process', registered: 'Registered', not_registered: 'Registry not done', open_plot: 'Open plot', open_file: 'Open registry file' },
   ab: { backup_title: 'Automatic e-mail backup', backup_help: 'Every day at the times below, all data is exported to one Excel file and e-mailed. Passwords are not included.', backup_on: 'On', backup_off: 'Off', backup_emails: 'Send to (e-mails, comma separated)', backup_emails_ph: 'Empty = app owner', backup_time1: 'First time', backup_time2: 'Second time', backup_now: 'Send backup now', backup_sent: 'Backup e-mailed to {to}', backup_last: 'Last backup', backup_never: 'No backup sent yet', backup_next: 'Daily at', backup_failed: 'Last backup failed' },
+  map: { title: 'Society map', search: 'Plot no.', fit: 'Fit', empty: 'Map is not set up for this scheme yet.', click: 'Click / tap a plot to see its detail.', unknown: 'Not clear on the map', unknown_help: 'These pieces have no number on the map – tell the admin what they are.', not_on_map: 'In the app but not found on the map', guess: 'Number guessed', customer: 'Customer', buyer: 'Demand / file in the name of', registered_to: 'Registered to', phone: 'Phone', cnic: 'CNIC', call: 'Call', whatsapp: 'WhatsApp', file: 'Registry file', step: 'Step', demand_date: 'Demand date', pending: 'Payment pending', reg_no: 'Registry no.', sold_on: 'Sold on', size: 'Size', open_plot: 'Open plot', open_file: 'Open file', hidden: 'hidden (no permission)', partial: 'Partial registry', reg_of: '{reg} of {total} marla registered, {pend} pending', commercial: 'Commercial', park: 'Park', street: 'Street' },
   x: { excel_help: 'Download this list as Excel (Plots, or Registry files on the Registry page)', excel: 'Excel', preparing: 'Preparing Excel…', data_title: 'Excel import / backup', import_help: 'Choose what to import, download its template, fill one row per record and upload. Existing records are matched (plot no, CNIC, intiqal no, name) and updated; new ones are added. Each row shows its result.', template: 'Download template', upload: 'Upload filled Excel', confirm: 'Import {n} rows into {kind}?', wrong_template: 'Column headings do not match the template.', backup: 'Full backup (Excel)', backup_help: 'Downloads every table (plots, customers, registries, land, history…) in one Excel file. Keep it safe; passwords are not included.', kind_registries: 'Old registries', kind_plots: 'Plots (details + old sales)', kind_customers: 'Customers', kind_intiqals: 'Intiqals', kind_purchases: 'Land purchases', kind_parcels: 'Roads / parks / masjid…', working: 'Importing… please wait', done: '{ok} imported, {bad} with errors' },
   g: { pending: 'Payment pending', pending_title: 'Payment not cleared yet', pending_help: 'Proceed with registry on director approval. The pending amount will be shown in the fard approval email.', pending_tick: 'Payment is pending – proceed with director approval', pending_amount: 'Pending amount (Rs.)', pending_remarks: 'Remarks (e.g. balance by 30 Dec)', pending_click: 'Payment pending – click when full payment is received', pending_plot: 'Registry is in process with director approval, but payment is still pending. Tick Payment Clear when the full payment is received.', pending_case: 'Payment pending: Rs. {amount}/- – registry proceeding with director approval.', pending_cleared: 'Payment of Rs. {amount}/- was pending at demand – now cleared.', sold: 'Sold', payment: 'Payment Clear', fard: 'Fard Demand', registry: 'Registry', clear_filters: 'Clear filters', selected: '{n} selected',
     sell_selected: 'Sell {n} to one customer', pay_selected: 'Payment Clear ({n})', clear_sel: 'Clear selection', search_customer: 'Search customer (name, CNIC, phone)',
@@ -183,7 +184,7 @@ en: {
   app: 'Land Management', login: 'Login', logout: 'Logout', email: 'Email', password: 'Password', save: 'Save', saved: 'Saved.', edit: 'Edit', delete: 'Delete', deleted: 'Deleted.',
   filter: 'Filter', all: 'All', nothing: 'Nothing here.', date: 'Date', notes: 'Notes', reason: 'Reason', by: 'By', now: 'now',
   company: 'Company', plot: 'Plot', loading: 'Loading…', are_you_sure: 'Are you sure?', read_only: 'You can only view this.',
-  nav: { dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
+  nav: { map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
   dash: { to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
   area: { no_purchase: 'Land purchase is not entered yet (Land → Add land purchase), so total and unallocated cannot be shown.', total: 'Total land purchased', non: 'Non-saleable', sale: 'Saleable (plots)', unalloc: 'Not yet allocated', kanal: 'Kanal', marla: 'Marla', sqft: 'Sq ft' },
   p: { search: 'Plot no, customer, CNIC', street: 'Street', size: 'Size', category: 'Category', status: 'Status', customer: 'Customer',
@@ -226,7 +227,7 @@ en: {
     how_confirmed: 'How was it confirmed? (e.g. phone call 21-11-2026 3pm)', open: 'Open & Check', inbound: 'Emails received' },
   s: { edit_rates: 'Change rates', cancel_edit: 'Cancel', show_all: 'Show all ({n} lines with 0 hidden)', hide_zero: 'Hide 0 lines',
     calc_amount: 'Total amount (Maliyat) Rs', perms: 'Permissions (who can do what)', perms_help: 'Tick which role may use each checkbox / button. Admin can always do everything.', action: 'Action',
-    group_plots: 'Plots', group_land: 'Land', group_registry: 'Registry',
+    group_plots: 'Plots', group_land: 'Land', group_registry: 'Registry', group_privacy: 'Map and customer info (who sees what)',
     param_base: 'Base Rs', param_upto: 'Upto Rs', param_step: '+ Rs', param_per: 'per Rs', param_free_upto_marla: 'Free upto (marla)',
     rates: 'Registry rates', rates_help: 'Change after a budget. Saved expenses keep their old amounts.', filer_rate: 'Rate / Filer', nf_rate: 'Non-filer',
     fixed: 'Fixed (Rs)', params: 'Rules', default_on: 'Ticked', active: 'Active', approval: 'Approval email', director_email: 'Director email',
@@ -258,13 +259,14 @@ en: {
     history_locked: 'History cannot be edited.', setup_missing: 'Run Setup from the sheet menu first.', unknown_action: 'Unknown action.' },
 },
 ur: {
-  perm: { sell: 'پلاٹ فروخت (Sold ٹک)', payment_clear: 'پیمنٹ کلیئر ٹک', fard_demand: 'فرد ڈیمانڈ', cancel_sale: 'سیل منسوخ', repurchase: 'واپس خریدیں',
+  perm: { map: 'سوسائٹی کا نقشہ دیکھ سکے', see_name: 'کسٹمر کا نام دیکھ سکے', see_phone: 'کسٹمر کا فون نمبر دیکھ سکے', see_cnic: 'کسٹمر کا شناختی کارڈ دیکھ سکے', see_amount: 'باقی رقم دیکھ سکے', sell: 'پلاٹ فروخت (Sold ٹک)', payment_clear: 'پیمنٹ کلیئر ٹک', fard_demand: 'فرد ڈیمانڈ', cancel_sale: 'سیل منسوخ', repurchase: 'واپس خریدیں',
     transfer: 'دوسرے کسٹمر کو منتقلی', construction: 'تعمیر کا اسٹیٹس', edit_plot: 'پلاٹ کی تفصیل (سائز، رخ)', customers: 'کسٹمر شامل / تبدیل',
     land: 'زمین، انتقالات، رقبے', send_approval: 'فرد منظوری کی ای میل', verify_approval: 'ڈائریکٹر کے جواب کی تصدیق', fard_jari: 'انتقال منتخب + فرد جاری',
     fard_received: 'فرد وصول', hand_over_fard: 'فرد حوالے (راستہ A)', client_registry: 'کلائنٹ کی رجسٹری درج (راستہ A)', expense: 'رجسٹری اخراجات + ای میل',
     expense_paid: 'اخراجات ادا ٹک', registry_done: 'رجسٹری ہو گئی', record_in_office: 'رجسٹری دفتر میں درج', hand_over: 'رجسٹری حوالے', cancel_case: 'رجسٹری فائل منسوخ' },
   qc: { show_all: 'تمام {n} مکمل اسٹیٹس کے ساتھ دیکھیں', format: 'فارمیٹ', format_setting: 'اسٹیٹس چیک کا فارمیٹ', f_A: 'A · ٹائم لائن', f_B: 'B · فہرست', f_C: 'C · خانے', f_D: 'D · بیجز', location: 'جگہ', go: 'چیک کریں', ph: 'پلاٹ نمبر / شناختی کارڈ / نام', title: 'اسٹیٹس چیک', none: 'کچھ نہیں ملا۔ پلاٹ نمبر (مثلاً 21.10)، شناختی کارڈ، فون یا نام لکھیں۔', no_customer: 'فروخت نہیں ہوا – کمپنی کے پاس', sold: 'فروخت ہو چکا', unsold: 'فروخت نہیں ہوا (دستیاب)', paid: 'پیمنٹ کلیئر', unpaid: 'پیمنٹ کلیئر نہیں', reg_process: 'رجسٹری جاری', registered: 'رجسٹری ہو چکی', not_registered: 'رجسٹری نہیں ہوئی', open_plot: 'پلاٹ کھولیں', open_file: 'رجسٹری فائل کھولیں' },
   ab: { backup_title: 'خودکار ای میل بیک اپ', backup_help: 'روزانہ نیچے دیے گئے وقت پر سارا ڈیٹا ایک ایکسل فائل میں ای میل ہو جائے گا۔ پاس ورڈ شامل نہیں ہوتے۔', backup_on: 'آن', backup_off: 'بند', backup_emails: 'کس کو بھیجیں (ای میلز، کاما سے الگ)', backup_emails_ph: 'خالی = ایپ کا مالک', backup_time1: 'پہلا وقت', backup_time2: 'دوسرا وقت', backup_now: 'ابھی بیک اپ بھیجیں', backup_sent: 'بیک اپ {to} کو ای میل ہو گیا', backup_last: 'آخری بیک اپ', backup_never: 'ابھی کوئی بیک اپ نہیں گیا', backup_next: 'روزانہ', backup_failed: 'آخری بیک اپ ناکام' },
+  map: { title: 'سوسائٹی کا نقشہ', search: 'پلاٹ نمبر', fit: 'پورا', empty: 'اس اسکیم کا نقشہ ابھی سیٹ نہیں ہوا۔', click: 'تفصیل کے لیے پلاٹ پر کلک کریں۔', unknown: 'نقشے پر واضح نہیں', unknown_help: 'ان حصوں کا نقشے پر نمبر نہیں – ایڈمن کو بتائیں یہ کیا ہیں۔', not_on_map: 'ایپ میں ہیں مگر نقشے پر نہیں ملے', guess: 'نمبر کا اندازہ', customer: 'کسٹمر', buyer: 'ڈیمانڈ / فائل کس کے نام', registered_to: 'رجسٹری کس کے نام', phone: 'فون', cnic: 'شناختی کارڈ', call: 'کال', whatsapp: 'واٹس ایپ', file: 'رجسٹری فائل', step: 'مرحلہ', demand_date: 'ڈیمانڈ کی تاریخ', pending: 'پیمنٹ باقی', reg_no: 'رجسٹری نمبر', sold_on: 'فروخت کی تاریخ', size: 'سائز', open_plot: 'پلاٹ کھولیں', open_file: 'فائل کھولیں', hidden: 'چھپا ہوا (اجازت نہیں)', partial: 'جزوی رجسٹری', reg_of: '{total} میں سے {reg} مرلہ رجسٹری، {pend} باقی', commercial: 'کمرشل', park: 'پارک', street: 'گلی' },
   x: { excel_help: 'یہ فہرست ایکسل میں ڈاؤن لوڈ کریں', excel: 'ایکسل', preparing: 'ایکسل تیار ہو رہا ہے…', data_title: 'ایکسل امپورٹ / بیک اپ', import_help: 'منتخب کریں کیا درج کرنا ہے، اس کا ٹیمپلیٹ ڈاؤن لوڈ کریں، ہر ریکارڈ کی ایک لائن بھریں اور اپ لوڈ کریں۔ پہلے سے موجود ریکارڈ (پلاٹ نمبر، شناختی کارڈ، انتقال نمبر، نام) اپڈیٹ ہوں گے، نئے شامل ہوں گے۔', template: 'ٹیمپلیٹ ڈاؤن لوڈ', upload: 'بھری ہوئی ایکسل اپ لوڈ', confirm: '{n} لائنیں {kind} میں درج کریں؟', wrong_template: 'کالم کے نام ٹیمپلیٹ سے نہیں ملتے۔', backup: 'مکمل بیک اپ (ایکسل)', backup_help: 'تمام ڈیٹا (پلاٹس، کسٹمرز، رجسٹریاں، زمین، ہسٹری…) ایک ایکسل فائل میں۔ پاس ورڈ شامل نہیں۔', kind_registries: 'پرانی رجسٹریاں', kind_plots: 'پلاٹس (تفصیل + پرانی سیل)', kind_customers: 'کسٹمرز', kind_intiqals: 'انتقالات', kind_purchases: 'زمین کی خریداری', kind_parcels: 'سڑکیں / پارک / مسجد…', working: 'درج ہو رہی ہیں… انتظار کریں', done: '{ok} درج ہوئیں، {bad} میں غلطی' },
   g: { pending: 'پیمنٹ باقی', pending_title: 'پیمنٹ ابھی کلیئر نہیں', pending_help: 'ڈائریکٹر کی منظوری سے رجسٹری آگے چلائیں۔ باقی رقم فرد منظوری کی ای میل میں دکھائی جائے گی۔', pending_tick: 'پیمنٹ باقی ہے – ڈائریکٹر کی منظوری سے آگے چلائیں', pending_amount: 'باقی رقم (روپے)', pending_remarks: 'ریمارکس (مثلاً 30 دسمبر تک بقایا)', pending_click: 'پیمنٹ باقی – پوری پیمنٹ آنے پر کلک کریں', pending_plot: 'ڈائریکٹر کی منظوری سے رجسٹری جاری ہے، مگر پیمنٹ ابھی باقی ہے۔ پوری پیمنٹ آنے پر پیمنٹ کلیئر پر ٹک کریں۔', pending_case: 'پیمنٹ باقی: {amount} روپے – ڈائریکٹر کی منظوری سے رجسٹری جاری ہے۔', pending_cleared: 'ڈیمانڈ کے وقت {amount} روپے باقی تھے – اب کلیئر ہو گئے۔', sold: 'فروخت', payment: 'پیمنٹ کلیئر', fard: 'فرد ڈیمانڈ', registry: 'رجسٹری', clear_filters: 'فلٹر ہٹائیں', selected: '{n} منتخب',
     sell_selected: '{n} پلاٹ ایک کسٹمر کو بیچیں', pay_selected: 'پیمنٹ کلیئر ({n})', clear_sel: 'انتخاب ختم', search_customer: 'کسٹمر تلاش کریں (نام، شناختی کارڈ، فون)',
@@ -276,7 +278,7 @@ ur: {
   app: 'لینڈ مینجمنٹ', login: 'لاگ اِن', logout: 'لاگ آؤٹ', email: 'ای میل', password: 'پاس ورڈ', save: 'محفوظ کریں', saved: 'محفوظ ہو گیا۔', edit: 'ترمیم', delete: 'حذف کریں', deleted: 'حذف ہو گیا۔',
   filter: 'تلاش', all: 'سب', nothing: 'کچھ نہیں۔', date: 'تاریخ', notes: 'نوٹ', reason: 'وجہ', by: 'کس نے', now: 'اب تک',
   company: 'کمپنی', plot: 'پلاٹ', loading: 'لوڈ ہو رہا ہے…', are_you_sure: 'کیا آپ کو یقین ہے؟', read_only: 'آپ صرف دیکھ سکتے ہیں۔',
-  nav: { dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
+  nav: { map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
   dash: { to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
   area: { no_purchase: 'زمین کی خریداری ابھی درج نہیں ہوئی (زمین ← خریداری درج کریں)، اس لیے کل اور باقی رقبہ نہیں دکھایا جا سکتا۔', total: 'کل خریدی گئی زمین', non: 'ناقابلِ فروخت', sale: 'قابلِ فروخت (پلاٹس)', unalloc: 'ابھی تقسیم نہیں ہوئی', kanal: 'کنال', marla: 'مرلہ', sqft: 'مربع فٹ' },
   p: { search: 'پلاٹ نمبر، کسٹمر، شناختی کارڈ', street: 'گلی', size: 'سائز', category: 'قسم', status: 'اسٹیٹس', customer: 'کسٹمر',
@@ -319,7 +321,7 @@ ur: {
     how_confirmed: 'تصدیق کیسے ہوئی؟ (مثلاً فون کال 21-11-2026 سہ پہر 3 بجے)', open: 'کھولیں اور چیک کریں', inbound: 'موصول ای میلز' },
   s: { edit_rates: 'ریٹ تبدیل کریں', cancel_edit: 'منسوخ', show_all: 'سب دکھائیں ({n} صفر والی لائنیں چھپی ہیں)', hide_zero: 'صفر والی لائنیں چھپائیں',
     calc_amount: 'کل رقم (مالیت) روپے', perms: 'اجازتیں (کون کیا کر سکتا ہے)', perms_help: 'ہر چیک باکس / بٹن کے لیے رول پر ٹک کریں۔ ایڈمن ہمیشہ سب کر سکتا ہے۔', action: 'کام',
-    group_plots: 'پلاٹس', group_land: 'زمین', group_registry: 'رجسٹری',
+    group_plots: 'پلاٹس', group_land: 'زمین', group_registry: 'رجسٹری', group_privacy: 'نقشہ اور کسٹمر کی معلومات (کون کیا دیکھے)',
     param_base: 'بنیادی رقم', param_upto: 'تک', param_step: '+ روپے', param_per: 'فی', param_free_upto_marla: 'فری (مرلہ تک)',
     rates: 'رجسٹری ریٹس', rates_help: 'بجٹ کے بعد یہاں تبدیل کریں۔ پرانے محفوظ اخراجات اپنی رقم پر رہیں گے۔', filer_rate: 'ریٹ / فائلر', nf_rate: 'نان فائلر',
     fixed: 'مقررہ رقم', params: 'اصول', default_on: 'پہلے سے ٹک', active: 'فعال', approval: 'منظوری کی ای میل', director_email: 'ڈائریکٹر کی ای میل',
@@ -465,6 +467,7 @@ const ICONS = {
   approvals: '<path d="M4 4h16v12H5.2L4 17.2zM8 10l2.5 2.5L16 7" fill="none" stroke="currentColor" stroke-width="2"/>',
   customers: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/>',
   land: '<path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2"/>',
+  map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   settings: '<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3l2-1-2-4-2 1-2-1-1-2h-4L10 5 8 6 6 5 4 9l2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="currentColor">${ICONS[k] || ''}</svg>`;
@@ -472,6 +475,7 @@ const icon = k => `<svg viewBox="0 0 24 24" fill="currentColor">${ICONS[k] || ''
 function header() {
   if (!S.user) return '';
   const links = [['#/', 'dashboard'], ['#/plots', 'plots'], ['#/registry', 'registry'], ['#/approvals', 'approvals'], ['#/customers', 'customers'], ['#/land', 'land']];
+  if (allow('map')) links.splice(2, 0, ['#/map', 'map']);
   if (can('admin')) links.push(['#/settings', 'settings']);
   const cur = S.route.split('/')[1] || '';
   const active = h => { const k = h.split('/')[1] || ''; return k === cur || (k === 'plots' && cur === 'plot') || (k === 'registry' && cur === 'case') || (k === 'approvals' && cur === 'approval') || (k === 'customers' && cur === 'customer'); };
@@ -627,7 +631,7 @@ function go(route) {
 const ROUTES = [
   [/^#\/?$/, 'dashboard'], [/^#\/plots$/, 'plots'], [/^#\/plot\/(\d+)$/, 'plot'], [/^#\/registry$/, 'registry'], [/^#\/case\/(\d+)$/, 'case'],
   [/^#\/approvals$/, 'approvals'], [/^#\/approval\/(\d+)$/, 'approval'], [/^#\/customers$/, 'customers'], [/^#\/customer\/(\d+)$/, 'customer'],
-  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'],
+  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'],
 ];
 
 // ---- Quick check: plot no or CNIC / name / phone -> full status of the plot(s)
@@ -768,6 +772,7 @@ async function load(keepScroll) {
     customers: () => call('customers', { q: (f.customers || {}).q }),
     customer: () => call('customer', { id: arg }),
     land: () => call('land', { project_id: pid }),
+    map: () => call('mapView', { project_id: pid }),
     settings: () => Promise.all([call('rates'), call('getSettings'), call('users'), call('getPermissions')]),
   };
   try {
@@ -842,6 +847,113 @@ function viewLogin() {
 }
 
 const VIEWS = {};
+
+// ---- Society map: plots coloured by live status; detail shows what the user may see
+const MAPST = ['available', 'sold', 'payment_cleared', 'registry_in_process', 'registered', 'blocked'];
+const waLink = p => { let n = String(p || '').replace(/\D/g, ''); if (n.startsWith('0')) n = '92' + n.slice(1); return ['https:', '', 'wa.me', n].join('/'); };
+function mapPerson(p, label) {
+  if (!p) return '';
+  const hid = `<span class="text-slate-400 text-xs">${t('map.hidden')}</span>`, d = S.data.see;
+  const nm = d.name ? `<b>${esc(p.name)}</b>${p.father ? ` <span class="text-slate-500">${esc(p.rel || 's/o')} ${esc(p.father)}</span>` : ''}` : hid;
+  const ph = d.phone ? (p.phone ? `<span class="num">${esc(p.phone)}</span>
+    <div class="flex gap-2 mt-1"><a class="btn bg-p text-xs" href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">📞 ${t('map.call')}</a>
+    <a class="btn text-xs" style="background:#16a34a" target="_blank" rel="noopener" href="${esc(waLink(p.phone))}">💬 ${t('map.whatsapp')}</a></div>` : '—') : hid;
+  return `<div class="mt-3"><div class="text-xs text-slate-500">${label}</div><div>${nm}</div>
+    <div class="text-sm mt-1">${t('map.phone')}: ${ph}</div>${d.cnic ? `<div class="text-sm">${t('map.cnic')}: <span class="num">${esc(p.cnic || '—')}</span></div>` : ''}</div>`;
+}
+function mapDetail(no) {
+  const d = S.data, p = d.plots[no], box = document.getElementById('map-det'); if (!box) return;
+  S.mapSel = no; document.querySelectorAll('#map-svg [data-no]').forEach(e => e.classList.toggle('hit', e.dataset.no === no));
+  if (!p) { const sh = d.shapes.find(s => s.no === no); box.innerHTML = `<div class="text-2xl font-semibold num">${esc(no)}</div><p class="text-sm text-slate-500">${esc(sh && sh.note || '')}</p>`; return; }
+  const pill = (s, c) => `<span class="inline-block rounded-full px-2.5 py-0.5 text-white text-xs font-semibold me-1" style="background:${c}">${s}</span>`;
+  let h = `<div class="flex items-baseline gap-2"><div class="text-3xl font-semibold num">${esc(no)}</div><span class="text-sm text-slate-500">${t('map.street')} ${esc(p.street)}</span></div>
+    <div class="mt-1">${pill(L('plotStatus', p.s), COLORS[p.s])}${p.pp ? pill(t('map.pending'), '#dc2626') : ''}${p.pend_m > 0 ? pill(t('map.partial'), COLORS.registered) : ''}</div>
+    <div class="text-sm mt-2">${t('map.size')}: <b class="num">${esc(p.size)}</b> ${t('area.marla')}${p.facing ? ' · ' + esc(p.facing) : ''}${p.sold_on ? ` · ${t('map.sold_on')} <span class="num">${esc(p.sold_on)}</span>` : ''}</div>`;
+  if (p.pend_m > 0) h += `<div class="text-sm">${t('map.reg_of', { reg: p.reg_m, pend: p.pend_m, total: Math.round((p.reg_m + p.pend_m) * 100) / 100 })}</div>`;
+  if (p.cust) h += mapPerson(p.cust, t('map.customer'));
+  if (p.file) {
+    h += `<div class="mt-3 p-2 rounded-lg" style="background:var(--p-soft)"><div class="text-xs text-slate-500">${t('map.file')}</div>
+      <div><b class="num">${esc(p.file.ref)}</b> · ${L('caseStatus', p.file.status)}</div>${p.file.demand_date ? `<div class="text-sm">${t('map.demand_date')}: <span class="num">${esc(p.file.demand_date)}</span></div>` : ''}
+      ${p.file.pp ? `<div class="text-sm text-red-600">${t('map.pending')}${p.file.pending !== '' ? ': Rs <b class="num">' + fmt(p.file.pending) + '</b>' : ''}</div>` : ''}
+      ${p.file.buyer && (!p.cust || p.file.buyer.name !== p.cust.name || p.file.buyer.phone !== p.cust.phone) ? mapPerson(p.file.buyer, t('map.buyer')) : ''}
+      <a class="link text-sm" onclick="go('#/case/${esc(p.file.id)}')">${t('map.open_file')} →</a></div>`;
+  }
+  if (p.reg) h += `<div class="mt-3 text-sm">${t('map.reg_no')}: <b class="num">${esc(p.reg.no || p.reg.ref)}</b>${p.reg.date ? ` · <span class="num">${esc(p.reg.date)}</span>` : ''}</div>` +
+    (p.reg.buyer && (!p.cust || p.reg.buyer.name !== p.cust.name) ? mapPerson(p.reg.buyer, t('map.registered_to')) : '');
+  h += `<div class="mt-4"><button class="btn bg-p" onclick="go('#/plot/${esc(p.id)}')">${t('map.open_plot')} →</button></div>`;
+  box.innerHTML = h;
+}
+VIEWS.map = d => {
+  if (d.empty) return `<h1 class="text-xl font-semibold mb-3">${t('map.title')} ${projTag()}</h1><div class="card text-slate-500">${t('map.empty')}</div>`;
+  const plots = d.shapes.filter(s => s.kind === 'plot'), unk = d.shapes.filter(s => s.kind === 'unknown');
+  const st = no => (d.plots[no] || {}).s, cnt = s => plots.filter(p => st(p.no) === s).length;
+  const fs = i => Math.max(2.6, Math.min(5.6, i.h * .42, (i.w - 2) / (String(i.no).length * .6))).toFixed(1);
+  const fillOf = no => { const p = d.plots[no]; if (!p) return '#e2e8f0'; return p.pend_m > 0 ? 'url(#m-hatch)' : COLORS[p.s] || '#e2e8f0'; };
+  let g = `<defs><pattern id="m-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="${COLORS.registered}"/><rect width="2" height="4" fill="${COLORS.available}"/></pattern></defs>`;
+  g += d.shapes.filter(s => s.kind === 'park').map(s => `<path d="${s.d}" fill="#d9f0d3"/>`).join('');
+  g += d.shapes.filter(s => s.kind === 'commercial').map(s => `<path class="mp" data-no="${esc(s.no)}" d="${s.d}" fill="#ffedd5" stroke="${COLORS.payment_cleared}"/>`).join('');
+  g += plots.map(s => `<path class="mp" data-no="${esc(s.no)}" data-s="${esc(st(s.no) || '')}" d="${s.d}" fill="${fillOf(s.no)}"/>`).join('');
+  g += unk.map((s, k) => `<path class="mq" data-u="${k}" d="${s.d}"/>`).join('');
+  g += `<path d="${d.base}" fill="none" stroke="#64748b" stroke-width=".6" stroke-linecap="round" pointer-events="none"/>`;
+  g += plots.map(s => `<text class="ml" x="${s.cx}" y="${s.cy}" style="font-size:${fs(s)}px">${esc(s.no)}</text>` + ((d.plots[s.no] || {}).pp ? `<circle cx="${s.cx + s.w / 2 - 3}" cy="${s.cy - s.h / 2 + 3}" r="1.8" fill="#dc2626" stroke="#fff" stroke-width=".5" pointer-events="none"/>` : '')).join('');
+  g += d.shapes.filter(s => s.kind === 'park' || s.kind === 'commercial').map(s => `<text class="ml" x="${s.cx}" y="${s.cy}" style="font-size:${s.kind === 'park' ? 7 : 5}px;fill:#64748b">${esc(s.no === 'PARK' ? t('map.park') : s.no)}</text>`).join('');
+  g += unk.map(s => `<text class="mql" x="${s.cx}" y="${s.cy}">?</text>`).join('');
+  g += d.texts.map(x => `<text class="mst" transform="translate(${x.x} ${x.y}) rotate(${x.r ? -90 : 0})">${esc(x.t)}</text>`).join('');
+  const chipsHtml = MAPST.filter(cnt).map(s => `<button type="button" class="chip-s inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm bg-white" data-ms="${s}" aria-pressed="${S.mapF === s}" onclick="mapFilter('${s}')">
+    <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${COLORS[s]}"></span>${L('plotStatus', s)}<b class="rounded-full px-2 text-white text-xs" style="background:${COLORS[s]}">${cnt(s)}</b></button>`).join('');
+  setTimeout(mapInit, 0);
+  return `<style>#map-box{position:relative;height:min(78vh,960px);overflow:hidden;touch-action:none;cursor:grab;background:#fff}
+    #map-svg{position:absolute;inset:0;width:100%;height:100%}#map-wrap{display:grid;gap:1rem}#map-side{display:flex;flex-direction:column;gap:1rem}#map-side details summary{cursor:pointer;font-weight:600}@media(min-width:1024px){#map-wrap{grid-template-columns:minmax(0,1fr) 340px}}.mp{stroke:#fff;stroke-width:.5;cursor:pointer}.mp.dim{opacity:.12}.mp.hit{stroke:#0f172a;stroke-width:1.6}
+    .ml{font-weight:600;fill:#0f172a;text-anchor:middle;dominant-baseline:central;pointer-events:none}.mst{font-size:4.6px;fill:#64748b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    .mq{fill:#fee2e2;stroke:#ef4444;stroke-width:1;stroke-dasharray:2.5 1.5;cursor:pointer}.mql{font-size:7px;font-weight:700;fill:#ef4444;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    .chip-s[aria-pressed=true]{outline:2px solid #0f172a;outline-offset:1px}#map-tip{position:absolute;display:none;pointer-events:none;background:#0f172a;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-125%);z-index:3}</style>
+  <div class="flex flex-wrap items-center gap-3 mb-3"><h1 class="text-xl font-semibold">${t('map.title')}</h1>${projTag()}</div>
+  <div class="flex flex-wrap items-center gap-2 mb-3">${chipsHtml}
+    <span class="flex-1"></span><input id="map-q" class="inp w-36 num" placeholder="${t('map.search')}" oninput="mapFind(this.value)">
+    <button class="inp w-10" onclick="mapZoom(.7)">+</button><button class="inp w-10" onclick="mapZoom(1.4)">−</button><button class="inp" onclick="mapFit()">⤢ ${t('map.fit')}</button></div>
+  <div id="map-wrap">
+    <div id="map-box" class="card p-0"><svg id="map-svg">${g}</svg><div id="map-tip"></div></div>
+    <div id="map-side"><section class="card" id="map-det"><p class="text-sm text-slate-500">${t('map.click')}</p></section>
+      ${unk.length ? `<details class="card"><summary>⚠ ${t('map.unknown')} (${unk.length})</summary><p class="text-xs text-slate-500 my-2">${t('map.unknown_help')}</p>
+        ${unk.map((s, k) => `<a class="block border-t py-1.5 text-sm cursor-pointer" onclick="mapUnknown(${k})"><b class="text-red-600">?${k + 1}</b> ${esc(s.note)}</a>`).join('')}</details>` : ''}
+      ${(d.not_on_map || []).length ? `<details class="card"><summary>${t('map.not_on_map')} (${d.not_on_map.length})</summary><p class="text-sm num mt-2">${esc(d.not_on_map.join(', '))}</p></details>` : ''}
+    </div></div>`;
+};
+function mapFilter(s) { S.mapF = S.mapF === s ? null : s; document.querySelectorAll('#map-svg .mp[data-s]').forEach(e => e.classList.toggle('dim', !!S.mapF && e.dataset.s !== S.mapF)); document.querySelectorAll('[data-ms]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ms === S.mapF)); }
+function mapSetVB() { const v = S.mapVB; document.getElementById('map-svg').setAttribute('viewBox', v.map(x => x.toFixed(1)).join(' ')); }
+function mapFit() { const box = document.getElementById('map-box'); if (!box) return; const v = S.data.view, a = box.clientWidth / box.clientHeight, va = v[2] / v[3];
+  S.mapVB = va > a ? [v[0], v[1] - (v[2] / a - v[3]) / 2, v[2], v[2] / a] : [v[0] - (v[3] * a - v[2]) / 2, v[1], v[3] * a, v[3]]; mapSetVB(); }
+function mapZoom(f, cx, cy) { const box = document.getElementById('map-box'), r = box.getBoundingClientRect(), v = S.mapVB; cx = cx === undefined ? r.width / 2 : cx; cy = cy === undefined ? r.height / 2 : cy;
+  const px = v[0] + v[2] * cx / r.width, py = v[1] + v[3] * cy / r.height, w = Math.min(1400, Math.max(40, v[2] * f)), k = w / v[2];
+  S.mapVB = [px - (px - v[0]) * k, py - (py - v[1]) * k, v[2] * k, v[3] * k]; mapSetVB(); }
+function mapGoTo(s) { const box = document.getElementById('map-box'), W = Math.max(150, s.w * 6), H = W * box.clientHeight / box.clientWidth; S.mapVB = [s.cx - W / 2, s.cy - H / 2, W, H]; mapSetVB(); }
+function mapFind(v) { v = String(v || '').trim().replace('-', '.'); if (!v) return; const s = S.data.shapes.find(x => x.no === v); if (s) { mapGoTo(s); mapDetail(s.no); } }
+function mapUnknown(k) { const s = S.data.shapes.filter(x => x.kind === 'unknown')[k]; mapGoTo(s); const b = document.getElementById('map-det');
+  b.innerHTML = `<div class="text-3xl font-semibold text-red-600">?${k + 1}</div><p class="text-sm mt-1">${esc(s.note)}</p>`; }
+function mapInit() {
+  const box = document.getElementById('map-box'), svg = document.getElementById('map-svg'), tip = document.getElementById('map-tip'); if (!box) return;
+  mapFit(); if (S.mapF) { const f = S.mapF; S.mapF = null; mapFilter(f); } if (S.mapSel) mapDetail(S.mapSel);
+  const pts = new Map(); let moved = false, last = null, pinch = 0;
+  box.addEventListener('wheel', e => { e.preventDefault(); const r = box.getBoundingClientRect(); mapZoom(e.deltaY > 0 ? 1.15 : .87, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  box.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false; last = [e.clientX, e.clientY];
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  box.addEventListener('pointermove', e => {
+    const r = box.getBoundingClientRect();
+    if (!pts.has(e.pointerId)) { const el = e.target.closest('[data-no],[data-u]'); if (!el) { tip.style.display = 'none'; return; }
+      const p = el.dataset.no ? S.data.plots[el.dataset.no] : null;
+      tip.textContent = el.dataset.u !== undefined ? '?' + (+el.dataset.u + 1) : el.dataset.no + (p ? ' · ' + L('plotStatus', p.s) + (p.cust && p.cust.name ? ' · ' + p.cust.name : '') : '');
+      tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.display = 'block'; return; }
+    pts.set(e.pointerId, [e.clientX, e.clientY]); tip.style.display = 'none';
+    if (pts.size === 2) { const [a, b] = [...pts.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { mapZoom(pinch / dd, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); moved = true; } pinch = dd; return; }
+    const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; if (!moved) return;
+    if (!box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId);
+    S.mapVB[0] -= dx * S.mapVB[2] / r.width; S.mapVB[1] -= dy * S.mapVB[3] / r.height; last = [e.clientX, e.clientY]; mapSetVB(); });
+  const up = e => { pts.delete(e.pointerId); pinch = 0; };
+  box.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const el = e.target.closest('[data-no],[data-u]'); if (!el) return;
+    if (el.dataset.no) mapDetail(el.dataset.no); else mapUnknown(+el.dataset.u); });
+  box.addEventListener('pointercancel', up); box.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  if (window.ResizeObserver) { if (S.mapRO) S.mapRO.disconnect(); S.mapRO = new ResizeObserver(() => { if (document.getElementById('map-box')) mapFit(); }); S.mapRO.observe(box); }
+}
 
 // ---- Dashboard status boxes: 8 formats (A-H), chosen in Theme settings
 const TILE_FORMATS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -1701,7 +1813,7 @@ VIEWS.settings = ([rates, st, users, perms]) => `<h1 class="text-xl font-semibol
   <section class="card mb-6"><h2 class="font-semibold mb-1">${t('s.perms')}</h2><p class="text-sm text-slate-500 mb-3">${t('s.perms_help')}</p>
     <form onsubmit="return savePerms(event)"><div class="overflow-x-auto"><table class="t">
       <thead><tr><th>${t('s.action')}</th>${S.enums.roles.map(r => `<th class="text-center">${L('roles', r)}</th>`).join('')}</tr></thead>
-      ${['plots', 'land', 'registry'].map(g => `<tr><td colspan="${S.enums.roles.length + 1}" class="font-semibold" style="background:var(--p-soft)">${t('s.group_' + g)}</td></tr>` +
+      ${['plots', 'land', 'registry', 'privacy'].map(g => `<tr><td colspan="${S.enums.roles.length + 1}" class="font-semibold" style="background:var(--p-soft)">${t('s.group_' + g)}</td></tr>` +
         perms.defs.filter(d => d.group === g).map(d => `<tr><td>${t('perm.' + d.key)}</td>${S.enums.roles.map(r => `<td class="text-center">${r === 'admin'
           ? '<input type="checkbox" checked disabled>' : `<input type="checkbox" data-perm="${d.key}" data-role="${r}" ${(perms.map[d.key] || []).includes(r) ? 'checked' : ''}>`}</td>`).join('')}</tr>`).join('')).join('')}
     </table></div><button class="btn bg-p mt-3">${t('save')}</button></form></section>

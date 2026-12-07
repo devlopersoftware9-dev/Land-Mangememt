@@ -1,0 +1,74 @@
+/**
+ * Society map (site plan). Plot shapes were taken from the scheme's PDF once and
+ * live in the MapShapes tab (one row per plot / park / unknown piece); the street
+ * lines and labels live in Settings as map_meta_<project id>. The map colours each
+ * plot from the live Plots data. Who sees customer name / phone / CNIC / amounts
+ * is set in Settings > Permissions (group "privacy").
+ */
+var SiteMap = (function () {
+  function can(u, k) { return Auth.allowed(u, k); }
+
+  /** Hide customer fields the user may not see (plots list, grid, status check). */
+  function maskRows(u, data) {
+    var name = can(u, 'see_name'), phone = can(u, 'see_phone'), cnic = can(u, 'see_cnic');
+    if (name && phone && cnic) return data;
+    var rows = Array.isArray(data) ? data : data.rows;
+    rows.forEach(function (r) {
+      if (!name && r.customer) r.customer = '•••';
+      if (!phone && r.phone) r.phone = '';
+      if (!cnic && r.cnic) r.cnic = '';
+    });
+    return data;
+  }
+
+  /** One-time load of shapes + drawing for a project (run from the editor). */
+  function importSeed(seed, projectCode) {
+    var pr = Db.all('Projects').filter(function (x) { return x.code === projectCode; })[0];
+    if (!pr) fail('err.not_found', { table: 'Projects', id: projectCode });
+    var old = Db.where('MapShapes', 'project_id', pr.id);
+    if (old.length) return { project_id: pr.id, kept: old.length };
+    Db.insertMany('MapShapes', seed.items.map(function (i) {
+      return { project_id: pr.id, plot_no: i.no, kind: i.kind, d: i.d, cx: i.cx, cy: i.cy, w: i.w, h: i.h, note: i.note || '' };
+    }));
+    Db.setSetting('map_meta_' + pr.id, JSON.stringify({ view: seed.view, base: seed.base, texts: seed.texts, not_on_map: seed.not_on_map || [] }));
+    return { project_id: pr.id, added: seed.items.length };
+  }
+
+  function view(u, projectId) {
+    Auth.need(u, 'map');
+    var meta = null; try { meta = JSON.parse(setting('map_meta_' + projectId, '') || 'null'); } catch (e) {}
+    var shapes = Db.where('MapShapes', 'project_id', projectId);
+    if (!meta || !shapes.length) return { empty: true };
+    var see = { name: can(u, 'see_name'), phone: can(u, 'see_phone'), cnic: can(u, 'see_cnic'), amount: can(u, 'see_amount') };
+    var person = function (c) {
+      if (!c) return null;
+      return { name: see.name ? c.name : '', rel: see.name ? (c.relation || '') : '', father: see.name ? (c.father_name || '') : '',
+        phone: see.phone ? (c.phone || '') : '', cnic: see.cnic ? (c.cnic || '') : '' };
+    };
+    var customers = {}; Db.all('Customers').forEach(function (c) { customers[c.id] = c; });
+    var cases = {}, done = {};
+    Db.all('RegistryCases').forEach(function (c) {
+      if (ENUM.finalCase.indexOf(c.status) < 0) cases[c.plot_id] = c;
+      else if (c.status !== 'cancelled') done[c.plot_id] = c;
+    });
+    var rows = Views.plotRows(projectId), byNo = {};
+    rows.forEach(function (r) {
+      var k = cases[r.id], d = done[r.id];
+      byNo[r.plot_no] = {
+        id: r.id, s: r.sale_status, size: r.size_marla, street: r.street, facing: r.facing, sold_on: r.sold_on || '',
+        pp: r.pay_pending, reg_m: r.reg_m, pend_m: r.pend_m, cons: r.construction_status,
+        cust: person(customers[r.customer_id]),
+        file: k ? { id: k.id, ref: k.reference, status: k.status, demand_date: k.demand_date || '', buyer: person(customers[k.customer_id]),
+          pending: see.amount && bool(k.payment_pending) ? num(k.pending_amount) : '', pp: bool(k.payment_pending) } : null,
+        reg: d ? { ref: d.reference, no: d.registry_no || '', date: d.registry_date || '', buyer: person(customers[d.customer_id]) } : null,
+      };
+    });
+    return {
+      view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see,
+      shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note }; }),
+      plots: byNo,
+    };
+  }
+
+  return { view: view, importSeed: importSeed, maskRows: maskRows };
+})();

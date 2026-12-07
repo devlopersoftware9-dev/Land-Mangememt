@@ -25,6 +25,7 @@ var SCHEMA = {
   Rates: ['id', 'code', 'label', 'label_ur', 'payer', 'calc_type', 'rate', 'non_filer_rate', 'fixed_amount', 'params', 'receipt', 'default_on', 'sort', 'is_active'],
   Notifications: ['id', 'user_id', 'approval_id', 'reason', 'detail', 'read_at', 'created_at'],
   Audit: ['id', 'at', 'user_id', 'action', 'table', 'record_id', 'details'],
+  MapShapes: ['id', 'project_id', 'plot_no', 'kind', 'd', 'cx', 'cy', 'w', 'h', 'note', 'created_at'],
 };
 
 /** Tabs nobody may edit by hand (history / evidence). */

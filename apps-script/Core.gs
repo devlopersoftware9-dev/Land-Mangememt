@@ -55,6 +55,11 @@ var PERMISSIONS = [
   { key: 'record_in_office', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'hand_over', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'cancel_case', group: 'registry', roles: [] },
+  { key: 'map', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_name', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_phone', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer'] },
+  { key: 'see_cnic', group: 'privacy', roles: ['accounts'] },
+  { key: 'see_amount', group: 'privacy', roles: ['accounts'] },
 ];
 
 /** Error with a translation code; the UI shows t(code, params). */
@@ -176,9 +181,10 @@ var API = {
     return true;
   } },
   dashboard: { fn: function (u, p) { return Views.dashboard(p.project_id); } },
-  plots: { fn: function (u, p) { return Views.plots(p); } },
+  plots: { fn: function (u, p) { return SiteMap.maskRows(u, Views.plots(p)); } },
+  mapView: { fn: function (u, p) { return SiteMap.view(u, p.project_id); } },
   plotGrid: { fn: function (u, p) {
-    return { rows: Views.plotRows(p.project_id), streets: Db.where('Streets', 'project_id', p.project_id).sort(function (a, b) { return num(a.number) - num(b.number); }),
+    return { rows: SiteMap.maskRows(u, Views.plotRows(p.project_id)), streets: Db.where('Streets', 'project_id', p.project_id).sort(function (a, b) { return num(a.number) - num(b.number); }),
       customers: Db.all('Customers').map(function (c) { return { id: c.id, label: c.name + (c.father_name ? ' ' + c.relation + ' ' + c.father_name : '') + (c.cnic ? ' (' + c.cnic + ')' : '') + (c.phone ? ' ' + c.phone : '') }; }) };
   } },
   /** Grid actions on one or many plots: op = sell | clearPayment | cancelSale | repurchase | demand. Returns fresh rows. */
@@ -204,7 +210,7 @@ var API = {
       }
     });
     var projectId = ids.length ? (Db.find('Plots', ids[0]) || {}).project_id : '';
-    return { done: done, errors: errors, case_id: extra, customer_id: customerId || '', rows: projectId ? Views.plotRows(projectId, ids) : [] };
+    return { done: done, errors: errors, case_id: extra, customer_id: customerId || '', rows: projectId ? SiteMap.maskRows(u, Views.plotRows(projectId, ids)) : [] };
   } },
   plot: { fn: function (u, p) { return Views.plot(p.id); } },
   customers: { fn: function (u, p) { return Views.customers(p.q); } },

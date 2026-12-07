@@ -1,4 +1,4 @@
-/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-11-24). Paste this as Code.gs. */
+/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-12-07). Paste this as Code.gs. */
 
 // ======================================================================== Core.gs
 /**
@@ -58,6 +58,11 @@ var PERMISSIONS = [
   { key: 'record_in_office', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'hand_over', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'cancel_case', group: 'registry', roles: [] },
+  { key: 'map', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_name', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_phone', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer'] },
+  { key: 'see_cnic', group: 'privacy', roles: ['accounts'] },
+  { key: 'see_amount', group: 'privacy', roles: ['accounts'] },
 ];
 
 /** Error with a translation code; the UI shows t(code, params). */
@@ -179,9 +184,10 @@ var API = {
     return true;
   } },
   dashboard: { fn: function (u, p) { return Views.dashboard(p.project_id); } },
-  plots: { fn: function (u, p) { return Views.plots(p); } },
+  plots: { fn: function (u, p) { return SiteMap.maskRows(u, Views.plots(p)); } },
+  mapView: { fn: function (u, p) { return SiteMap.view(u, p.project_id); } },
   plotGrid: { fn: function (u, p) {
-    return { rows: Views.plotRows(p.project_id), streets: Db.where('Streets', 'project_id', p.project_id).sort(function (a, b) { return num(a.number) - num(b.number); }),
+    return { rows: SiteMap.maskRows(u, Views.plotRows(p.project_id)), streets: Db.where('Streets', 'project_id', p.project_id).sort(function (a, b) { return num(a.number) - num(b.number); }),
       customers: Db.all('Customers').map(function (c) { return { id: c.id, label: c.name + (c.father_name ? ' ' + c.relation + ' ' + c.father_name : '') + (c.cnic ? ' (' + c.cnic + ')' : '') + (c.phone ? ' ' + c.phone : '') }; }) };
   } },
   /** Grid actions on one or many plots: op = sell | clearPayment | cancelSale | repurchase | demand. Returns fresh rows. */
@@ -207,7 +213,7 @@ var API = {
       }
     });
     var projectId = ids.length ? (Db.find('Plots', ids[0]) || {}).project_id : '';
-    return { done: done, errors: errors, case_id: extra, customer_id: customerId || '', rows: projectId ? Views.plotRows(projectId, ids) : [] };
+    return { done: done, errors: errors, case_id: extra, customer_id: customerId || '', rows: projectId ? SiteMap.maskRows(u, Views.plotRows(projectId, ids)) : [] };
   } },
   plot: { fn: function (u, p) { return Views.plot(p.id); } },
   customers: { fn: function (u, p) { return Views.customers(p.q); } },
@@ -306,6 +312,7 @@ var SCHEMA = {
   Rates: ['id', 'code', 'label', 'label_ur', 'payer', 'calc_type', 'rate', 'non_filer_rate', 'fixed_amount', 'params', 'receipt', 'default_on', 'sort', 'is_active'],
   Notifications: ['id', 'user_id', 'approval_id', 'reason', 'detail', 'read_at', 'created_at'],
   Audit: ['id', 'at', 'user_id', 'action', 'table', 'record_id', 'details'],
+  MapShapes: ['id', 'project_id', 'plot_no', 'kind', 'd', 'cx', 'cy', 'w', 'h', 'note', 'created_at'],
 };
 
 /** Tabs nobody may edit by hand (history / evidence). */
@@ -2502,3 +2509,79 @@ function sendScheduledBackup() {
 }
 /** Run once from the editor/menu to (re)install the two daily backup triggers. */
 function installBackupTriggers() { return AutoBackup.install(); }
+
+// ======================================================================== SiteMap.gs
+/**
+ * Society map (site plan). Plot shapes were taken from the scheme's PDF once and
+ * live in the MapShapes tab (one row per plot / park / unknown piece); the street
+ * lines and labels live in Settings as map_meta_<project id>. The map colours each
+ * plot from the live Plots data. Who sees customer name / phone / CNIC / amounts
+ * is set in Settings > Permissions (group "privacy").
+ */
+var SiteMap = (function () {
+  function can(u, k) { return Auth.allowed(u, k); }
+
+  /** Hide customer fields the user may not see (plots list, grid, status check). */
+  function maskRows(u, data) {
+    var name = can(u, 'see_name'), phone = can(u, 'see_phone'), cnic = can(u, 'see_cnic');
+    if (name && phone && cnic) return data;
+    var rows = Array.isArray(data) ? data : data.rows;
+    rows.forEach(function (r) {
+      if (!name && r.customer) r.customer = '•••';
+      if (!phone && r.phone) r.phone = '';
+      if (!cnic && r.cnic) r.cnic = '';
+    });
+    return data;
+  }
+
+  /** One-time load of shapes + drawing for a project (run from the editor). */
+  function importSeed(seed, projectCode) {
+    var pr = Db.all('Projects').filter(function (x) { return x.code === projectCode; })[0];
+    if (!pr) fail('err.not_found', { table: 'Projects', id: projectCode });
+    var old = Db.where('MapShapes', 'project_id', pr.id);
+    if (old.length) return { project_id: pr.id, kept: old.length };
+    Db.insertMany('MapShapes', seed.items.map(function (i) {
+      return { project_id: pr.id, plot_no: i.no, kind: i.kind, d: i.d, cx: i.cx, cy: i.cy, w: i.w, h: i.h, note: i.note || '' };
+    }));
+    Db.setSetting('map_meta_' + pr.id, JSON.stringify({ view: seed.view, base: seed.base, texts: seed.texts, not_on_map: seed.not_on_map || [] }));
+    return { project_id: pr.id, added: seed.items.length };
+  }
+
+  function view(u, projectId) {
+    Auth.need(u, 'map');
+    var meta = null; try { meta = JSON.parse(setting('map_meta_' + projectId, '') || 'null'); } catch (e) {}
+    var shapes = Db.where('MapShapes', 'project_id', projectId);
+    if (!meta || !shapes.length) return { empty: true };
+    var see = { name: can(u, 'see_name'), phone: can(u, 'see_phone'), cnic: can(u, 'see_cnic'), amount: can(u, 'see_amount') };
+    var person = function (c) {
+      if (!c) return null;
+      return { name: see.name ? c.name : '', rel: see.name ? (c.relation || '') : '', father: see.name ? (c.father_name || '') : '',
+        phone: see.phone ? (c.phone || '') : '', cnic: see.cnic ? (c.cnic || '') : '' };
+    };
+    var customers = {}; Db.all('Customers').forEach(function (c) { customers[c.id] = c; });
+    var cases = {}, done = {};
+    Db.all('RegistryCases').forEach(function (c) {
+      if (ENUM.finalCase.indexOf(c.status) < 0) cases[c.plot_id] = c;
+      else if (c.status !== 'cancelled') done[c.plot_id] = c;
+    });
+    var rows = Views.plotRows(projectId), byNo = {};
+    rows.forEach(function (r) {
+      var k = cases[r.id], d = done[r.id];
+      byNo[r.plot_no] = {
+        id: r.id, s: r.sale_status, size: r.size_marla, street: r.street, facing: r.facing, sold_on: r.sold_on || '',
+        pp: r.pay_pending, reg_m: r.reg_m, pend_m: r.pend_m, cons: r.construction_status,
+        cust: person(customers[r.customer_id]),
+        file: k ? { id: k.id, ref: k.reference, status: k.status, demand_date: k.demand_date || '', buyer: person(customers[k.customer_id]),
+          pending: see.amount && bool(k.payment_pending) ? num(k.pending_amount) : '', pp: bool(k.payment_pending) } : null,
+        reg: d ? { ref: d.reference, no: d.registry_no || '', date: d.registry_date || '', buyer: person(customers[d.customer_id]) } : null,
+      };
+    });
+    return {
+      view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see,
+      shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note }; }),
+      plots: byNo,
+    };
+  }
+
+  return { view: view, importSeed: importSeed, maskRows: maskRows };
+})();

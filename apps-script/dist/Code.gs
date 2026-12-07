@@ -1,4 +1,4 @@
-/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-12-07). Paste this as Code.gs. */
+/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-12-08). Paste this as Code.gs. */
 
 // ======================================================================== Core.gs
 /**
@@ -1016,11 +1016,11 @@ var Land = (function () {
 
 /** Settings: rates and approval emails. */
 var Settings = (function () {
-  var KEYS = ['director_email', 'approval_cc', 'sender_name', 'sender_department', 'link_valid_days', 'web_app_url', 'require_authenticated_reply', 'backup_emails', 'backup_times', 'backup_on'];
+  var KEYS = ['director_email', 'approval_cc', 'sender_name', 'sender_department', 'link_valid_days', 'web_app_url', 'require_authenticated_reply', 'backup_emails', 'backup_times', 'backup_on', 'map_watermark'];
 
   function get() {
     var out = {};
-    KEYS.forEach(function (k) { out[k] = setting(k, ''); });
+    KEYS.forEach(function (k) { out[k] = setting(k, k === 'map_watermark' ? 'Royal City' : ''); });
     return out;
   }
 
@@ -2594,7 +2594,7 @@ var SiteMap = (function () {
       };
     });
     return {
-      view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see,
+      view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see, watermark: str(setting('map_watermark', 'Royal City')) === '-' ? '' : setting('map_watermark', 'Royal City'),
       shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note }; }),
       plots: byNo,
     };

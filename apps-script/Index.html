@@ -1176,15 +1176,15 @@ const mapAll = () => !!(S.mapAll && S.data && S.data.ctx);
 function mapToggleAll() { S.mapAll = !S.mapAll; S.mapVB = null; render(); }
 /** Neighbouring society, road and bridge, drawn faintly (no clicks). */
 function mapCtxSvg(d) {
-  const c = d.ctx, b = c.bbox, v = d.view, x0 = Math.min(b[0], v[0]) - 60, x1 = Math.max(b[2], v[0] + v[2]) + 60, [jx, fy] = c.join.from, [, toy] = c.join.to, jy = Math.min(fy, toy), ty = Math.max(fy, toy), ry = jy + 2, rh = Math.max(12, ty - jy - 4);
+  const c = d.ctx, b = c.bbox, v = d.view, x0 = Math.min(b[0], v[0]) - 60, x1 = Math.max(b[2], v[0] + v[2]) + 60, [jx, fy] = c.join.from, [, toy] = c.join.to, jy = Math.min(fy, toy), ty = Math.max(fy, toy), rh = Math.max(12, Math.round((ty - jy) * .6)), ry = jy + (ty - jy - rh) / 2, rx0 = Math.max(b[0], v[0]) - 25, rx1 = Math.min(b[2], v[0] + v[2]) + 25;
   const lbl = (x, y, txt, sz, cls) => `<text class="${cls}" x="${x}" y="${y}"${mapUp(x, y)} style="font-size:${sz}px">${esc(txt)}</text>`;
   let g = `<g class="mctx" pointer-events="none">`;
   g += c.parks.map(p => `<path d="${p}" fill="#e3f1dd"/>`).join('');
   g += `<path d="${c.ghost}" fill="none" stroke="#d6d8dc" stroke-width=".5"/><path d="${c.lines}" fill="none" stroke="#94a3b8" stroke-width=".6"/>`;
   g += c.texts.map(([w, x, y, a, sz]) => `<text class="mctx-t" x="${x}" y="${y}" transform="rotate(${a + mapAng()} ${x} ${y})" style="font-size:${sz}px">${esc(w)}</text>`).join('');
-  g += `<rect x="${x0}" y="${ry}" width="${x1 - x0}" height="${rh}" fill="#cbd5e1"/><line x1="${x0}" y1="${ry + rh / 2}" x2="${x1}" y2="${ry + rh / 2}" stroke="#fff" stroke-width="1" stroke-dasharray="8 6"/>`;
+  g += `<rect x="${rx0}" y="${ry}" width="${rx1 - rx0}" height="${rh}" rx="4" fill="#cbd5e1"/><line x1="${rx0 + 6}" y1="${ry + rh / 2}" x2="${rx1 - 6}" y2="${ry + rh / 2}" stroke="#fff" stroke-width="1" stroke-dasharray="8 6"/>`;
   g += `<rect x="${jx - 13}" y="${jy - 2}" width="26" height="${ty - jy + 6}" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width=".8"/>`;
-  g += lbl(jx + 22, ry + rh / 2, '🌉 ' + t('map.bridge'), 12, 'mctx-b') + lbl(x0 + 70, ry + rh / 2, t('map.road'), 11, 'mctx-r');
+  g += lbl(jx + 22, ry + rh / 2, '🌉 ' + t('map.bridge'), 12, 'mctx-b') + lbl(rx0 + 40, ry + rh / 2, t('map.road'), 10, 'mctx-r');
   if (c.entry) {
     const [ex, ey] = c.entry.at, ew = c.entry.w, el = c.entry.len, my = ey + el, mh = c.entry.main;
     g += `<rect x="${ex - ew / 2}" y="${ey - 2}" width="${ew}" height="${el + 4}" fill="#cbd5e1"/><line x1="${ex}" y1="${ey}" x2="${ex}" y2="${my}" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/>`;

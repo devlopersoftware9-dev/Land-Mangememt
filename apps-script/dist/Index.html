@@ -184,6 +184,10 @@ en: {
   ctx_newtab: 'Open in new tab', ctx_here: 'Open here', newtab_blocked: 'The browser blocked the new tab – allow pop-ups for this site.', newtab_fail: 'Could not open a new tab – web app address not known yet.', app: 'Land Management', login: 'Login', logout: 'Logout', email: 'Email', password: 'Password', save: 'Save', saved: 'Saved.', edit: 'Edit', delete: 'Delete', deleted: 'Deleted.',
   filter: 'Filter', all: 'All', nothing: 'Nothing here.', date: 'Date', notes: 'Notes', reason: 'Reason', by: 'By', now: 'now',
   company: 'Company', plot: 'Plot', loading: 'Loading…', are_you_sure: 'Are you sure?', read_only: 'You can only view this.',
+  rl: { btn: 'Who does what', title: 'Who does what – staff responsibilities', intro: 'Each button belongs to a role. A person without that role cannot use the button, and every tick saves who did it and when. This chart is drawn from Settings → Permissions, so it changes when the permissions change.', flow1: '1. From plot sale to fard', flowA: 'Path A: client does the registry', flowB: 'Path B: company does the registry', cap1: 'Each box is a button only the role in that lane can press. The next button opens only after the previous step is done.', capB: 'The director approves by e-mail; the person who sent the e-mail then presses Check & Verify.', director: 'Director (e-mail)', approve: 'Approve|by e-mail', also: 'also', nobody: 'Admin only', cards: 'What each role can do', checks: 'Checks already in the app', talk: 'How to explain it to staff', cant: 'Cannot do anything else.', viewer_only: 'Only sees, cannot press any button.', admin_all: 'Everything: users, permissions, settings, cancel, edit.', dir_d: 'Not an app user. Approves or rejects the fard and expense e-mails.', edit: 'Change permissions',
+    s_sell: 'Plot sale|data entry', s_payment_clear: 'Payment Clear', s_fard_demand: 'Fard demand', s_send_approval: 'Fard approval|e-mail', s_verify_approval: 'Check & Verify', s_fard_jari: 'Intiqal +|Fard Jari', s_fard_received: 'Fard received', s_hand_over_fard: 'Hand over fard', s_client_registry: 'Client registry|record', s_expense: 'Expense sheet|+ e-mail', s_expense_paid: 'Expense Paid', s_registry_done: 'Registry done', s_record_in_office: 'Record in office', s_hand_over: 'Hand over|registry',
+    c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
+    t1: 'Your role, your lane: show each person their coloured lane – only those boxes are theirs.', t2: 'Your own login: never use someone else\'s login, because every tick saves the login\'s name.', t3: 'A mistake? Do not fix it yourself – tell the Admin.', t4: 'Front Desk enters the sale; only Accounts clears the payment; then Front Desk raises the demand.' },
   nav: { map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
   dash: { to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
   area: { no_purchase: 'Land purchase is not entered yet (Land → Add land purchase), so total and unallocated cannot be shown.', total: 'Total land purchased', non: 'Non-saleable', sale: 'Saleable (plots)', unalloc: 'Not yet allocated', kanal: 'Kanal', marla: 'Marla', sqft: 'Sq ft' },
@@ -234,7 +238,7 @@ en: {
     cc: 'CC (comma separated)', sender_name: 'Sender name', sender_dept: 'Department', link_days: 'Link valid (days)', users: 'Users',
     add_user: '+ Add / edit user', role: 'Role', new_password: 'Password (leave empty to keep)', change_pw: 'Change my password', current_pw: 'Current password' },
   enum: {
-    roles: { admin: 'Admin', accounts: 'Accounts', land_management: 'Land Management', registry_officer: 'Registry Officer', viewer: 'Viewer' },
+    roles: { admin: 'Admin', front_desk: 'Front Desk', accounts: 'Accounts', land_management: 'Land Management', registry_officer: 'Registry Officer', viewer: 'Viewer' },
     plotStatus: { available: 'Available', investor: 'Investor / resale', sold: 'Sold', payment_cleared: 'Payment Clear', registry_in_process: 'Registry in process', registered: 'Registered', blocked: 'Blocked' },
     construction: { empty: 'Empty plot', started: 'Construction started', residence: 'Residence' },
     category: { residential: 'Residential', commercial: 'Commercial' },
@@ -278,6 +282,10 @@ ur: {
   ctx_newtab: 'نئے ٹیب میں کھولیں', ctx_here: 'یہیں کھولیں', newtab_blocked: 'براؤزر نے نیا ٹیب روک دیا – اس سائٹ کے لیے pop-ups کی اجازت دیں۔', newtab_fail: 'نیا ٹیب نہیں کھل سکا – ویب ایپ کا پتہ ابھی معلوم نہیں۔', app: 'لینڈ مینجمنٹ', login: 'لاگ اِن', logout: 'لاگ آؤٹ', email: 'ای میل', password: 'پاس ورڈ', save: 'محفوظ کریں', saved: 'محفوظ ہو گیا۔', edit: 'ترمیم', delete: 'حذف کریں', deleted: 'حذف ہو گیا۔',
   filter: 'تلاش', all: 'سب', nothing: 'کچھ نہیں۔', date: 'تاریخ', notes: 'نوٹ', reason: 'وجہ', by: 'کس نے', now: 'اب تک',
   company: 'کمپنی', plot: 'پلاٹ', loading: 'لوڈ ہو رہا ہے…', are_you_sure: 'کیا آپ کو یقین ہے؟', read_only: 'آپ صرف دیکھ سکتے ہیں۔',
+  rl: { btn: 'کون کیا کرے', title: 'کون کیا کرے – اسٹاف کی ذمہ داریاں', intro: 'ہر بٹن ایک رول کا ہے۔ جس کے پاس وہ رول نہیں، اس کے لیے بٹن کام نہیں کرتا، اور ہر ٹک پر محفوظ ہوتا ہے کہ کس نے اور کب کیا۔ یہ چارٹ سیٹنگز ← پرمیشنز سے بنتا ہے، اس لیے پرمیشن بدلنے پر خود بدل جاتا ہے۔', flow1: '1. پلاٹ کی فروخت سے فرد تک', flowA: 'راستہ A: کلائنٹ خود رجسٹری کرواتا ہے', flowB: 'راستہ B: کمپنی رجسٹری کرواتی ہے', cap1: 'ہر خانہ ایک بٹن ہے جو صرف اسی لین والا رول دبا سکتا ہے۔ پچھلا قدم مکمل ہونے کے بعد ہی اگلا بٹن کھلتا ہے۔', capB: 'ڈائریکٹر ای میل پر منظوری دیتا ہے؛ پھر ای میل بھیجنے والا Check & Verify کرتا ہے۔', director: 'ڈائریکٹر (ای میل)', approve: 'منظوری|ای میل پر', also: 'اور', nobody: 'صرف ایڈمن', cards: 'ہر رول کیا کر سکتا ہے', checks: 'ایپ میں پہلے سے لگے چیک', talk: 'اسٹاف کو ایسے سمجھائیں', cant: 'اس کے علاوہ کچھ نہیں کر سکتا۔', viewer_only: 'صرف دیکھ سکتا ہے، کوئی بٹن نہیں دبا سکتا۔', admin_all: 'سب کچھ: یوزرز، پرمیشنز، سیٹنگز، منسوخی، تبدیلی۔', dir_d: 'ایپ یوزر نہیں۔ فرد اور اخراجات کی ای میل پر منظوری یا انکار۔', edit: 'پرمیشن بدلیں',
+    s_sell: 'پلاٹ فروخت|ڈیٹا انٹری', s_payment_clear: 'پیمنٹ کلیئر', s_fard_demand: 'فرد ڈیمانڈ', s_send_approval: 'فرد منظوری|ای میل', s_verify_approval: 'چیک اور تصدیق', s_fard_jari: 'انتقال +|فرد جاری', s_fard_received: 'فرد وصول', s_hand_over_fard: 'فرد حوالے', s_client_registry: 'کلائنٹ رجسٹری|درج', s_expense: 'اخراجات شیٹ|+ ای میل', s_expense_paid: 'اخراجات ادا', s_registry_done: 'رجسٹری مکمل', s_record_in_office: 'دفتر میں درج', s_hand_over: 'رجسٹری|حوالے',
+    c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
+    t1: 'آپ کا رول، آپ کی لین: ہر بندے کو اس کی رنگین لین دکھائیں – صرف وہی خانے اس کے ہیں۔', t2: 'اپنا لاگ ان: کسی اور کے لاگ ان سے کام نہ کریں، کیونکہ ہر ٹک پر لاگ ان والے کا نام محفوظ ہوتا ہے۔', t3: 'غلطی ہو جائے؟ خود ٹھیک نہ کریں – ایڈمن کو بتائیں۔', t4: 'فرنٹ ڈیسک سیل کی انٹری کرتا ہے؛ پیمنٹ کلیئر صرف اکاؤنٹس کرتا ہے؛ پھر فرنٹ ڈیسک ڈیمانڈ لگاتا ہے۔' },
   nav: { map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
   dash: { to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
   area: { no_purchase: 'زمین کی خریداری ابھی درج نہیں ہوئی (زمین ← خریداری درج کریں)، اس لیے کل اور باقی رقبہ نہیں دکھایا جا سکتا۔', total: 'کل خریدی گئی زمین', non: 'ناقابلِ فروخت', sale: 'قابلِ فروخت (پلاٹس)', unalloc: 'ابھی تقسیم نہیں ہوئی', kanal: 'کنال', marla: 'مرلہ', sqft: 'مربع فٹ' },
@@ -328,7 +336,7 @@ ur: {
     cc: 'سی سی (کاما سے الگ)', sender_name: 'بھیجنے والے کا نام', sender_dept: 'شعبہ', link_days: 'لنک کی مدت (دن)', users: 'یوزرز',
     add_user: '+ یوزر شامل / تبدیل کریں', role: 'رول', new_password: 'پاس ورڈ (خالی چھوڑیں تو پرانا رہے گا)', change_pw: 'اپنا پاس ورڈ تبدیل کریں', current_pw: 'موجودہ پاس ورڈ' },
   enum: {
-    roles: { admin: 'ایڈمن', accounts: 'اکاؤنٹس', land_management: 'لینڈ مینجمنٹ', registry_officer: 'رجسٹری آفیسر', viewer: 'صرف دیکھنے والا' },
+    roles: { admin: 'ایڈمن', front_desk: 'فرنٹ ڈیسک', accounts: 'اکاؤنٹس', land_management: 'لینڈ مینجمنٹ', registry_officer: 'رجسٹری آفیسر', viewer: 'صرف دیکھنے والا' },
     plotStatus: { available: 'دستیاب', investor: 'انویسٹر / ری سیل', sold: 'فروخت شدہ', payment_cleared: 'پیمنٹ کلیئر', registry_in_process: 'رجسٹری جاری', registered: 'رجسٹری مکمل', blocked: 'روکا ہوا' },
     construction: { empty: 'خالی پلاٹ', started: 'تعمیر شروع', residence: 'رہائش' },
     category: { residential: 'رہائشی', commercial: 'کمرشل' },
@@ -486,6 +494,7 @@ function header() {
         : `<span class="text-sm opacity-80">${esc(((S.projects[0] || {}).code || '') + ' – ' + ((S.projects[0] || {}).name || ''))}</span>`}
       <div class="ms-auto flex items-center gap-2 text-sm">
         <button class="inp" onclick="exportXlsx(S.view === 'registry' ? 'registries' : 'plots')" title="${t('x.excel_help')}">⬇ ${t('x.excel')}</button>
+        <button class="inp" onclick="go('#/roles')" title="${t('rl.title')}">👥 ${t('rl.btn')}</button>
         <button class="inp" onclick="openTheme()" title="${t('theme.title')}">🎨 ${t('theme.title')}</button>
         <button class="inp" onclick="setLang('${S.lang === 'ur' ? 'en' : 'ur'}')">${S.lang === 'ur' ? 'English' : 'اردو'}</button>
         <span class="opacity-80 hidden md:inline">👤 ${esc(S.user.name)}</span>
@@ -637,7 +646,7 @@ function go(route) {
 const ROUTES = [
   [/^#\/?$/, 'dashboard'], [/^#\/plots$/, 'plots'], [/^#\/plot\/(\d+)$/, 'plot'], [/^#\/registry$/, 'registry'], [/^#\/case\/(\d+)$/, 'case'],
   [/^#\/approvals$/, 'approvals'], [/^#\/approval\/(\d+)$/, 'approval'], [/^#\/customers$/, 'customers'], [/^#\/customer\/(\d+)$/, 'customer'],
-  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'],
+  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'],
 ];
 
 // ---- Quick check: plot no or CNIC / name / phone -> full status of the plot(s)
@@ -779,6 +788,7 @@ async function load(keepScroll) {
     customer: () => call('customer', { id: arg }),
     land: () => call('land', { project_id: pid }),
     map: async () => mapInvPrep(await call('mapView', { project_id: pid })),
+    roles: () => call('roleMap'),
     settings: () => Promise.all([call('rates'), call('getSettings'), call('users'), call('getPermissions')]),
   };
   try {
@@ -2263,6 +2273,45 @@ VIEWS.land = d => {
     ${(d.tma || []).map(x => { const i = d.intiqals.find(q => q.id === x.intiqal_id) || {}; return `<tr><td class="num">${esc(x.registry_no)}</td><td class="num">${dmy(x.registry_date)}</td><td><span class="num">${esc(i.intiqal_no)}</span> – ${esc(i.holder_name)}</td><td class="num">${area(x.area_sqft, ms)}</td><td class="num">${esc(x.tma_intiqal_no)}</td>${edit ? `<td>${landEditBtn('tma', x.id)}</td>` : ''}</tr>`; }).join('') || `<tr><td colspan="${cols(5)}" class="text-slate-500">${t('nothing')}</td></tr>`}
     ${(d.tma || []).length ? `<tr class="font-semibold"><td colspan="3">${t('land.total')}</td><td class="num">${area(d.tma.reduce((s, x) => s + num(x.area_sqft), 0), ms)}</td><td></td>${edit ? '<td></td>' : ''}</tr>` : ''}</table>
     ${addForm('tma', 'land.add_tma')}</section>`;
+};
+
+// ---- Who does what: responsibility chart drawn from the live permissions (Settings → Permissions)
+const RL_LANES = ['front_desk', 'accounts', 'land_management', 'registry_officer', 'director'];
+const RL_COL = { front_desk: '#dbeafe', accounts: '#d9f2ee', land_management: '#f6e6d6', registry_officer: '#ece3fb', director: '#ffe6d2', admin: '#e3e8ef', viewer: '#eef2f6' };
+function rlDraw(steps, map) {
+  const own = k => k === 'DIR' ? ['director'] : ((map[k] || []).filter(r => r !== 'viewer').length ? (map[k] || []).filter(r => r !== 'viewer') : ['admin']);
+  const st = steps.map(k => { const o = own(k), lane = RL_LANES.find(r => o.includes(r)) || 'admin'; return { k, lane, extra: o.filter(r => r !== lane) }; });
+  const lanes = RL_LANES.concat('admin').filter(r => st.some(s => s.lane === r));
+  const LW = 140, CW = 146, BW = 126, BH = 56, LH = 80, W = LW + st.length * CW + 8, H = lanes.length * LH;
+  const y = r => lanes.indexOf(r) * LH + LH / 2, x = i => LW + i * CW + CW / 2;
+  let g = `<defs><marker id="rla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  lanes.forEach((r, i) => { g += `<rect x="0" y="${i * LH}" width="${W}" height="${LH}" fill="${RL_COL[r]}"/><line x1="0" x2="${W}" y1="${i * LH}" y2="${i * LH}" stroke="#cbd5e1"/><text x="10" y="${i * LH + LH / 2 + 5}" font-weight="600" font-size="13" fill="#10223a">${esc(r === 'director' ? t('rl.director') : L('roles', r))}</text>`; });
+  st.forEach((s, i) => {
+    if (i) { const p = st[i - 1], x1 = x(i - 1) + BW / 2, y1 = y(p.lane), x2 = x(i) - BW / 2 - 2, y2 = y(s.lane);
+      g += y1 === y2 ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#10223a" stroke-width="1.5" marker-end="url(#rla)" style="color:#10223a"/>` : `<path d="M${x1} ${y1}H${(x1 + x2) / 2}V${y2}H${x2}" fill="none" stroke="#10223a" stroke-width="1.5" marker-end="url(#rla)" style="color:#10223a"/>`; }
+    const [a, b] = (s.k === 'DIR' ? t('rl.approve') : t('rl.s_' + s.k)).split('|'), cx = x(i), cy = y(s.lane), dir = s.k === 'DIR';
+    const ex = s.extra.length ? `${t('rl.also')} ${s.extra.map(r => L('roles', r)).join(', ')}` : '';
+    g += `<rect x="${cx - BW / 2}" y="${cy - BH / 2}" width="${BW}" height="${BH}" rx="10" fill="#fff" stroke="${dir ? '#ff7a1a' : ex ? '#dc2626' : '#10223a'}" stroke-width="${dir || ex ? 2.2 : 1.2}"/>
+      <text x="${cx}" y="${cy + (b || ex ? -4 : 5)}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#10223a">${esc(a)}</text>${b ? `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="11.5" fill="#475569">${esc(b)}</text>` : ''}${ex ? `<text x="${cx}" y="${cy + (b ? 24 : 13)}" text-anchor="middle" font-size="10.5" fill="#dc2626">${esc(ex)}</text>` : ''}`;
+  });
+  return `<div class="overflow-x-auto rounded-xl border mb-2" style="direction:ltr"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:${Math.min(W, 720)}px;height:auto;display:block">${g}</svg></div>`;
+}
+VIEWS.roles = d => {
+  const m = d.map || {}, keys = r => (d.defs || []).filter(x => (m[x.key] || []).includes(r)).map(x => x.key);
+  const card = (r, body) => `<div class="card" style="background:${RL_COL[r]};color:#10223a"><h3 class="font-semibold text-lg">${r === 'director' ? t('rl.director') : L('roles', r)}</h3>${body}</div>`;
+  const list = r => { const k = keys(r); return k.length ? `<ul class="list-disc ps-5 text-sm mt-1">${k.map(x => `<li>${esc(t('perm.' + x))}</li>`).join('')}</ul><p class="text-xs mt-2" style="color:#475569">${t('rl.cant')}</p>` : `<p class="text-sm">—</p>`; };
+  return `<h1 class="text-xl font-semibold mb-1">👥 ${t('rl.title')}</h1><p class="text-sm text-slate-500 mb-4" style="max-width:75ch">${t('rl.intro')}</p>
+  ${can('admin') ? `<button class="inp text-sm mb-4" onclick="go('#/settings')">⚙ ${t('rl.edit')}</button>` : ''}
+  <section class="card mb-5"><h2 class="font-semibold mb-2">${t('rl.flow1')}</h2>${rlDraw(['sell', 'payment_clear', 'fard_demand', 'send_approval', 'DIR', 'verify_approval', 'fard_jari', 'fard_received'], m)}<p class="text-xs text-slate-500">${t('rl.cap1')}</p>
+  <h2 class="font-semibold mt-5 mb-2">${t('rl.flowA')}</h2>${rlDraw(['hand_over_fard', 'client_registry'], m)}
+  <h2 class="font-semibold mt-5 mb-2">${t('rl.flowB')}</h2>${rlDraw(['expense', 'DIR', 'verify_approval', 'expense_paid', 'registry_done', 'record_in_office', 'hand_over'], m)}<p class="text-xs text-slate-500">${t('rl.capB')}</p></section>
+  <h2 class="font-semibold mb-2">${t('rl.cards')}</h2>
+  <div class="grid gap-3 mb-5" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">
+    ${card('admin', `<p class="text-sm">${t('rl.admin_all')}</p>`)}${['front_desk', 'accounts', 'land_management', 'registry_officer'].map(r => card(r, list(r))).join('')}
+    ${card('viewer', list('viewer').replace(t('rl.cant'), t('rl.viewer_only')))}${card('director', `<p class="text-sm">${t('rl.dir_d')}</p>`)}</div>
+  <section class="card mb-5"><h2 class="font-semibold mb-2">${t('rl.checks')}</h2><div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    ${[1, 2, 3, 4, 5, 6, 7, 8].map(i => { const [a, b] = t('rl.c' + i).split('|'); return `<div style="border-inline-start:4px solid var(--p);padding-inline-start:12px"><b class="text-sm">${a}</b><div class="text-sm text-slate-600">${b}</div></div>`; }).join('')}</div></section>
+  <section class="card mb-5"><h2 class="font-semibold mb-2">${t('rl.talk')}</h2><ol class="list-decimal ps-5 text-sm space-y-1">${[4, 1, 2, 3].map(i => `<li>${t('rl.t' + i)}</li>`).join('')}</ol></section>`;
 };
 
 VIEWS.settings = ([rates, st, users, perms]) => `<h1 class="text-xl font-semibold mb-4">${t('nav.settings')}</h1>

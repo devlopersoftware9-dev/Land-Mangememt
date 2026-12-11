@@ -91,6 +91,24 @@ const acc = api(null, 'login', { email: 'ilyas@x.com', password: 'password123' }
 const lm = api(null, 'login', { email: 'land@x.com', password: 'password123' }).token;
 const ro = api(null, 'login', { email: 'officer@x.com', password: 'password123' }).token;
 
+// front desk: enters sales and demands; only accounts clears payment
+api(admin, 'saveUser', { name: 'Front Desk', email: 'desk@x.com', role: 'front_desk', password: 'password123' });
+const fd = api(null, 'login', { email: 'desk@x.com', password: 'password123' }).token;
+{
+  const pm = api(admin, 'getPermissions', {}).map, rm = api(fd, 'roleMap', {});
+  ok(pm.sell.join() === 'front_desk' && pm.fard_demand.join() === 'front_desk' && pm.payment_clear.join() === 'accounts', 'default: front desk sells + demands, accounts clears payment');
+  ok(rm.roles.includes('front_desk') && rm.map.sell.includes('front_desk'), 'role chart readable by staff');
+  const pb = api(admin, 'plots', { project_id: api(admin, 'bootstrap', {}).projects[0].id }).rows.find(p => p.sale_status === 'available' && p.plot_no === '21.30');
+  const cx = api(fd, 'saveCustomer', { name: 'Desk Buyer', cnic: '33100-9999999-1' });
+  ok(!apiErr(api(null, 'login', { email: 'ilyas@x.com', password: 'password123' }).token, 'sell', { plot_id: pb.id, customer_id: cx, date: '2026-01-05' }).ok, 'accounts cannot enter a sale (front desk does)');
+  api(fd, 'sell', { plot_id: pb.id, customer_id: cx, date: '2026-01-05' });
+  ok(!apiErr(fd, 'clearPayment', { plot_id: pb.id, date: '2026-01-06' }).ok, 'front desk cannot clear payment');
+  const cs = api(admin, 'plotAction', { op: 'cancelSale', plot_ids: [pb.id], date: '2026-01-07' });
+  ok(api(admin, 'plots', { project_id: api(admin, 'bootstrap', {}).projects[0].id }).rows.find(p => p.id === pb.id).sale_status === 'available', 'test sale undone: ' + JSON.stringify(cs).slice(0, 120));
+}
+// the rest of this test runs the whole flow with one accounts login, so give accounts the front-desk steps too
+{ const pm = api(admin, 'getPermissions', {}).map; ['sell', 'fard_demand', 'transfer', 'construction'].forEach(k => pm[k] = pm[k].concat('accounts')); api(admin, 'savePermissions', { map: pm }); }
+
 const boot = api(acc, 'bootstrap', {});
 const pid = boot.projects[0].id;
 const plots = api(acc, 'plots', { project_id: pid }).rows;
@@ -442,7 +460,7 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
     dashboard: api(admin, 'dashboard', { project_id: pid }), plots: api(admin, 'plots', { project_id: pid }), plot: api(admin, 'plot', { id: plot.id }),
     registry: api(admin, 'registryList', { project_id: pid }), case: api(admin, 'registryCase', { id: caseId }), approvals: api(admin, 'approvals', { project_id: pid }),
     approval: api(admin, 'approval', { id: cs.approvals[0].id }), customers: api(admin, 'customers', {}), customer: api(admin, 'customer', { id: c1 }),
-    land: api(admin, 'land', { project_id: pid }), map: api(admin, 'mapView', { project_id: pid }), settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
+    land: api(admin, 'land', { project_id: pid }), map: api(admin, 'mapView', { project_id: pid }), roles: api(lm, 'roleMap', {}), settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
   };
   for (const lang of ['en', 'ur']) {
     ui.S.lang = lang;

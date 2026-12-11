@@ -9,7 +9,7 @@
  */
 
 var ENUM = {
-  roles: ['admin', 'accounts', 'land_management', 'registry_officer', 'viewer'],
+  roles: ['admin', 'front_desk', 'accounts', 'land_management', 'registry_officer', 'viewer'],
   plotStatus: ['available', 'sold', 'payment_cleared', 'registry_in_process', 'registered', 'blocked'],
   construction: ['empty', 'started', 'residence'],
   category: ['residential', 'commercial'],
@@ -33,15 +33,15 @@ var CASE_ACTOR = {
  * (stored in the Settings tab as JSON). Admin is always allowed.
  */
 var PERMISSIONS = [
-  { key: 'sell', group: 'plots', roles: ['accounts'] },
+  { key: 'sell', group: 'plots', roles: ['front_desk'] },
   { key: 'payment_clear', group: 'plots', roles: ['accounts'] },
-  { key: 'fard_demand', group: 'plots', roles: ['accounts'] },
+  { key: 'fard_demand', group: 'plots', roles: ['front_desk'] },
   { key: 'cancel_sale', group: 'plots', roles: ['accounts'] },
   { key: 'repurchase', group: 'plots', roles: ['accounts'] },
-  { key: 'transfer', group: 'plots', roles: ['accounts'] },
-  { key: 'construction', group: 'plots', roles: ['accounts'] },
+  { key: 'transfer', group: 'plots', roles: ['front_desk'] },
+  { key: 'construction', group: 'plots', roles: ['front_desk'] },
   { key: 'edit_plot', group: 'plots', roles: [] },
-  { key: 'customers', group: 'plots', roles: ['accounts'] },
+  { key: 'customers', group: 'plots', roles: ['front_desk', 'accounts'] },
   { key: 'land', group: 'land', roles: ['land_management'] },
   { key: 'send_approval', group: 'registry', roles: ['accounts'] },
   { key: 'verify_approval', group: 'registry', roles: ['accounts'] },
@@ -55,10 +55,10 @@ var PERMISSIONS = [
   { key: 'record_in_office', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'hand_over', group: 'registry', roles: ['accounts', 'registry_officer'] },
   { key: 'cancel_case', group: 'registry', roles: [] },
-  { key: 'map', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
-  { key: 'see_name', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer', 'viewer'] },
-  { key: 'see_phone', group: 'privacy', roles: ['accounts', 'land_management', 'registry_officer'] },
-  { key: 'see_cnic', group: 'privacy', roles: ['accounts'] },
+  { key: 'map', group: 'privacy', roles: ['front_desk', 'accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_name', group: 'privacy', roles: ['front_desk', 'accounts', 'land_management', 'registry_officer', 'viewer'] },
+  { key: 'see_phone', group: 'privacy', roles: ['front_desk', 'accounts', 'land_management', 'registry_officer'] },
+  { key: 'see_cnic', group: 'privacy', roles: ['front_desk', 'accounts'] },
   { key: 'see_amount', group: 'privacy', roles: ['accounts'] },
 ];
 
@@ -266,6 +266,8 @@ var API = {
   saveTheme: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); Db.setSetting('theme', JSON.stringify(p.theme || {})); audit(u, 'theme.saved', 'Settings', '', p.theme); return true; } },
   saveSettings: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Settings.save(u, p); } },
   getSettings: { fn: function (u) { Auth.require(u, 'admin'); return Settings.get(); } },
+  /** Who does what, for the in-app responsibility chart (any signed-in user may read it). */
+  roleMap: { fn: function (u) { return { roles: ENUM.roles, defs: PERMISSIONS.map(function (d) { return { key: d.key, group: d.group }; }), map: Auth.permMap() }; } },
   getPermissions: { fn: function (u) { Auth.require(u, 'admin'); return { defs: PERMISSIONS, map: Auth.permMap() }; } },
   savePermissions: { write: true, fn: function (u, p) {
     Auth.require(u, 'admin');

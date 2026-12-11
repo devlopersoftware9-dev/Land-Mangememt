@@ -6,7 +6,18 @@
  * is set in Settings > Permissions (group "privacy").
  */
 var SiteMap = (function () {
+  var INVESTORS = 'Mian Asim Bashir, Fahim Rafiq';
   function can(u, k) { return Auth.allowed(u, k); }
+
+  /** Investor partners: their plots can be sold by the office. "Mian Asim Bashir(Fahad Aziz)" = sold to Fahad through Mian Asim. */
+  function invKey(s) { return str(s).toLowerCase().replace(/^\s*(mian|mr\.?|ch\.?|haji)\s+/, '').replace(/[^a-z]/g, ''); }
+  function investorOf(name, list) {
+    var n = str(name), i = n.indexOf('('), base = invKey(i < 0 ? n : n.slice(0, i));
+    var hit = list.filter(function (x) { return x.key && x.key === base; })[0];
+    if (!hit) return null;
+    var buyer = i < 0 ? '' : n.slice(i + 1).replace(/\)\s*$/, '').trim();
+    return { by: hit.name, buyer: buyer, stock: !buyer };
+  }
 
   /** Hide customer fields the user may not see (plots list, grid, status check). */
   function maskRows(u, data) {
@@ -52,6 +63,9 @@ var SiteMap = (function () {
       if (ENUM.finalCase.indexOf(c.status) < 0) cases[c.plot_id] = c;
       else if (c.status !== 'cancelled') done[c.plot_id] = c;
     });
+    var invList = str(setting('map_investors', INVESTORS)).split(/[,\n;]+/).map(function (x) { return { name: x.trim(), key: invKey(x) }; }).filter(function (x) { return x.key; });
+    var invCust = {}; Object.keys(customers).forEach(function (id) { var v = investorOf(customers[id].name, invList); if (v && v.stock) invCust[id] = v.by; });
+    var viaEv = {}; Db.all('PlotEvents').forEach(function (e) { if (e.event === 'transferred' && invCust[e.from_customer_id]) viaEv[e.plot_id] = e; });
     var rows = Views.plotRows(projectId), byNo = {};
     rows.forEach(function (r) {
       var k = cases[r.id], d = done[r.id];
@@ -59,6 +73,12 @@ var SiteMap = (function () {
         id: r.id, s: r.sale_status, size: r.size_marla, street: r.street, facing: r.facing, sold_on: r.sold_on || '',
         pp: r.pay_pending, reg_m: r.reg_m, pend_m: r.pend_m, cons: r.construction_status,
         cust: person(customers[r.customer_id]),
+        inv: (function () {
+          var c = customers[r.customer_id], v = c ? investorOf(c.name, invList) : null, e = viaEv[r.id];
+          if (!v && e && str(e.to_customer_id) === str(r.customer_id)) v = { by: invCust[e.from_customer_id], buyer: c ? c.name : '', stock: false };
+          if (v && !see.name) v.buyer = v.buyer ? '•••' : '';
+          return v;
+        })(),
         file: k ? { id: k.id, ref: k.reference, status: k.status, demand_date: k.demand_date || '', buyer: person(customers[k.customer_id]),
           pending: see.amount && bool(k.payment_pending) ? num(k.pending_amount) : '', pp: bool(k.payment_pending) } : null,
         reg: d ? { ref: d.reference, no: d.registry_no || '', date: d.registry_date || '', buyer: person(customers[d.customer_id]) } : null,
@@ -73,5 +93,5 @@ var SiteMap = (function () {
     };
   }
 
-  return { view: view, importSeed: importSeed, maskRows: maskRows };
+  return { view: view, importSeed: importSeed, maskRows: maskRows, INVESTORS: INVESTORS };
 })();

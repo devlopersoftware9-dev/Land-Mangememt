@@ -396,6 +396,22 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   api(admin, 'savePermissions', { map: Object.assign({}, keep, all) });
 }
 
+// ---------------- investor plots: shown as "investor – for sale"; "Investor(Buyer)" or a transfer from an investor = sold through them
+{
+  const free = api(admin, 'mapView', { project_id: pid }), nos = Object.keys(free.plots).filter(n => free.plots[n].s === 'available').slice(0, 3);
+  const inv = api(acc, 'saveCustomer', { name: 'Mian Asim Bashir', cnic: '33100-1111111-1' }), via = api(acc, 'saveCustomer', { name: 'Mian Asim Bashir(Fahad Aziz)', cnic: '33100-2222222-1' });
+  const buyer = api(acc, 'saveCustomer', { name: 'Nadeem', cnic: '33100-3333333-1' });
+  api(acc, 'sell', { plot_id: free.plots[nos[0]].id, customer_id: inv, date: '2026-03-01' });
+  api(acc, 'sell', { plot_id: free.plots[nos[1]].id, customer_id: via, date: '2026-03-02' });
+  api(acc, 'sell', { plot_id: free.plots[nos[2]].id, customer_id: inv, date: '2026-03-03' });
+  api(acc, 'transfer', { plot_id: free.plots[nos[2]].id, customer_id: buyer, date: '2026-03-04' });
+  const m = api(admin, 'mapView', { project_id: pid }), a = m.plots[nos[0]].inv, b = m.plots[nos[1]].inv, c = m.plots[nos[2]].inv;
+  ok(a && a.stock && a.by === 'Mian Asim Bashir', 'investor stock: ' + JSON.stringify(a));
+  ok(b && !b.stock && b.buyer === 'Fahad Aziz', 'sold via investor (bracket): ' + JSON.stringify(b));
+  ok(c && !c.stock && c.buyer === 'Nadeem' && c.by === 'Mian Asim Bashir', 'sold via investor (transfer): ' + JSON.stringify(c));
+  ok(api(admin, 'getSettings', {}).map_investors === 'Mian Asim Bashir, Fahim Rafiq', 'investor list default');
+}
+
 // ---------------- render every screen with real data (EN + UR)
 {
   const ui = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },

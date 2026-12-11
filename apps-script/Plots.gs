@@ -272,11 +272,11 @@ var Land = (function () {
 
 /** Settings: rates and approval emails. */
 var Settings = (function () {
-  var KEYS = ['director_email', 'approval_cc', 'sender_name', 'sender_department', 'link_valid_days', 'web_app_url', 'require_authenticated_reply', 'backup_emails', 'backup_times', 'backup_on', 'map_watermark'];
+  var KEYS = ['director_email', 'approval_cc', 'sender_name', 'sender_department', 'link_valid_days', 'web_app_url', 'require_authenticated_reply', 'backup_emails', 'backup_times', 'backup_on', 'map_watermark', 'map_investors'];
 
   function get() {
     var out = {};
-    KEYS.forEach(function (k) { out[k] = setting(k, k === 'map_watermark' ? 'Royal City' : ''); });
+    KEYS.forEach(function (k) { out[k] = setting(k, k === 'map_watermark' ? 'Royal City' : k === 'map_investors' ? SiteMap.INVESTORS : ''); });
     return out;
   }
 

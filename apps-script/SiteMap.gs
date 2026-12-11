@@ -36,8 +36,9 @@ var SiteMap = (function () {
 
   function view(u, projectId) {
     Auth.need(u, 'map');
-    var meta = null; try { meta = JSON.parse(setting('map_meta_' + projectId, '') || 'null'); } catch (e) {}
-    var shapes = Db.where('MapShapes', 'project_id', projectId);
+    var meta = null, shapes, bundle = typeof MapData !== 'undefined' ? MapData.forProject(projectId) : null;
+    if (bundle) { meta = bundle; shapes = bundle.items.map(function (i) { return { plot_no: i.no, kind: i.kind, d: i.d, cx: i.cx, cy: i.cy, w: i.w, h: i.h, note: i.note || '', tags: i.tags || [] }; }); }
+    else { try { meta = JSON.parse(setting('map_meta_' + projectId, '') || 'null'); } catch (e) {} shapes = Db.where('MapShapes', 'project_id', projectId); }
     if (!meta || !shapes.length) return { empty: true };
     var see = { name: can(u, 'see_name'), phone: can(u, 'see_phone'), cnic: can(u, 'see_cnic'), amount: can(u, 'see_amount') };
     var person = function (c) {
@@ -64,8 +65,8 @@ var SiteMap = (function () {
       };
     });
     return {
-      view: meta.view, base: meta.base, texts: meta.texts, not_on_map: meta.not_on_map, see: see, watermark: str(setting('map_watermark', 'Royal City')) === '-' ? '' : setting('map_watermark', 'Royal City'),
-      shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note }; }),
+      view: meta.view, base: meta.base, kerb: meta.kerb || '', green: meta.green || '', texts: meta.texts, not_on_map: meta.not_on_map, see: see, watermark: str(setting('map_watermark', 'Royal City')) === '-' ? '' : setting('map_watermark', 'Royal City'),
+      shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note, tags: s.tags || [] }; }),
       plots: byNo,
       north: num(setting('map_north', '135')), // compass: north's bearing on the drawing, clockwise from the top (RG2 PDF: N points bottom-right)
       ctx: typeof MapContext !== 'undefined' ? MapContext.forProject(projectId) : null,

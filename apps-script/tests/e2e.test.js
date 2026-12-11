@@ -59,7 +59,7 @@ const ctx = {
   HtmlService: {},
 };
 vm.createContext(ctx);
-for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'SiteMap.gs']) {
+for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'MapData.gs', 'SiteMap.gs']) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 }
 
@@ -379,7 +379,9 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   const all = { map: ['accounts', 'land_management', 'registry_officer', 'viewer'], see_name: ['accounts', 'land_management'], see_phone: ['accounts'], see_cnic: ['accounts'], see_amount: ['accounts'] };
   const keep = ctx.Auth.permMap(); api(admin, 'savePermissions', { map: Object.assign({}, keep, all) });
   const ma = api(admin, 'mapView', { project_id: pid }), sold = Object.keys(ma.plots).find(k => ma.plots[k].cust);
-  ok(ma.shapes.length === seed.items.length && ma.base.length > 1000 && sold, 'map: admin gets shapes, drawing and a sold plot ' + sold);
+  ok(ma.shapes.length > 300 && ma.base.length > 1000 && sold, 'map: admin gets shapes, drawing and a sold plot ' + sold);
+  const tg = n => (ma.shapes.find(x => x.no === n) || {}).tags || [];
+  ok(tg('22.01').includes('corner') && tg('22.01').includes('park') && tg('21.30').includes('main') && !tg('24.10').length && ma.kerb.length > 1000 && ma.ctx && ma.ctx.labels, 'map: revised plan with corner / park-facing / main-road tags (+10%)');
   ok(ma.plots[sold].cust.name && ma.plots[sold].cust.phone !== undefined && ma.see.phone && ma.see.cnic, 'map: admin sees name / phone / cnic');
   const mc = api(acc, 'mapView', { project_id: pid }); ok(mc.plots[sold].cust.name && mc.see.phone, 'map: accounts sees name + phone');
   const ml = api(lm, 'mapView', { project_id: pid });

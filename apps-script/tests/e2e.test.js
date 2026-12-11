@@ -412,6 +412,24 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   ok(api(admin, 'getSettings', {}).map_investors === 'Mian Asim Bashir, Fahim Rafiq', 'investor list default');
 }
 
+// ---------------- resale: a sold plot the owner asked us to sell shows as "for sale" with the owner's name; never on an unsold plot
+{
+  const m0 = api(admin, 'mapView', { project_id: pid }), nos = Object.keys(m0.plots).filter(n => m0.plots[n].s === 'available').slice(0, 2);
+  const own = api(acc, 'saveCustomer', { name: 'Resale Owner', cnic: '33100-4444444-1' }), nb = api(acc, 'saveCustomer', { name: 'New Buyer', cnic: '33100-5555555-1' });
+  const id = m0.plots[nos[0]].id;
+  api(acc, 'sell', { plot_id: id, customer_id: own, date: '2026-04-01' });
+  ok(!apiErr(admin, 'mapResale', { plot_id: m0.plots[nos[1]].id, on: true }).ok, 'resale refused on an unsold plot');
+  ok(m0.can_resale === true, 'admin can mark resale');
+  api(admin, 'mapResale', { plot_id: id, on: true });
+  let r = api(admin, 'mapView', { project_id: pid }).plots[nos[0]].inv;
+  ok(r && r.resale && r.stock && r.by === 'Resale Owner', 'resale shows owner: ' + JSON.stringify(r));
+  api(acc, 'transfer', { plot_id: id, customer_id: nb, date: '2026-04-05' });
+  r = api(admin, 'mapView', { project_id: pid }).plots[nos[0]].inv;
+  ok(r && r.resale && !r.stock && r.buyer === 'New Buyer' && r.by === 'Resale Owner', 'resold: ' + JSON.stringify(r));
+  api(admin, 'mapResale', { plot_id: id, on: false });
+  ok(!api(admin, 'mapView', { project_id: pid }).plots[nos[0]].inv, 'resale removed');
+}
+
 // ---------------- render every screen with real data (EN + UR)
 {
   const ui = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },

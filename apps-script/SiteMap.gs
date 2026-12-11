@@ -65,6 +65,7 @@ var SiteMap = (function () {
     });
     var invList = str(setting('map_investors', INVESTORS)).split(/[,\n;]+/).map(function (x) { return { name: x.trim(), key: invKey(x) }; }).filter(function (x) { return x.key; });
     var invCust = {}; Object.keys(customers).forEach(function (id) { var v = investorOf(customers[id].name, invList); if (v && v.stock) invCust[id] = v.by; });
+    var resale = resaleMap();
     var viaEv = {}; Db.all('PlotEvents').forEach(function (e) { if (e.event === 'transferred' && invCust[e.from_customer_id]) viaEv[e.plot_id] = e; });
     var rows = Views.plotRows(projectId), byNo = {};
     rows.forEach(function (r) {
@@ -76,6 +77,10 @@ var SiteMap = (function () {
         inv: (function () {
           var c = customers[r.customer_id], v = c ? investorOf(c.name, invList) : null, e = viaEv[r.id];
           if (!v && e && str(e.to_customer_id) === str(r.customer_id)) v = { by: invCust[e.from_customer_id], buyer: c ? c.name : '', stock: false };
+          var rs = resale[r.id];
+          if (!v && rs && r.customer_id && r.sale_status !== 'available' && r.sale_status !== 'blocked')
+            v = str(rs.c) === str(r.customer_id) ? { by: rs.by, buyer: '', stock: true, resale: true } : { by: rs.by, buyer: c ? c.name : '', stock: false, resale: true };
+          if (v && v.resale && !see.name) v.by = '•••';
           if (v && !see.name) v.buyer = v.buyer ? '•••' : '';
           return v;
         })(),
@@ -87,11 +92,27 @@ var SiteMap = (function () {
     return {
       view: meta.view, base: meta.base, kerb: meta.kerb || '', green: meta.green || '', texts: meta.texts, not_on_map: meta.not_on_map, see: see, watermark: str(setting('map_watermark', 'Royal City')) === '-' ? '' : setting('map_watermark', 'Royal City'),
       shapes: shapes.map(function (s) { return { no: s.plot_no, kind: s.kind, d: s.d, cx: num(s.cx), cy: num(s.cy), w: num(s.w), h: num(s.h), note: s.note, tags: s.tags || [] }; }),
-      plots: byNo,
+      plots: byNo, can_resale: can(u, 'sell'),
       north: num(setting('map_north', '135')), // compass: north's bearing on the drawing, clockwise from the top (RG2 PDF: N points bottom-right)
       ctx: typeof MapContext !== 'undefined' ? MapContext.forProject(projectId) : null,
     };
   }
 
-  return { view: view, importSeed: importSeed, maskRows: maskRows, INVESTORS: INVESTORS };
+  /** Sold plots the owner asked us to sell on their behalf: { plot_id: { c: owner customer id, by: owner name } } in setting map_resale. */
+  function resaleMap() { try { return JSON.parse(setting('map_resale', '{}') || '{}') || {}; } catch (e) { return {}; } }
+  function setResale(u, plotId, on) {
+    Auth.need(u, 'sell');
+    var p = Db.find('Plots', plotId); if (!p) fail('err.not_found');
+    var m = resaleMap();
+    if (on) {
+      if (!p.current_customer_id || p.sale_status === 'available' || p.sale_status === 'blocked') fail('err.resale_unsold');
+      var c = Db.find('Customers', p.current_customer_id);
+      m[p.id] = { c: p.current_customer_id, by: c ? c.name : '' };
+    } else delete m[p.id];
+    Db.setSetting('map_resale', JSON.stringify(m));
+    audit(u, on ? 'plot.resale_on' : 'plot.resale_off', 'Plots', p.id, { plot_no: p.plot_no });
+    return true;
+  }
+
+  return { view: view, importSeed: importSeed, maskRows: maskRows, setResale: setResale, INVESTORS: INVESTORS };
 })();

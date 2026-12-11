@@ -185,6 +185,7 @@ var API = {
   dashboard: { fn: function (u, p) { return Views.dashboard(p.project_id); } },
   plots: { fn: function (u, p) { return SiteMap.maskRows(u, Views.plots(p)); } },
   mapView: { fn: function (u, p) { return SiteMap.view(u, p.project_id); } },
+  mapResale: { write: true, fn: function (u, p) { return SiteMap.setResale(u, p.plot_id, !!p.on); } },
   plotGrid: { fn: function (u, p) {
     return { rows: SiteMap.maskRows(u, Views.plotRows(p.project_id)), streets: Db.where('Streets', 'project_id', p.project_id).sort(function (a, b) { return num(a.number) - num(b.number); }),
       customers: Db.all('Customers').map(function (c) { return { id: c.id, label: c.name + (c.father_name ? ' ' + c.relation + ' ' + c.father_name : '') + (c.cnic ? ' (' + c.cnic + ')' : '') + (c.phone ? ' ' + c.phone : '') }; }) };

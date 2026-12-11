@@ -1348,22 +1348,36 @@ function mapDragInit(L) {
   L.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
   L.addEventListener('contextmenu', e => { if (on || timer) e.preventDefault(); });
 }
+/** A person's plots for the table: their own, plus plots sold through them ("Name(Buyer)" customers or investor transfers), oldest date first. */
+function mapPerNos(o) {
+  const k = v => String(v || '').replace(/\(.*$/, '').toLowerCase().replace(/^\s*(mian|mr|ch|haji)\.?\s+/, '').replace(/[^a-z\u0600-\u06ff]/g, ''), me = k(o.name), set = new Set(o.nos);
+  if (me && !/\(/.test(o.name || '')) {
+    mapPeople().forEach(x => { if (/\(/.test(x.name || '') && k(x.name) === me) x.nos.forEach(n => set.add(n)); });
+    Object.keys(S.data.plots).forEach(n => { const p = S.data.plots[n]; if (p.inv && k(p.inv.by) === me) set.add(n); });
+  }
+  const tm = n => { const v = (S.data.plots[n] || {}).sold_on, d = v ? new Date(v).getTime() : NaN; return isNaN(d) ? Infinity : d; };
+  return [...set].sort((a, b) => tm(a) - tm(b) || a.localeCompare(b, undefined, { numeric: true }));
+}
 function mapPerson(o) {
   const box = document.getElementById('map-sug'); if (box) box.hidden = true;
   if (!o) { S.mapPer = null; mapDim(); mapPopClose(); const q = document.getElementById('map-q'); if (q) q.value = ''; render(); return; }
-  S.mapPer = { name: o.name, nos: o.nos.slice() }; S.mapPopNo = null; S.mapSel = null;
+  const nos = mapPerNos(o);
+  S.mapPer = { name: o.name, nos }; S.mapPopNo = null; S.mapSel = null;
   if (S.mapSt) { S.mapSt = null; const sel = document.getElementById('map-st'); if (sel) sel.value = ''; }
   render();
   setTimeout(() => {
-    const sh = S.data.shapes.filter(x => o.nos.includes(x.no)); if (sh.length) mapZoomTo(sh, 120);
-    const own = n => { const p = S.data.plots[n] || {}, c = (p.reg && p.reg.buyer) || (p.file && p.file.buyer) || p.cust; return (c && c.name) || o.name || '—'; };
+    const sh = S.data.shapes.filter(x => nos.includes(x.no)); if (sh.length) mapZoomTo(sh, 120);
+    const own = n => { const p = S.data.plots[n] || {}, c = (p.reg && p.reg.buyer) || (p.file && p.file.buyer) || p.cust, nm = (c && c.name) || o.name || '—', m = /^(.*?)\s*\((.+)\)\s*$/.exec(nm);
+      if (p.inv && !p.inv.stock) return `${esc(p.inv.buyer || (m ? m[2] : nm))}<div class="text-xs" style="color:${COLORS.investor}">${esc(t('map.inv_via', { by: p.inv.by }))}</div>`;
+      return m ? `${esc(m[2])}<div class="text-xs" style="color:${COLORS.investor}">${esc(t('map.inv_via', { by: m[1] }))}</div>` : esc(nm); };
+    const stx = n => { const p = S.data.plots[n] || {}; return p.s ? L('plotStatus', p.s) + (p.inv && !p.inv.stock ? `<div class="text-xs" style="color:${COLORS.investor}">${t('map.inv_sold')}</div>` : '') : '—'; };
     mapPop(`<div class="p-3"><div class="text-xs text-slate-500">${t('map.customer')}</div><div class="text-lg font-semibold">${esc(o.name || '—')}</div>
       ${o.father ? `<div class="text-sm text-slate-500">${esc(o.rel || 's/o')} ${esc(o.father)}</div>` : ''}${o.phone ? `<div class="text-sm num">📱 ${esc(o.phone)}</div>` : ''}
-      <div class="text-sm mt-2 mb-1">${t('map.n_plots', { n: o.nos.length })}:</div>
-      <div style="max-height:45vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px"><table class="mp-tbl"><thead><tr><th>${t('map.search')}</th><th>${t('map.owner')}</th><th>${t('map.sold_on')}</th><th>${t('map.size')}</th><th>${t('map.status')}</th></tr></thead><tbody>${o.nos.map(n => { const p = S.data.plots[n] || {}; return `<tr onclick="mapGoTo(S.data.shapes.find(x=>x.no==='${esc(n)}'));mapDetail('${esc(n)}')"><td><span class="map-sug-p" style="background:${p.s ? COLORS[p.s] : '#94a3b8'}">${esc(n)}</span></td><td>${esc(own(n))}</td><td class="num">${esc(p.sold_on ? dmy(p.sold_on) : '—')}</td><td class="num">${p.size !== undefined && p.size !== '' ? esc(p.size) + ' ' + t('area.marla') : '—'}</td><td>${p.s ? L('plotStatus', p.s) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+      <div class="text-sm mt-2 mb-1">${t('map.n_plots', { n: nos.length })}:</div>
+      <div style="max-height:45vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px"><table class="mp-tbl"><thead><tr><th>${t('map.search')}</th><th>${t('map.owner')}</th><th>${t('map.sold_on')}</th><th>${t('map.size')}</th><th>${t('map.status')}</th></tr></thead><tbody>${nos.map(n => { const p = S.data.plots[n] || {}; return `<tr onclick="mapGoTo(S.data.shapes.find(x=>x.no==='${esc(n)}'));mapDetail('${esc(n)}')"><td><span class="map-sug-p" style="background:${p.s ? COLORS[p.s] : '#94a3b8'}">${esc(n)}</span></td><td>${own(n)}</td><td class="num">${esc(p.sold_on ? dmy(p.sold_on) : '—')}</td><td class="num">${p.size !== undefined && p.size !== '' ? esc(p.size) + ' ' + t('area.marla') : '—'}</td><td>${stx(n)}</td></tr>`; }).join('')}</tbody></table></div>
       <div hidden>
-      <div class="flex flex-wrap gap-1.5">${o.nos.map(n => { const p = S.data.plots[n]; return `<button class="map-sug-p cursor-pointer" style="background:${p ? COLORS[p.s] : '#94a3b8'};font-size:13px;padding:3px 10px" onclick="mapGoTo(S.data.shapes.find(x=>x.no==='${esc(n)}'));mapDetail('${esc(n)}')">${esc(n)}</button>`; }).join('')}</div>
-      <div class="text-xs text-slate-500 mt-2">${o.nos.map(n => S.data.plots[n] ? `${esc(n)}: ${L('plotStatus', S.data.plots[n].s)}` : '').filter(Boolean).join(' · ')}</div>
+      <div class="flex flex-wrap gap-1.5">${nos.map(n => { const p = S.data.plots[n]; return `<button class="map-sug-p cursor-pointer" style="background:${p ? COLORS[p.s] : '#94a3b8'};font-size:13px;padding:3px 10px" onclick="mapGoTo(S.data.shapes.find(x=>x.no==='${esc(n)}'));mapDetail('${esc(n)}')">${esc(n)}</button>`; }).join('')}</div>
+      <div class="text-xs text-slate-500 mt-2">${nos.map(n => S.data.plots[n] ? `${esc(n)}: ${L('plotStatus', S.data.plots[n].s)}` : '').filter(Boolean).join(' · ')}</div>
       </div><button class="inp text-sm mt-3" onclick="mapPerson(null)">✕ ${t('map.clear_person')}</button></div>`, null, true);
   }, 30);
 }

@@ -2727,18 +2727,19 @@ var Notices = (function () {
     { no: 5, name: 'Liveable', name_ur: 'رہائش کے قابل گھر', months: 16, deadline: '2027-10-20' },
   ];
 
-  var SIGN = '\n\nعرفان بیگ\nمینیجنگ ڈائریکٹر\nرفیق بلڈرز اینڈ ڈیولپرز';
+  var SIGN = '\n\nرفیق بلڈرز اینڈ ڈیولپرز';
+  var OLD_SIGN = 'عرفان بیگ\nمینیجنگ ڈائریکٹر\n';
   /** Letter text. {placeholders} are filled per plot; see the list in the UI. */
   var DEFAULT_TEMPLATES = {
-    notice: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n' +
+    notice: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n{history}' +
       'ایگریمنٹ کے مطابق آپ کو مندرجہ بالا مشروط رعایت اس شرط پر دی گئی ہے کہ آپ قبضہ کی تاریخ {possession} سے {months} ماہ کے اندر یعنی {deadline} تک {stage} کا مرحلہ مکمل کر لیں گے۔\n' +
-      'آپ سے گزارش ہے کہ مقررہ تاریخ تک یہ مرحلہ مکمل کر لیں۔ واضح رہے کہ اگر {deadline} تک {stage} کا مرحلہ مکمل نہ ہوا تو آپ اس مرحلے کی رعایت -/{disc_total} کے حقدار نہیں رہیں گے۔\n' +
+      'اگر آپ اس مرحلے کی رعایت برقرار رکھنا چاہتے ہیں تو {deadline} تک اپنا گھر {stage} کے مرحلے تک لے جائیں۔ واضح رہے کہ اگر {deadline} تک {stage} کا مرحلہ مکمل نہ ہوا تو آپ اس مرحلے کی رعایت -/{disc_total} کے حقدار نہیں رہیں گے۔\n' +
       'کسی بھی قسم کی رہنمائی یا مزید معلومات کے لیے آپ ہمارے آفس سے رابطہ کر سکتے ہیں۔\n\nآپ کے تعاون کا بہت شکریہ' + SIGN,
-    reminder: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n' +
+    reminder: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n{history}' +
       'یہ خط آپ کو یاد دہانی کے طور پر بھیجا جا رہا ہے۔ جیسا کہ آپ کو پہلے خط کے ذریعے اطلاع دی گئی تھی، آپ مندرجہ بالا رعایت کے حقدار ہیں۔ اس رعایت کو برقرار رکھنے کے لیے ضروری ہے کہ آپ {deadline} تک {stage} کا مرحلہ مکمل کریں۔\n' +
       'واضح رہے کہ اگر مقررہ وقت یعنی {deadline} تک یہ مرحلہ مکمل نہ ہوا تو آپ طے شدہ ڈسکاؤنٹ -/{disc_total} کے حقدار نہیں رہیں گے۔\n' +
       'کسی بھی قسم کی رہنمائی یا مزید معلومات کے لیے آپ ہمارے آفس سے رابطہ کر سکتے ہیں۔\n\nآپ کے تعاون کا بہت شکریہ' + SIGN,
-    termination: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n' +
+    termination: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n{history}' +
       'ایگریمنٹ کے مطابق آپ نے قبضہ کی تاریخ {possession} سے {months} ماہ کے اندر یعنی {deadline} تک {stage} کا مرحلہ مکمل کرنا تھا اور اسی بنیاد پر آپ کو مندرجہ بالا مشروط رعایت دی گئی تھی۔ اس بارے میں آپ کو {prev_letters} کے ذریعے باضابطہ اطلاع بھی دی گئی تھی۔\n' +
       'لہٰذا ہمیں آپ کو یہ اطلاع دیتے ہوئے نہایت افسوس ہو رہا ہے کہ مقررہ مدت میں یہ مرحلہ مکمل نہ ہونے کی وجہ سے آپ کو ملنے والا ڈسکاؤنٹ -/{disc_total} ختم کر دیا گیا ہے اور اب یہ رقم آپ کے ذمہ واجب الادا ہے۔\n' +
       '{next_line}\n' +
@@ -2748,7 +2749,12 @@ var Notices = (function () {
 
   function json(key, fallback) { try { var v = JSON.parse(setting(key, '') || 'null'); return v || fallback; } catch (e) { return fallback; } }
   function stages() { return json('cn_stages', DEFAULT_STAGES); }
-  function templates() { return Object.assign({}, DEFAULT_TEMPLATES, json('cn_templates', {})); }
+  function templates() {
+    var saved = json('cn_templates', {});
+    // letters are signed by the company only (user, 12 Dec 2026)
+    Object.keys(saved).forEach(function (k) { saved[k] = String(saved[k]).split(OLD_SIGN).join(''); });
+    return Object.assign({}, DEFAULT_TEMPLATES, saved);
+  }
   function config() {
     return { stages: stages(), templates: templates(), defaults: DEFAULT_TEMPLATES, possession: setting('cn_possession', '2026-06-20'),
       prefix: setting('cn_prefix', 'R2'), letterhead: setting('cn_letterhead', 'blank') };

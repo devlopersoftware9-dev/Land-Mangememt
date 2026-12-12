@@ -2707,6 +2707,9 @@ const CN_FONT_URL = ['https:', '', 'fonts.googleapis.com', 'css2?family=Noto+Nas
 const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 14mm 16mm; } body { margin: 0; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 15px; line-height: 2.1; color: #111; direction: rtl; }
   .page { page-break-after: always; } .page:last-child { page-break-after: auto; } .page.lh { padding-top: 38mm; }
+  /* letters print with no page margin, so the browser adds no date / title / about:blank / page number lines (user, 12 Dec 2026); the margin is padding instead */
+  @page letter { size: A4; margin: 0; }
+  @media print { .page { page: letter; padding: 14mm 16mm; box-sizing: border-box; height: 296mm; overflow: hidden; } .page.lh { padding-top: 52mm; } }
   .hd { text-align: center; font-size: 20px; border-bottom: 2px solid #111; margin-bottom: 8px; line-height: 1.8; } .row { display: flex; justify-content: space-between; }
   .ref { font-size: 13px; } .to { margin: 6px 0; } h2 { text-align: center; font-size: 18px; margin: 8px 0; text-decoration: underline; }
   .kv { border-collapse: collapse; margin: 0 0 8px; } .kv td { border: 1px solid #333; padding: 0 10px; } .kv td:first-child { background: #f3f4f6; }

@@ -2656,11 +2656,13 @@ function cnParseTracker(text) {
   const H = lines[hi].map(c => c.trim()), col = n => H.indexOf(n), get = (l, n) => (col(n) >= 0 ? String(l[col(n)] || '').trim() : '');
   const ord = ['1st', '2nd', '3rd', '4th', '5th'], money = v => String(v).replace(/[^\d.]/g, '');
   const via = v => /whats/i.test(v) ? 'whatsapp' : 'hand', got = v => !!v && !/^(n\/?a|pending)$/i.test(v);
+  // a scan cell may hold the receiving link itself (copied from the published sheet)
+  const link = v => (/https?:\/\/\S+/.exec(v) || [''])[0], note = v => link(v) ? '' : v;
   return lines.slice(hi + 1).filter(l => /^\d+(\.\d+)?$/.test(String(l[col('Plot No')] || '').trim())).map(l => {
     const pos = cnDate(get(l, 'Possession Date')), notices = [];
-    if (/sent/i.test(get(l, '1stNoticeStatus'))) { const sc = get(l, '1stNoticeRegNo'); notices.push({ stage: 1, kind: 'notice', letter_no: 'R2/01/001', letter_date: '2026-06-20', status: got(sc) && !/whats/i.test(sc) ? 'received' : 'sent', sent_via: via(sc), notes: sc }); }
-    const rs = get(l, '1NoticeRegScan'); if (got(rs)) notices.push({ stage: 1, kind: 'reminder', letter_no: 'R2/01/002', letter_date: '2026-08-11', status: /whats/i.test(rs) ? 'sent' : 'received', sent_via: via(rs), notes: rs });
-    const ts = get(l, '1stStageNoticeTerminationDiscReceivingScan'); if (got(ts)) notices.push({ stage: 1, kind: 'termination', letter_no: 'R2/01/003', letter_date: '2026-09-10', status: /receiv/i.test(ts) ? 'received' : 'sent', sent_via: via(ts), notes: ts });
+    if (/sent/i.test(get(l, '1stNoticeStatus'))) { const sc = get(l, '1stNoticeRegNo'); notices.push({ stage: 1, kind: 'notice', letter_no: 'R2/01/001', letter_date: '2026-06-20', status: got(sc) && !/whats/i.test(sc) ? 'received' : 'sent', sent_via: via(sc), scan_url: link(sc), notes: note(sc) }); }
+    const rs = get(l, '1NoticeRegScan'); if (got(rs)) notices.push({ stage: 1, kind: 'reminder', letter_no: 'R2/01/002', letter_date: '2026-08-11', status: /whats/i.test(rs) ? 'sent' : 'received', sent_via: via(rs), scan_url: link(rs), notes: note(rs) });
+    const ts = get(l, '1stStageNoticeTerminationDiscReceivingScan'); if (got(ts)) notices.push({ stage: 1, kind: 'termination', letter_no: 'R2/01/003', letter_date: '2026-09-10', status: /receiv/i.test(ts) || link(ts) ? 'received' : 'sent', sent_via: via(ts), scan_url: link(ts), notes: note(ts) });
     for (let i = 1; i < 5; i++) if (/sent/i.test(get(l, ord[i] + 'NoticeStatus'))) notices.push({ stage: i + 1, kind: 'notice', letter_no: get(l, ord[i] + 'NoticeRegNo'), letter_date: cnDate(get(l, ord[i] + 'StageNotice')), status: 'sent' });
     return { plot_no: get(l, 'Plot No'), marla: get(l, 'Marla'), owner_name: get(l, 'Owner Name'), cnic: get(l, 'CNIC'), address: get(l, 'Address'),
       agreement_date: cnDate(get(l, 'Sale Agreement Date')), possession_date: pos, possession_applied: /apply/i.test(get(l, 'Possession file Start Y/N')),

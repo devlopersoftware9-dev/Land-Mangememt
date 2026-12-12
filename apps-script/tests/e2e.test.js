@@ -458,7 +458,7 @@ let cnData;
   const tsv = [
     ['', '', '', '', '', '', '1st Stage Start House Construction'].join('\t'),
     ['Plot No', 'Marla', 'Sale Agreement Date', 'Owner Name', 'CNIC', 'Address', 'Possession Date', '1stStage', '1stStageDisAmount/Marla', '1stStageDisAmountTotal', '1stStageDeadline', '1stStageNotice', '1stNoticeEligible', '1stNoticeStatus', '1stNoticeRegNo', 'Possession file Start Y/N', '1stNoticeReminderEligible', '1stNoticeReminderStatus', '1NoticeRegScan', 'Construction Start Y/N', 'x', 'y', 'z', '1stStageNoticeTerminationDiscReceivingScan', '2ndStage', '2ndStageDisAmount/Marla', '3rdStageDisAmount/Marla'].join('\t'),
-    ['21.30', '8.5', 'Sep 20, 2025', 'M Saeed', '', 'House 23, St 2', '20-Jun-2026', 'Start House', '50,000', '425,000', '20-Aug-2026', '16-Jun-2026', 'NO', 'Sent', 'Receiving', '', 'YES', 'Pending', 'Reminder Receiving', 'N', '', '', '', 'Receiving', '1st Lintel', '30,000', '20,000'].join('\t'),
+    ['21.30', '8.5', 'Sep 20, 2025', 'M Saeed', '', 'House 23, St 2', '20-Jun-2026', 'Start House', '50,000', '425,000', '20-Aug-2026', '16-Jun-2026', 'NO', 'Sent', 'Receiving', '', 'YES', 'Pending', 'Reminder Receiving', 'N', '', '', '', 'https://drive.google.com/file/d/X/view', '1st Lintel', '30,000', '20,000'].join('\t'),
     ['22.05', '5.5', 'Feb 27, 2025', 'Investor', '', 'Not Send', '20-Jun-2026', 'Start House', '0', '0', '20-Aug-2026', '16-Jun-2026', 'NO', 'N/A', '', '', 'NO', 'N/A', '', 'Y', '', '', '', '', '', '0', '0'].join('\t'),
   ].join('\n');
   // parse with the UI parser, import with the API
@@ -470,6 +470,7 @@ let cnData;
   const rows = ux.cnParseTracker(tsv);
   ok(rows.length === 2 && rows[0].plot_no === '21.30' && rows[0].agreement_date === '2025-09-20' && rows[0].possession_date === '2026-06-20' && rows[0].disc[1] === '30000', 'tracker parsed: ' + JSON.stringify(rows[0]).slice(0, 160));
   ok(rows[0].notices.length === 3 && rows[0].notices[2].kind === 'termination' && rows[0].notices[1].letter_no === 'R2/01/002', 'stage 1 letters parsed');
+  ok(rows[0].notices[2].scan_url === 'https://drive.google.com/file/d/X/view' && rows[0].notices[2].status === 'received', 'scan link taken from the cell');
   ok(!apiErr(fd, 'cnImport', { project_id: pid, rows }).ok, 'only admin imports');
   let r = api(admin, 'cnImport', { project_id: pid, rows });
   ok(r.added === 2 && r.letters === 3 && !r.errors.length, 'imported: ' + JSON.stringify(r));

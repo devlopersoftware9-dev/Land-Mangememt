@@ -2713,12 +2713,21 @@ const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust:
   .body p { margin: 0 0 4px; text-align: justify; } .body p.gap { height: 6px; }
   .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; } .label { border: 1px dashed #777; padding: 4mm 6mm; min-height: 30mm; page-break-inside: avoid; }
   @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { padding-top: 52mm; } }`;
+/** Keep every letter on one A4 sheet: shrink the text of a page that would spill onto a second sheet (user, 12 Dec 2026). */
+function cnFitPages(doc) {
+  const mm = 96 / 25.4, steps = [[15, 2.1], [14.5, 1.95], [14, 1.85], [13.5, 1.75], [13, 1.65], [12.5, 1.55], [12, 1.5], [11.5, 1.45]];
+  doc.querySelectorAll('.page').forEach(pg => {
+    const cs = doc.defaultView.getComputedStyle(pg), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const limit = (269 - (pg.classList.contains('lh') ? 38 : 0)) * mm * 0.97;
+    for (const [f, l] of steps) { pg.style.fontSize = f + 'px'; pg.style.lineHeight = String(l); if (pg.scrollHeight - pad <= limit) break; }
+  });
+}
 function cnPrintWin(html, title, w) {
   w = w || window.open('', '_blank'); if (!w) return toast(t('newtab_blocked'), true);
   w.document.open(); w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="stylesheet" href="${CN_FONT_URL}"><style>${CN_PRINT_CSS}</style></head><body>${html}</body></html>`);
   w.document.close(); w.focus();
   // print only once the Nastaliq font is really in (else the computer own Urdu font is used)
-  let done = false; const go = () => { if (done) return; done = true; setTimeout(() => w.print(), 300); };
+  let done = false; const go = () => { if (done) return; done = true; try { cnFitPages(w.document); } catch (e) {} setTimeout(() => w.print(), 300); };
   setTimeout(go, 8000);
   const want = () => Promise.all(['400', '700'].map(wt => w.document.fonts.load(`${wt} 16px "Noto Nastaliq Urdu"`, 'اردو')));
   const wait = n => want().then(f => (f.every(x => x.length) || n <= 0) ? w.document.fonts.ready.then(go) : new Promise(r => setTimeout(r, 300)).then(() => wait(n - 1)));

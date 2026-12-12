@@ -2441,8 +2441,8 @@ function cnSaleHtml(r, pd) {
   const cnic = allow('see_cnic') ? esc(c.cnic || '') : (c.cnic ? '•••' : '');
   return `<h3 class="font-semibold text-sm mb-1">${t('cn.hist_sale')}</h3>
     <div class="scroll-table mb-3"><table class="t text-sm">
-      <tr><th>${t('p.sold_on')}</th><th>${t('cn.hist_buyer')}</th><th>${t('c.father')}</th><th>${t('map.cnic')}</th><th>${t('cn.phone')}</th><th>${t('cn.address')}</th><th>${t('cn.hist_via')}</th><th>${t('cn.hist_by')}</th><th>${t('cn.hist_paid')}</th><th>${t('p.status')}</th></tr>
-      <tr><td class="num">${dmy(p.sold_on || sold.event_date)}</td><td><b>${esc(buyer || '')}</b></td><td>${esc(c.father_name || '')}</td><td class="num">${cnic}</td><td class="num">${esc(c.phone || '')}</td>
+      <tr><th>${t('plot')}</th><th>${t('area.marla')}</th><th>${t('p.sold_on')}</th><th>${t('cn.hist_buyer')}</th><th>${t('c.father')}</th><th>${t('map.cnic')}</th><th>${t('cn.phone')}</th><th>${t('cn.address')}</th><th>${t('cn.hist_via')}</th><th>${t('cn.hist_by')}</th><th>${t('cn.hist_paid')}</th><th>${t('p.status')}</th></tr>
+      <tr><td class="num font-medium">${esc(p.plot_no || r.plot_no)}</td><td class="num">${esc(p.size_marla || r.marla)}</td><td class="num">${dmy(p.sold_on || sold.event_date)}</td><td><b>${esc(buyer || '')}</b></td><td>${esc(c.father_name || '')}</td><td class="num">${cnic}</td><td class="num">${esc(c.phone || '')}</td>
         <td>${esc(c.address || '')}</td><td>${via ? esc(via) : t('company')}</td><td>${esc(by)}</td><td class="num">${p.payment_cleared_at ? dmy(String(p.payment_cleared_at).slice(0, 10)) : ''}</td><td>${esc(L('plotStatus', p.sale_status))}</td></tr></table></div>
     ${evs.length ? `<h3 class="font-semibold text-sm mb-1">${t('p.history')}</h3><div class="scroll-table mb-3"><table class="t text-sm">
       <tr><th>${t('date')}</th><th>${t('p.event')}</th><th>${t('p.from')}</th><th>${t('p.to')}</th><th>${t('p.reference')}</th><th>${t('by')}</th><th>${t('cn.notes')}</th></tr>

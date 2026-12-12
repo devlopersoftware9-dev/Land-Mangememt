@@ -2461,6 +2461,8 @@ function cnHistoryHtml(r, d, forPrint, pd) {
   const stageRows = xs.map(x => `<tr><td class="num">${x.st.no}</td><td>${sname(x.st)}</td><td class="num">${dmy(x.st.deadline)}</td>
     <td class="num">${x.disc ? fmt(x.disc) : '—'}</td><td class="num">${x.total ? fmt(x.total) : '—'}</td><td>${cnChip(x.state)}</td>
     <td class="num">${r['done_' + x.st.no] ? dmy(r['done_' + x.st.no]) : ''}</td><td class="num">${x.ls.length || ''}</td></tr>`).join('');
+  const sum = k => xs.reduce((a, x) => a + num(x[k]), 0);
+  const stageTotal = `<tr style="font-weight:600;background:#e2e8f0"><td></td><td>${t('land.total')}</td><td></td><td class="num">${fmt(sum('disc'))}</td><td class="num">${fmt(sum('total'))}</td><td></td><td></td><td class="num">${xs.reduce((a, x) => a + x.ls.length, 0) || ''}</td></tr>`;
   const letters = [].concat(...xs.map(x => x.ls.map(n => ({ n, st: x.st }))));
   const letterRows = letters.map(({ n, st }) => `<tr>
       <td class="num">${st.no}</td><td>${forPrint ? '' : cnLetterIcon(n) + ' '}${t('cn.k_' + n.kind)}</td><td class="num">${esc(n.letter_no || '—')}</td><td class="num">${dmy(n.letter_date)}</td>
@@ -2474,7 +2476,7 @@ function cnHistoryHtml(r, d, forPrint, pd) {
         <td class="num" style="color:#16a34a">${fmt(earned)}</td><td class="num" style="color:#0f766e">${fmt(kept)}</td><td class="num" style="color:#dc2626">${fmt(lost)}</td></tr></table></div>
     ${r.notes ? `<div class="text-sm text-slate-600 mb-2">📝 ${esc(r.notes)}</div>` : ''}
     <h3 class="font-semibold text-sm mb-1">${t('cn.hist_stages')}</h3>
-    <div class="scroll-table mb-3"><table class="t text-sm"><tr><th>#</th><th>${t('cn.stage')}</th><th>${t('cn.deadline')}</th><th>${t('cn.disc_marla')}</th><th>${t('cn.disc_total')}</th><th>${t('cn.status')}</th><th>${t('cn.hist_done_on')}</th><th>${t('cn.letters')}</th></tr>${stageRows}</table></div>
+    <div class="scroll-table mb-3"><table class="t text-sm"><tr><th>#</th><th>${t('cn.stage')}</th><th>${t('cn.deadline')}</th><th>${t('cn.disc_marla')}</th><th>${t('cn.disc_total')}</th><th>${t('cn.status')}</th><th>${t('cn.hist_done_on')}</th><th>${t('cn.letters')}</th></tr>${stageRows}${stageTotal}</table></div>
     <h3 class="font-semibold text-sm mb-1">${t('cn.letters')}</h3>
     <div class="scroll-table"><table class="t text-sm"><tr><th>${t('cn.stage')}</th><th>${t('cn.kind')}</th><th>${t('cn.letter_no')}</th><th>${t('cn.letter_date')}</th><th>${t('cn.status')}</th><th>${t('cn.hist_sent_on')}</th><th>${t('cn.via')}</th><th>${t('cn.hist_recv_on')}</th><th>${t('cn.scan')}</th><th>${t('cn.notes')}</th></tr>${letterRows}</table></div>`;
 }

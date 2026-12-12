@@ -247,6 +247,7 @@ var API = {
   cnDeleteNotice: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.removeNotice(u, p); } },
   cnAddSold: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.addSold(u, p); } },
   cnSaveConfig: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.saveConfig(u, p); } },
+  cnSaveEnvelope: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.saveEnvelope(u, p); } },
   cnImport: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.importRows(u, p); } },
 
   // land

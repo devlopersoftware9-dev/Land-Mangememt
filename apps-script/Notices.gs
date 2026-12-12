@@ -55,9 +55,19 @@ var Notices = (function () {
     Object.keys(saved).forEach(function (k) { saved[k] = String(saved[k]).split(OLD_SIGN).join(''); });
     return Object.assign({}, DEFAULT_TEMPLATES, saved);
   }
+  /** Envelope print: page size and where the address box sits, in mm from the top-left corner (user, 12 Dec 2026). */
+  var ENV_DEFAULT = { size: 'DL', w: 220, h: 110, x: 95, y: 42, bw: 115, font: 16 };
+  function envelope() { var e = Object.assign({}, ENV_DEFAULT, json('cn_envelope', {})); return e; }
+  function saveEnvelope(u, p) {
+    var e = {}; Object.keys(ENV_DEFAULT).forEach(function (k) { e[k] = k === 'size' ? str(p[k]) || 'custom' : Math.max(0, Math.min(500, num(p[k]) || ENV_DEFAULT[k])); });
+    Db.setSetting('cn_envelope', JSON.stringify(e));
+    audit(u, 'cn.envelope_saved', 'Settings', '', e);
+    return e;
+  }
+
   function config() {
     return { stages: stages(), templates: templates(), defaults: DEFAULT_TEMPLATES, possession: setting('cn_possession', '2026-06-20'),
-      prefix: setting('cn_prefix', 'R2'), letterhead: setting('cn_letterhead', 'blank') };
+      prefix: setting('cn_prefix', 'R2'), letterhead: setting('cn_letterhead', 'blank'), envelope: envelope() };
   }
 
   function rowsOf(projectId) { return Db.where('ConstructionDiscounts', 'project_id', String(projectId)); }
@@ -66,11 +76,13 @@ var Notices = (function () {
     var pid = String(required(projectId, 'project'));
     var notices = Db.where('Notices', 'project_id', pid), byCd = {};
     notices.forEach(function (n) { (byCd[n.cd_id] = byCd[n.cd_id] || []).push(n); });
-    var plots = {};
+    var plots = {}, cust = {};
     Db.where('Plots', 'project_id', pid).forEach(function (p) { plots[p.plot_no] = p; });
+    Db.all('Customers').forEach(function (c) { cust[c.id] = c; });
     var rows = rowsOf(pid).map(function (r) {
-      var p = plots[r.plot_no];
-      return Object.assign({}, r, { plot_id: p ? p.id : '', construction_status: p ? p.construction_status : '', notices: byCd[r.id] || [] });
+      var p = plots[r.plot_no], c = p ? cust[p.current_customer_id] || {} : {};
+      // phone for the envelope: the row's own, else the plot owner's from Customers
+      return Object.assign({}, r, { plot_id: p ? p.id : '', construction_status: p ? p.construction_status : '', phone: str(r.phone) || str(c.phone), notices: byCd[r.id] || [] });
     }).sort(function (a, b) { return num(a.plot_no) - num(b.plot_no); });
     return { config: config(), rows: rows, today: today(), next_no: nextNumbers(notices) };
   }
@@ -277,7 +289,7 @@ var Notices = (function () {
     return ins.id;
   }
 
-  return { KINDS: KINDS, onSale: onSale, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
+  return { KINDS: KINDS, onSale: onSale, saveEnvelope: saveEnvelope, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
     removeNotice: removeNotice, saveConfig: saveConfig, importRows: importRows, addSold: addSold, config: config };
 })();
 

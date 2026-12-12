@@ -503,6 +503,12 @@ let cnData;
   ok(/R2\/02\/001/.test(html3) && /R2\/01\/00\d/.test(html3), 'stage 3 notice cites stage 1 and 2 letters');
   ok(/پہلا لینٹر/.test(html3) && /رعایت ختم ہو چکی ہے/.test(html3) && /برقرار رکھنا چاہتے ہیں تو 20 مارچ 2027 تک/.test(html3), 'stage 3 notice: earlier discounts lost, keep this one by the date');
   ok(!/\{[a-z_]+\}/.test(html3), 'stage 3: no unfilled placeholders');
+  // envelopes: settings saved by notices staff, address box html has name, house no, address, phone
+  const env = api(fd, 'cnSaveEnvelope', { size: 'DL', w: 220, h: 110, x: 100, y: 40, bw: 110, font: 17 });
+  ok(env.x === 100 && api(fd, 'cnList', { project_id: pid }).config.envelope.font === 17, 'envelope settings saved');
+  const eh = ux.cnEnvHtml(Object.assign({}, r3, { phone: '0300-1112223' }), env);
+  ok(/width:220mm;height:110mm/.test(eh) && /left:100mm;top:40mm/.test(eh) && /21\.30/.test(eh) && /0300-1112223/.test(eh) && eh.indexOf(r3.address) > 0, 'envelope html');
+  if (process.env.CN_ENV) fs.writeFileSync(process.env.CN_ENV, '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + vm.runInContext('CN_PRINT_CSS', ux) + '@page env { size: 220mm 110mm; margin: 0; } .env { page: env; }</style></head><body>' + eh + eh + '</body></html>');
   ok(/کوئی نئی رعایت نہیں/.test(html3) && !/کوئی نئی رعایت نہیں/.test(html), 'notice says it is not a new discount (not in the withdrawal letter)');
   ok(/واجب الادا ہوگی/.test(html3) && !/وصول کی جائے گی/.test(html3), 'stage 3 line says the amount is payable by you');
   ok(!/کوئی نئی رعایت نہیں/.test(ux.cnLetterHtml(Object.assign({}, r3.notices.find(x => x.id === n3.made[0]), { stage: 2 }), r3, L)), 'other stages\' notices do not get the line');

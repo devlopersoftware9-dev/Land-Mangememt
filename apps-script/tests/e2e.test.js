@@ -59,7 +59,7 @@ const ctx = {
   HtmlService: {},
 };
 vm.createContext(ctx);
-for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'MapData.gs', 'SiteMap.gs']) {
+for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'MapData.gs', 'SiteMap.gs', 'Notices.gs']) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 }
 
@@ -448,6 +448,65 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   ok(!api(admin, 'mapView', { project_id: pid }).plots[nos[0]].inv, 'resale removed');
 }
 
+
+// ---------------- construction discount notices
+let cnData;
+{
+  api(admin, 'savePermissions', { map: Object.assign({}, ctx.Auth.permMap(), { notices: ['front_desk'] }) });
+  ok(!apiErr(acc, 'cnList', { project_id: pid }).ok, 'accounts cannot open notices by default');
+  ok(apiErr(fd, 'cnList', { project_id: pid }).ok, 'front desk can open notices');
+  const tsv = [
+    ['', '', '', '', '', '', '1st Stage Start House Construction'].join('\t'),
+    ['Plot No', 'Marla', 'Sale Agreement Date', 'Owner Name', 'CNIC', 'Address', 'Possession Date', '1stStage', '1stStageDisAmount/Marla', '1stStageDisAmountTotal', '1stStageDeadline', '1stStageNotice', '1stNoticeEligible', '1stNoticeStatus', '1stNoticeRegNo', 'Possession file Start Y/N', '1stNoticeReminderEligible', '1stNoticeReminderStatus', '1NoticeRegScan', 'Construction Start Y/N', 'x', 'y', 'z', '1stStageNoticeTerminationDiscReceivingScan', '2ndStage', '2ndStageDisAmount/Marla', '3rdStageDisAmount/Marla'].join('\t'),
+    ['21.30', '8.5', 'Sep 20, 2025', 'M Saeed', '', 'House 23, St 2', '20-Jun-2026', 'Start House', '50,000', '425,000', '20-Aug-2026', '16-Jun-2026', 'NO', 'Sent', 'Receiving', '', 'YES', 'Pending', 'Reminder Receiving', 'N', '', '', '', 'Receiving', '1st Lintel', '30,000', '20,000'].join('\t'),
+    ['22.05', '5.5', 'Feb 27, 2025', 'Investor', '', 'Not Send', '20-Jun-2026', 'Start House', '0', '0', '20-Aug-2026', '16-Jun-2026', 'NO', 'N/A', '', '', 'NO', 'N/A', '', 'Y', '', '', '', '', '', '0', '0'].join('\t'),
+  ].join('\n');
+  // parse with the UI parser, import with the API
+  const ux = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {} },
+    google: { script: { run: {}, history: { setChangeHandler() {}, push() {} }, url: { getLocation() {} } } }, console, setTimeout, clearTimeout, URL };
+  vm.createContext(ux);
+  vm.runInContext(fs.readFileSync(path.join(dir, 'Index.html'), 'utf8').split('<script>').pop().split('</script>')[0] + ';this.cnParseTracker=cnParseTracker;this.cnLetterHtml=cnLetterHtml;this.cnState=cnState;', ux);
+  const rows = ux.cnParseTracker(tsv);
+  ok(rows.length === 2 && rows[0].plot_no === '21.30' && rows[0].agreement_date === '2025-09-20' && rows[0].possession_date === '2026-06-20' && rows[0].disc[1] === '30000', 'tracker parsed: ' + JSON.stringify(rows[0]).slice(0, 160));
+  ok(rows[0].notices.length === 3 && rows[0].notices[2].kind === 'termination' && rows[0].notices[1].letter_no === 'R2/01/002', 'stage 1 letters parsed');
+  ok(!apiErr(fd, 'cnImport', { project_id: pid, rows }).ok, 'only admin imports');
+  let r = api(admin, 'cnImport', { project_id: pid, rows });
+  ok(r.added === 2 && r.letters === 3 && !r.errors.length, 'imported: ' + JSON.stringify(r));
+  r = api(admin, 'cnImport', { project_id: pid, rows });
+  ok(r.added === 0 && r.updated === 2 && r.letters === 0, 'import again updates, no double letters');
+  let L = api(fd, 'cnList', { project_id: pid });
+  const a = L.rows.find(x => x.plot_no === '21.30'), b = L.rows.find(x => x.plot_no === '22.05');
+  ok(a.plot_id && a.disc_2 === '30000' && a.notices.length === 3, 'row linked to plot 21.30, disc kept as text: ' + JSON.stringify(a).slice(0,300));
+  ok(L.next_no['1'] === 'R2/01/004' && L.next_no['2'] === 'R2/02/001', 'next letter numbers: ' + JSON.stringify(L.next_no));
+  // stage 2 deadline (20 Nov 2026) has passed: withdrawal letter is due for 21.30, none for the investor plot
+  ok(ux.cnState(a, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'need_termination', 'stage 2: withdrawal due');
+  ok(ux.cnState(b, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'na', 'no discount: no letter');
+  ok(ux.cnState(a, 1, Object.assign({}, L, { today: '2026-12-12' })).state === 'lost', 'stage 1 withdrawn');
+  const mk = api(fd, 'cnCreate', { stage: 2, kind: 'termination', letter_no: L.next_no['2'], letter_date: '2026-12-12', ids: [a.id, b.id] });
+  ok(mk.made.length === 2, 'letters made');
+  ok(api(fd, 'cnCreate', { stage: 2, kind: 'termination', letter_no: 'X', letter_date: '2026-12-12', ids: [a.id] }).skipped[0] === '21.30', 'same letter not made twice');
+  api(fd, 'cnMark', { notice_ids: [mk.made[0]], status: 'received', date: '2026-12-15', sent_via: 'hand', scan_url: 'https://drive.google.com/x' });
+  L = api(fd, 'cnList', { project_id: pid });
+  const n = L.rows.find(x => x.plot_no === '21.30').notices.find(x => x.id === mk.made[0]);
+  ok(n.status === 'received' && n.sent_on === '2026-12-15' && n.amount === String(30000 * 8.5) && n.scan_url, 'letter received: ' + JSON.stringify(n));
+  const html = ux.cnLetterHtml(n, L.rows.find(x => x.plot_no === '21.30'), L);
+  ok(/پہلا لینٹر/.test(html) && /20 نومبر 2026/.test(html) && /255,000/.test(html) && /R2\/02\/001/.test(html), 'withdrawal letter text filled');
+  ok(/پلستر/.test(html), 'withdrawal letter names the next stage (3rd)');
+  ok(!/\{[a-z_]+\}/.test(html), 'no unfilled placeholders');
+  if (process.env.CN_DUMP) fs.writeFileSync(process.env.CN_DUMP, '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + vm.runInContext('CN_PRINT_CSS', ux) + '</style></head><body>' + html + '</body></html>');
+  api(fd, 'cnDeleteNotice', { id: mk.made[1] });
+  ok(!apiErr(fd, 'cnDeleteNotice', { id: mk.made[0] }).ok, 'front desk cannot delete a sent letter');
+  api(fd, 'cnDone', { stage: 3, ids: [a.id], date: '2027-01-10' });
+  ok(api(fd, 'cnList', { project_id: pid }).rows.find(x => x.plot_no === '21.30').done_3 === '2027-01-10', 'stage marked done');
+  const cfg = api(admin, 'cnSaveConfig', { prefix: 'RG', templates: { notice: 'Custom {owner}' } });
+  ok(cfg.prefix === 'RG' && cfg.templates.notice === 'Custom {owner}' && cfg.templates.reminder.length > 50, 'config saved');
+  api(admin, 'cnSaveConfig', { prefix: 'R2', templates: { notice: cfg.defaults.notice } });
+  const added = api(fd, 'cnAddSold', { project_id: pid });
+  ok(added > 0, 'sold plots added: ' + added);
+  cnData = api(admin, 'cnList', { project_id: pid });
+}
+
 // ---------------- render every screen with real data (EN + UR)
 {
   const ui = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },
@@ -460,12 +519,12 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
     dashboard: api(admin, 'dashboard', { project_id: pid }), plots: api(admin, 'plots', { project_id: pid }), plot: api(admin, 'plot', { id: plot.id }),
     registry: api(admin, 'registryList', { project_id: pid }), case: api(admin, 'registryCase', { id: caseId }), approvals: api(admin, 'approvals', { project_id: pid }),
     approval: api(admin, 'approval', { id: cs.approvals[0].id }), customers: api(admin, 'customers', {}), customer: api(admin, 'customer', { id: c1 }),
-    land: api(admin, 'land', { project_id: pid }), map: api(admin, 'mapView', { project_id: pid }), roles: api(lm, 'roleMap', {}), settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
+    land: api(admin, 'land', { project_id: pid }), map: api(admin, 'mapView', { project_id: pid }), roles: api(lm, 'roleMap', {}), notices: cnData, settings: [api(admin, 'rates', {}), api(admin, 'getSettings', {}), api(admin, 'users', {}), api(admin, 'getPermissions', {})],
   };
   for (const lang of ['en', 'ur']) {
     ui.S.lang = lang;
     for (const [name, data] of Object.entries(screens)) {
-      try { const html = ui.VIEWS[name](data); ok(html.length > 200 && !/undefined|\[object Object\]/.test(html.replace(/=== undefined|!== undefined/g, '')), `render ${lang} ${name} (${html.length} chars)`); }
+      try { const html = ui.VIEWS[name](data); if (process.env.CN_DUMP && name === 'notices' && lang === 'en') fs.writeFileSync(process.env.CN_DUMP + '.page', html); ok(html.length > 200 && !/undefined|\[object Object\]/.test(html.replace(/=== undefined|!== undefined/g, '')), `render ${lang} ${name} (${html.length} chars)`); }
       catch (e) { ok(false, `render ${lang} ${name}: ${e.message}`); }
     }
   }

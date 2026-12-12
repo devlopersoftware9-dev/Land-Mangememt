@@ -41,6 +41,7 @@ var PERMISSIONS = [
   { key: 'transfer', group: 'plots', roles: ['front_desk'] },
   { key: 'construction', group: 'plots', roles: ['front_desk'] },
   { key: 'edit_plot', group: 'plots', roles: [] },
+  { key: 'notices', group: 'plots', roles: ['front_desk'] },
   { key: 'customers', group: 'plots', roles: ['front_desk', 'accounts'] },
   { key: 'land', group: 'land', roles: ['land_management'] },
   { key: 'send_approval', group: 'registry', roles: ['accounts'] },
@@ -236,6 +237,17 @@ var API = {
   construction: { write: true, fn: function (u, p) { Auth.need(u, 'construction'); return Plots.construction(u, p); } },
   savePlot: { write: true, fn: function (u, p) { Auth.need(u, 'edit_plot'); return Plots.savePlot(u, p); } },
   saveCustomer: { write: true, fn: function (u, p) { Auth.need(u, 'customers'); return Plots.saveCustomer(u, p); } },
+
+  // construction discount notices
+  cnList: { fn: function (u, p) { Auth.need(u, 'notices'); return Notices.list(u, p.project_id); } },
+  cnSave: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.save(u, p); } },
+  cnDone: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.done(u, p); } },
+  cnCreate: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.create(u, p); } },
+  cnMark: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.mark(u, p); } },
+  cnDeleteNotice: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.removeNotice(u, p); } },
+  cnAddSold: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.addSold(u, p); } },
+  cnSaveConfig: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.saveConfig(u, p); } },
+  cnImport: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.importRows(u, p); } },
 
   // land
   savePurchase: { write: true, fn: function (u, p) { Auth.need(u, 'land'); return Land.savePurchase(u, p); } },

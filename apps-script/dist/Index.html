@@ -165,7 +165,7 @@ setTimeout(function () { var a = document.getElementById('app'); if (a && !a.inn
 // ===================================================================== i18n
 const I18N = {
 en: {
-  perm: { map: 'See the society map', see_name: 'See customer name', see_phone: 'See customer phone no.', see_cnic: 'See customer CNIC', see_amount: 'See pending amount (Rs)', sell: 'Sell plot (Sold tick)', payment_clear: 'Payment Clear tick', fard_demand: 'Fard demand', cancel_sale: 'Cancel sale', repurchase: 'Repurchase (wapas liya)',
+  perm: { notices: 'Construction discount notices', map: 'See the society map', see_name: 'See customer name', see_phone: 'See customer phone no.', see_cnic: 'See customer CNIC', see_amount: 'See pending amount (Rs)', sell: 'Sell plot (Sold tick)', payment_clear: 'Payment Clear tick', fard_demand: 'Fard demand', cancel_sale: 'Cancel sale', repurchase: 'Repurchase (wapas liya)',
     transfer: 'Transfer to another customer', construction: 'Construction status', edit_plot: 'Edit plot details (size, E/W)', customers: 'Add / edit customers',
     land: 'Land purchase, intiqals, parcels', send_approval: 'Send Fard approval email', verify_approval: 'Check & Verify director reply', fard_jari: 'Select intiqal + Fard Jari',
     fard_received: 'Fard received', hand_over_fard: 'Hand over fard (Raasta A)', client_registry: 'Record client registry (Raasta A)', expense: 'Registry expense sheet + email',
@@ -184,11 +184,25 @@ en: {
   ctx_newtab: 'Open in new tab', ctx_here: 'Open here', newtab_blocked: 'The browser blocked the new tab – allow pop-ups for this site.', newtab_fail: 'Could not open a new tab – web app address not known yet.', app: 'Land Management', login: 'Login', logout: 'Logout', email: 'Email', password: 'Password', save: 'Save', saved: 'Saved.', edit: 'Edit', delete: 'Delete', deleted: 'Deleted.',
   filter: 'Filter', all: 'All', nothing: 'Nothing here.', date: 'Date', notes: 'Notes', reason: 'Reason', by: 'By', now: 'now',
   company: 'Company', plot: 'Plot', loading: 'Loading…', are_you_sure: 'Are you sure?', read_only: 'You can only view this.',
+  cn: { title: 'Notices – construction discount', intro: 'Plots that got a conditional discount for building a house. Pick a stage, tick plots, make the letter (number and date filled in), print it, then mark it sent and received with the receiving scan.',
+    add_plot: 'Plot', add_sold: 'All sold plots', import: 'Import old tracker', config: 'Stages & letter text', stage: 'Stage', deadline: 'Deadline', months_after: '{m} months after possession {d}', due_n: '{n} letters due',
+    lost_total: 'Discount lost / to be withdrawn', search: 'Plot no or owner', selected: '{n} selected', make: 'Make letter', mark: 'Sent / received', print: 'Print', labels: 'Address labels', mark_done: 'Stage done',
+    tick_help: 'Tick plots to make or mark letters.', owner: 'Owner', disc_marla: 'Discount / marla', disc_total: 'Total discount', status: 'Status', letters: 'Letters', empty: 'No plots yet – use “Import old tracker” or “All sold plots”.',
+    st_done: 'Stage done', st_na: 'No discount', st_lost: 'Discount withdrawn', st_need_notice: 'Notice due', st_need_reminder: 'Reminder due', st_need_termination: 'Deadline passed – withdraw', st_waiting: 'Waiting for deadline',
+    f_all: 'All', f_due: 'Letter due', f_need_notice: 'Notice due', f_need_reminder: 'Reminder due', f_need_termination: 'Withdrawal due', f_unsent: 'Made, not sent', f_not_received: 'Sent, not received', f_waiting: 'Waiting', f_lost: 'Withdrawn', f_done: 'Done', f_na: 'No discount',
+    k_notice: 'Notice', k_reminder: 'Reminder', k_termination: 'Discount withdrawn', kind: 'Letter', letter_no: 'Letter no', letter_date: 'Letter date', again: 'Make again even if this letter was already made', for_n: 'For {n} plots',
+    make_help: 'Plots that already have this letter for this stage are skipped. The letter opens for printing in a new tab.', make_print: 'Make & print', skipped: 'Already made, skipped: {list}', no_letters: 'No letters for the ticked plots in this stage.',
+    s_pending: 'Not sent', s_sent: 'Sent', s_received: 'Received', via: 'Sent by', v_hand: 'By hand', v_post: 'Post / registry', v_courier: 'Courier', v_whatsapp: 'WhatsApp', sent_on: 'sent', received_on: 'received',
+    scan: 'Receiving scan link', scan_open: 'Open receiving scan', notes: 'Notes', del_confirm: 'Delete this letter?', done_help: 'Mark the ticked plots as having completed this stage on this date.', undo_done: 'Not done (clear)',
+    agreement: 'Sale agreement date', possession: 'Possession date', done_date: 'Done on', applied: 'Applied for possession', excluded: 'Do not send letters (investor / office plot)', added_n: '{n} plots added.',
+    prefix: 'Letter no. prefix', paper: 'Paper', lh_blank: 'Letterhead pad (blank top)', lh_print: 'Plain paper (print heading)', stages: 'Stages (English, Urdu, months after possession, deadline)', months: 'Months',
+    stages_help: 'The deadline is what the letters say. Change it here if the brochure dates change.', tpl_notice: 'Notice text', tpl_reminder: 'Reminder text', tpl_termination: 'Discount withdrawn text', tpl_next_line: 'Next stage line (inside the withdrawn letter)', reset: 'Reset to default', placeholders: 'Fill-ins',
+    import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
   rl: { btn: 'Who does what', title: 'Who does what – staff responsibilities', intro: 'Each button belongs to a role. A person without that role cannot use the button, and every tick saves who did it and when. This chart is drawn from Settings → Permissions, so it changes when the permissions change.', flow1: '1. From plot sale to fard', flowA: 'Path A: client does the registry', flowB: 'Path B: company does the registry', cap1: 'Each box is a button only the role in that lane can press. The next button opens only after the previous step is done.', capB: 'The director approves by e-mail; the person who sent the e-mail then presses Check & Verify.', director: 'Director (e-mail)', approve: 'Approve|by e-mail', also: 'also', nobody: 'Admin only', cards: 'What each role can do', checks: 'Checks already in the app', talk: 'How to explain it to staff', cant: 'Cannot do anything else.', viewer_only: 'Only sees, cannot press any button.', admin_all: 'Everything: users, permissions, settings, cancel, edit.', dir_d: 'Not an app user. Approves or rejects the fard and expense e-mails.', edit: 'Change permissions',
     s_sell: 'Plot sale|data entry', s_payment_clear: 'Payment Clear', s_fard_demand: 'Fard demand', s_send_approval: 'Fard approval|e-mail', s_verify_approval: 'Check & Verify', s_fard_jari: 'Intiqal +|Fard Jari', s_fard_received: 'Fard received', s_hand_over_fard: 'Hand over fard', s_client_registry: 'Client registry|record', s_expense: 'Expense sheet|+ e-mail', s_expense_paid: 'Expense Paid', s_registry_done: 'Registry done', s_record_in_office: 'Record in office', s_hand_over: 'Hand over|registry',
     c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
     t1: 'Your role, your lane: show each person their coloured lane – only those boxes are theirs.', t2: 'Your own login: never use someone else\'s login, because every tick saves the login\'s name.', t3: 'A mistake? Do not fix it yourself – tell the Admin.', t4: 'Front Desk enters the sale; only Accounts clears the payment; then Front Desk raises the demand.' },
-  nav: { map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
+  nav: { notices: 'Notices', map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
   dash: { to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
   area: { no_purchase: 'Land purchase is not entered yet (Land → Add land purchase), so total and unallocated cannot be shown.', total: 'Total land purchased', non: 'Non-saleable', sale: 'Saleable (plots)', unalloc: 'Not yet allocated', kanal: 'Kanal', marla: 'Marla', sqft: 'Sq ft' },
   p: { search: 'Plot no, customer, CNIC', street: 'Street', size: 'Size', category: 'Category', status: 'Status', customer: 'Customer',
@@ -263,7 +277,7 @@ en: {
     history_locked: 'History cannot be edited.', setup_missing: 'Run Setup from the sheet menu first.', unknown_action: 'Unknown action.' },
 },
 ur: {
-  perm: { map: 'سوسائٹی کا نقشہ دیکھ سکے', see_name: 'کسٹمر کا نام دیکھ سکے', see_phone: 'کسٹمر کا فون نمبر دیکھ سکے', see_cnic: 'کسٹمر کا شناختی کارڈ دیکھ سکے', see_amount: 'باقی رقم دیکھ سکے', sell: 'پلاٹ فروخت (Sold ٹک)', payment_clear: 'پیمنٹ کلیئر ٹک', fard_demand: 'فرد ڈیمانڈ', cancel_sale: 'سیل منسوخ', repurchase: 'واپس خریدیں',
+  perm: { notices: 'تعمیراتی رعایت کے نوٹس', map: 'سوسائٹی کا نقشہ دیکھ سکے', see_name: 'کسٹمر کا نام دیکھ سکے', see_phone: 'کسٹمر کا فون نمبر دیکھ سکے', see_cnic: 'کسٹمر کا شناختی کارڈ دیکھ سکے', see_amount: 'باقی رقم دیکھ سکے', sell: 'پلاٹ فروخت (Sold ٹک)', payment_clear: 'پیمنٹ کلیئر ٹک', fard_demand: 'فرد ڈیمانڈ', cancel_sale: 'سیل منسوخ', repurchase: 'واپس خریدیں',
     transfer: 'دوسرے کسٹمر کو منتقلی', construction: 'تعمیر کا اسٹیٹس', edit_plot: 'پلاٹ کی تفصیل (سائز، رخ)', customers: 'کسٹمر شامل / تبدیل',
     land: 'زمین، انتقالات، رقبے', send_approval: 'فرد منظوری کی ای میل', verify_approval: 'ڈائریکٹر کے جواب کی تصدیق', fard_jari: 'انتقال منتخب + فرد جاری',
     fard_received: 'فرد وصول', hand_over_fard: 'فرد حوالے (راستہ A)', client_registry: 'کلائنٹ کی رجسٹری درج (راستہ A)', expense: 'رجسٹری اخراجات + ای میل',
@@ -282,11 +296,25 @@ ur: {
   ctx_newtab: 'نئے ٹیب میں کھولیں', ctx_here: 'یہیں کھولیں', newtab_blocked: 'براؤزر نے نیا ٹیب روک دیا – اس سائٹ کے لیے pop-ups کی اجازت دیں۔', newtab_fail: 'نیا ٹیب نہیں کھل سکا – ویب ایپ کا پتہ ابھی معلوم نہیں۔', app: 'لینڈ مینجمنٹ', login: 'لاگ اِن', logout: 'لاگ آؤٹ', email: 'ای میل', password: 'پاس ورڈ', save: 'محفوظ کریں', saved: 'محفوظ ہو گیا۔', edit: 'ترمیم', delete: 'حذف کریں', deleted: 'حذف ہو گیا۔',
   filter: 'تلاش', all: 'سب', nothing: 'کچھ نہیں۔', date: 'تاریخ', notes: 'نوٹ', reason: 'وجہ', by: 'کس نے', now: 'اب تک',
   company: 'کمپنی', plot: 'پلاٹ', loading: 'لوڈ ہو رہا ہے…', are_you_sure: 'کیا آپ کو یقین ہے؟', read_only: 'آپ صرف دیکھ سکتے ہیں۔',
+  cn: { title: 'نوٹسز – تعمیراتی رعایت', intro: 'وہ پلاٹ جن کو گھر بنانے کی شرط پر رعایت دی گئی۔ مرحلہ چنیں، پلاٹ ٹک کریں، خط بنائیں (نمبر اور تاریخ خود)، پرنٹ کریں، پھر بھیجا / وصول اور رسید کی اسکین لگائیں۔',
+    add_plot: 'پلاٹ', add_sold: 'تمام فروخت شدہ پلاٹ', import: 'پرانا ٹریکر امپورٹ', config: 'مراحل اور خط کی عبارت', stage: 'مرحلہ', deadline: 'آخری تاریخ', months_after: 'قبضہ {d} سے {m} ماہ', due_n: '{n} خط باقی',
+    lost_total: 'ختم ہونے والی رعایت', search: 'پلاٹ نمبر یا مالک', selected: '{n} منتخب', make: 'خط بنائیں', mark: 'بھیجا / وصول', print: 'پرنٹ', labels: 'پتے کے لیبل', mark_done: 'مرحلہ مکمل',
+    tick_help: 'خط بنانے یا مارک کرنے کے لیے پلاٹ ٹک کریں۔', owner: 'مالک', disc_marla: 'رعایت فی مرلہ', disc_total: 'کل رعایت', status: 'حالت', letters: 'خطوط', empty: 'ابھی کوئی پلاٹ نہیں – “پرانا ٹریکر امپورٹ” یا “تمام فروخت شدہ پلاٹ” دبائیں۔',
+    st_done: 'مرحلہ مکمل', st_na: 'رعایت نہیں', st_lost: 'رعایت ختم', st_need_notice: 'نوٹس باقی', st_need_reminder: 'یاد دہانی باقی', st_need_termination: 'تاریخ گزر گئی – رعایت ختم کریں', st_waiting: 'تاریخ کا انتظار',
+    f_all: 'سب', f_due: 'خط باقی', f_need_notice: 'نوٹس باقی', f_need_reminder: 'یاد دہانی باقی', f_need_termination: 'رعایت ختم کرنا باقی', f_unsent: 'بنا مگر بھیجا نہیں', f_not_received: 'بھیجا، وصول نہیں', f_waiting: 'انتظار', f_lost: 'رعایت ختم', f_done: 'مکمل', f_na: 'رعایت نہیں',
+    k_notice: 'نوٹس', k_reminder: 'یاد دہانی', k_termination: 'رعایت ختم', kind: 'خط', letter_no: 'خط نمبر', letter_date: 'خط کی تاریخ', again: 'دوبارہ بنائیں چاہے یہ خط پہلے بن چکا ہو', for_n: '{n} پلاٹس کے لیے',
+    make_help: 'جن پلاٹس کا اس مرحلے کا یہ خط پہلے بن چکا ہے وہ چھوڑ دیے جائیں گے۔ خط پرنٹ کے لیے نئے ٹیب میں کھلے گا۔', make_print: 'بنائیں اور پرنٹ کریں', skipped: 'پہلے سے بنے ہوئے، چھوڑ دیے: {list}', no_letters: 'ٹک کیے گئے پلاٹس کا اس مرحلے میں کوئی خط نہیں۔',
+    s_pending: 'نہیں بھیجا', s_sent: 'بھیج دیا', s_received: 'وصول ہو گیا', via: 'کیسے بھیجا', v_hand: 'دستی', v_post: 'ڈاک / رجسٹری', v_courier: 'کوریئر', v_whatsapp: 'واٹس ایپ', sent_on: 'بھیجا', received_on: 'وصول',
+    scan: 'رسید کی اسکین کا لنک', scan_open: 'رسید کی اسکین کھولیں', notes: 'نوٹ', del_confirm: 'یہ خط حذف کریں؟', done_help: 'ٹک کیے گئے پلاٹس کا یہ مرحلہ اس تاریخ کو مکمل مانا جائے گا۔', undo_done: 'مکمل نہیں (ہٹائیں)',
+    agreement: 'سیل ایگریمنٹ کی تاریخ', possession: 'قبضہ کی تاریخ', done_date: 'مکمل ہوا', applied: 'قبضہ کی درخواست دے دی', excluded: 'خط نہ بھیجیں (انویسٹر / آفس پلاٹ)', added_n: '{n} پلاٹ شامل ہو گئے۔',
+    prefix: 'خط نمبر کا شروع', paper: 'کاغذ', lh_blank: 'لیٹر ہیڈ پیڈ (اوپر خالی)', lh_print: 'سادہ کاغذ (عنوان پرنٹ)', stages: 'مراحل (انگریزی، اردو، قبضہ سے ماہ، آخری تاریخ)', months: 'ماہ',
+    stages_help: 'خط میں یہی آخری تاریخ لکھی جائے گی۔ بروشر کی تاریخ بدلے تو یہاں بدلیں۔', tpl_notice: 'نوٹس کی عبارت', tpl_reminder: 'یاد دہانی کی عبارت', tpl_termination: 'رعایت ختم کی عبارت', tpl_next_line: 'اگلے مرحلے کی سطر (رعایت ختم والے خط میں)', reset: 'اصل عبارت', placeholders: 'خود بھرنے والے',
+    import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
   rl: { btn: 'کون کیا کرے', title: 'کون کیا کرے – اسٹاف کی ذمہ داریاں', intro: 'ہر بٹن ایک رول کا ہے۔ جس کے پاس وہ رول نہیں، اس کے لیے بٹن کام نہیں کرتا، اور ہر ٹک پر محفوظ ہوتا ہے کہ کس نے اور کب کیا۔ یہ چارٹ سیٹنگز ← پرمیشنز سے بنتا ہے، اس لیے پرمیشن بدلنے پر خود بدل جاتا ہے۔', flow1: '1. پلاٹ کی فروخت سے فرد تک', flowA: 'راستہ A: کلائنٹ خود رجسٹری کرواتا ہے', flowB: 'راستہ B: کمپنی رجسٹری کرواتی ہے', cap1: 'ہر خانہ ایک بٹن ہے جو صرف اسی لین والا رول دبا سکتا ہے۔ پچھلا قدم مکمل ہونے کے بعد ہی اگلا بٹن کھلتا ہے۔', capB: 'ڈائریکٹر ای میل پر منظوری دیتا ہے؛ پھر ای میل بھیجنے والا Check & Verify کرتا ہے۔', director: 'ڈائریکٹر (ای میل)', approve: 'منظوری|ای میل پر', also: 'اور', nobody: 'صرف ایڈمن', cards: 'ہر رول کیا کر سکتا ہے', checks: 'ایپ میں پہلے سے لگے چیک', talk: 'اسٹاف کو ایسے سمجھائیں', cant: 'اس کے علاوہ کچھ نہیں کر سکتا۔', viewer_only: 'صرف دیکھ سکتا ہے، کوئی بٹن نہیں دبا سکتا۔', admin_all: 'سب کچھ: یوزرز، پرمیشنز، سیٹنگز، منسوخی، تبدیلی۔', dir_d: 'ایپ یوزر نہیں۔ فرد اور اخراجات کی ای میل پر منظوری یا انکار۔', edit: 'پرمیشن بدلیں',
     s_sell: 'پلاٹ فروخت|ڈیٹا انٹری', s_payment_clear: 'پیمنٹ کلیئر', s_fard_demand: 'فرد ڈیمانڈ', s_send_approval: 'فرد منظوری|ای میل', s_verify_approval: 'چیک اور تصدیق', s_fard_jari: 'انتقال +|فرد جاری', s_fard_received: 'فرد وصول', s_hand_over_fard: 'فرد حوالے', s_client_registry: 'کلائنٹ رجسٹری|درج', s_expense: 'اخراجات شیٹ|+ ای میل', s_expense_paid: 'اخراجات ادا', s_registry_done: 'رجسٹری مکمل', s_record_in_office: 'دفتر میں درج', s_hand_over: 'رجسٹری|حوالے',
     c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
     t1: 'آپ کا رول، آپ کی لین: ہر بندے کو اس کی رنگین لین دکھائیں – صرف وہی خانے اس کے ہیں۔', t2: 'اپنا لاگ ان: کسی اور کے لاگ ان سے کام نہ کریں، کیونکہ ہر ٹک پر لاگ ان والے کا نام محفوظ ہوتا ہے۔', t3: 'غلطی ہو جائے؟ خود ٹھیک نہ کریں – ایڈمن کو بتائیں۔', t4: 'فرنٹ ڈیسک سیل کی انٹری کرتا ہے؛ پیمنٹ کلیئر صرف اکاؤنٹس کرتا ہے؛ پھر فرنٹ ڈیسک ڈیمانڈ لگاتا ہے۔' },
-  nav: { map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
+  nav: { notices: 'نوٹسز', map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
   dash: { to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
   area: { no_purchase: 'زمین کی خریداری ابھی درج نہیں ہوئی (زمین ← خریداری درج کریں)، اس لیے کل اور باقی رقبہ نہیں دکھایا جا سکتا۔', total: 'کل خریدی گئی زمین', non: 'ناقابلِ فروخت', sale: 'قابلِ فروخت (پلاٹس)', unalloc: 'ابھی تقسیم نہیں ہوئی', kanal: 'کنال', marla: 'مرلہ', sqft: 'مربع فٹ' },
   p: { search: 'پلاٹ نمبر، کسٹمر، شناختی کارڈ', street: 'گلی', size: 'سائز', category: 'قسم', status: 'اسٹیٹس', customer: 'کسٹمر',
@@ -476,6 +504,7 @@ const ICONS = {
   customers: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/>',
   land: '<path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2"/>',
   map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  notices: '<path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   settings: '<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3l2-1-2-4-2 1-2-1-1-2h-4L10 5 8 6 6 5 4 9l2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="currentColor">${ICONS[k] || ''}</svg>`;
@@ -484,6 +513,7 @@ function header() {
   if (!S.user) return '';
   const links = [['#/', 'dashboard'], ['#/plots', 'plots'], ['#/registry', 'registry'], ['#/approvals', 'approvals'], ['#/customers', 'customers'], ['#/land', 'land']];
   if (allow('map')) links.splice(2, 0, ['#/map', 'map']);
+  if (allow('notices')) links.push(['#/notices', 'notices']);
   if (can('admin')) links.push(['#/settings', 'settings']);
   const cur = S.route.split('/')[1] || '';
   const active = h => { const k = h.split('/')[1] || ''; return k === cur || (k === 'plots' && cur === 'plot') || (k === 'registry' && cur === 'case') || (k === 'approvals' && cur === 'approval') || (k === 'customers' && cur === 'customer'); };
@@ -646,7 +676,7 @@ function go(route) {
 const ROUTES = [
   [/^#\/?$/, 'dashboard'], [/^#\/plots$/, 'plots'], [/^#\/plot\/(\d+)$/, 'plot'], [/^#\/registry$/, 'registry'], [/^#\/case\/(\d+)$/, 'case'],
   [/^#\/approvals$/, 'approvals'], [/^#\/approval\/(\d+)$/, 'approval'], [/^#\/customers$/, 'customers'], [/^#\/customer\/(\d+)$/, 'customer'],
-  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'],
+  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'], [/^#\/notices$/, 'notices'],
 ];
 
 // ---- Quick check: plot no or CNIC / name / phone -> full status of the plot(s)
@@ -789,6 +819,7 @@ async function load(keepScroll) {
     land: () => call('land', { project_id: pid }),
     map: async () => mapInvPrep(await call('mapView', { project_id: pid })),
     roles: () => call('roleMap'),
+    notices: () => call('cnList', { project_id: pid }),
     settings: () => Promise.all([call('rates'), call('getSettings'), call('users'), call('getPermissions')]),
   };
   try {
@@ -2313,6 +2344,339 @@ VIEWS.roles = d => {
     ${[1, 2, 3, 4, 5, 6, 7, 8].map(i => { const [a, b] = t('rl.c' + i).split('|'); return `<div style="border-inline-start:4px solid var(--p);padding-inline-start:12px"><b class="text-sm">${a}</b><div class="text-sm text-slate-600">${b}</div></div>`; }).join('')}</div></section>
   <section class="card mb-5"><h2 class="font-semibold mb-2">${t('rl.talk')}</h2><ol class="list-decimal ps-5 text-sm space-y-1">${[4, 1, 2, 3].map(i => `<li>${t('rl.t' + i)}</li>`).join('')}</ol></section>`;
 };
+
+// ===================================================================== construction discount notices
+const CN_KINDS = ['notice', 'reminder', 'termination'];
+const CN_COL = { done: '#16a34a', na: '#94a3b8', lost: '#dc2626', need_notice: '#2563eb', need_reminder: '#d97706', need_termination: '#b91c1c', waiting: '#0f766e' };
+const CN_UR_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+const cnUrDate = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${+d} ${CN_UR_MONTHS[+m - 1]} ${y}`; };
+const cnF = () => (S.cnf = S.cnf || { stage: 0, filter: 'all', q: '', sel: [] });
+const cnStage = d => { const f = cnF(); if (!f.stage) f.stage = cnDefaultStage(d); return f.stage; };
+/** Default stage: the first one whose deadline has not passed by more than 60 days, else the last. */
+function cnDefaultStage(d) {
+  const st = d.config.stages, lim = new Date(Date.parse(d.today) - 60 * 864e5).toISOString().slice(0, 10);
+  const s = st.find(x => !x.deadline || x.deadline >= lim); return s ? s.no : st.length;
+}
+/** Where one plot stands in one stage, and which letter is due next. */
+function cnState(r, s, d) {
+  const st = d.config.stages[s - 1] || {}, disc = num(r['disc_' + s]), total = Math.round(disc * num(r.marla));
+  const ls = (r.notices || []).filter(n => String(n.stage) === String(s)).sort((a, b) => String(a.letter_date).localeCompare(String(b.letter_date)) || num(a.id) - num(b.id));
+  const has = k => ls.some(n => n.kind === k), late = st.deadline && d.today > st.deadline;
+  let state;
+  if (r['done_' + s]) state = 'done';
+  else if (isTrue(r.excluded) || !disc) state = 'na';
+  else if (has('termination')) state = 'lost';
+  else if (late) state = 'need_termination';
+  else if (!has('notice')) state = 'need_notice';
+  else if (!has('reminder')) state = 'need_reminder';
+  else state = 'waiting';
+  return { state, disc, total, ls, st, due: { need_notice: 'notice', need_reminder: 'reminder', need_termination: 'termination' }[state] || '' };
+}
+const cnChip = s => `<span class="chip" style="background:${CN_COL[s]}1a;color:${CN_COL[s]};border:1px solid ${CN_COL[s]}55">${t('cn.st_' + s)}</span>`;
+const cnLetterIcon = n => n.status === 'received' ? '✅' : n.status === 'sent' ? '📤' : '⏳';
+const cnRow = id => (S.data.rows || []).find(r => String(r.id) === String(id));
+
+VIEWS.notices = d => {
+  const f = cnF(), s = cnStage(d), cfg = d.config, st = cfg.stages[s - 1] || {};
+  const all = d.rows.map(r => Object.assign({ r }, cnState(r, s, d)));
+  const q = f.q.trim().toLowerCase();
+  const pass = x => {
+    if (q && !(String(x.r.plot_no).includes(q) || String(x.r.owner_name || '').toLowerCase().includes(q))) return false;
+    if (f.filter === 'all') return true;
+    if (f.filter === 'unsent') return x.ls.some(n => n.status === 'pending');
+    if (f.filter === 'not_received') return x.ls.some(n => n.status === 'sent');
+    if (f.filter === 'due') return !!x.due;
+    return x.state === f.filter;
+  };
+  const rows = all.filter(pass), cnt = k => all.filter(x => k === 'all' ? true : k === 'due' ? !!x.due : k === 'unsent' ? x.ls.some(n => n.status === 'pending') : k === 'not_received' ? x.ls.some(n => n.status === 'sent') : x.state === k).length;
+  const sel = f.sel.filter(id => rows.some(x => String(x.r.id) === String(id)));
+  const lost = all.filter(x => x.state === 'lost' || x.state === 'need_termination').reduce((a, x) => a + x.total, 0);
+  return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📨 ${t('cn.title')}</h1>${projTag()}
+    <div class="ms-auto flex flex-wrap gap-2 text-sm">
+      <button class="inp" onclick="cnEdit()">＋ ${t('cn.add_plot')}</button>
+      <button class="inp" onclick="cnAddSold()">＋ ${t('cn.add_sold')}</button>
+      ${can('admin') ? `<button class="inp" onclick="cnImportBox()">⬆ ${t('cn.import')}</button><button class="inp" onclick="cnConfig()">⚙ ${t('cn.config')}</button>` : ''}</div></div>
+  <p class="text-sm text-slate-500 mb-3" style="max-width:80ch">${t('cn.intro')}</p>
+  <div class="grid gap-2 mb-3" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    ${cfg.stages.map(x => { const due = d.rows.filter(r => cnState(r, x.no, d).due).length; return `<button type="button" class="card text-start" style="padding:10px 12px;${x.no === s ? 'outline:2px solid var(--p);' : ''}" onclick="cnSet('stage',${x.no})">
+      <div class="text-xs text-slate-500">${t('cn.stage')} ${x.no}</div><div class="font-semibold">${esc(S.lang === 'ur' ? x.name_ur || x.name : x.name)}</div>
+      <div class="text-xs num ${x.deadline && d.today > x.deadline ? 'text-red-600' : 'text-slate-600'}">⏰ ${dmy(x.deadline)}</div>
+      ${due ? `<div class="text-xs" style="color:#b45309">${t('cn.due_n', { n: due })}</div>` : ''}</button>`; }).join('')}</div>
+  <div class="card mb-3 text-sm"><b>${t('cn.stage')} ${s}: ${esc(st.name)} · <span dir="rtl">${esc(st.name_ur)}</span></b> — ${t('cn.deadline')} <b class="num">${dmy(st.deadline)}</b> (${t('cn.months_after', { m: st.months, d: dmy(cfg.possession) })})
+    ${lost ? ` · ${t('cn.lost_total')}: <b class="num">Rs ${fmt(lost)}</b>` : ''}</div>
+  ${chips(['all', 'due', 'need_notice', 'need_reminder', 'need_termination', 'unsent', 'not_received', 'waiting', 'lost', 'done', 'na'].map(k => [k, t('cn.f_' + k), cnt(k), CN_COL[k]]), f.filter, 'cnFilter')}
+  <div class="flex flex-wrap gap-2 items-center mb-2 text-sm">
+    <input class="inp" id="cn-q" placeholder="${t('cn.search')}" value="${esc(f.q)}" onchange="cnF().q=this.value;render()">
+    ${sel.length ? `<span class="font-semibold">${t('cn.selected', { n: sel.length })}</span>
+      <button class="btn bg-p" onclick="cnMakeBox()">📝 ${t('cn.make')}</button>
+      <button class="inp" onclick="cnBulkBox()">📤 ${t('cn.mark')}</button>
+      <button class="inp" onclick="cnPrintSel()">🖨 ${t('cn.print')}</button>
+      <button class="inp" onclick="cnLabels()">🏷 ${t('cn.labels')}</button>
+      <button class="inp" onclick="cnDoneBox()">✔ ${t('cn.mark_done')}</button>
+      <button class="inp" onclick="cnF().sel=[];render()">✕</button>` : `<span class="text-slate-500">${t('cn.tick_help')}</span>`}</div>
+  <div class="card p-0 scroll-table mb-6"><table class="t"><tr>
+    <th><input type="checkbox" ${sel.length && sel.length === rows.length ? 'checked' : ''} onchange="cnF().sel=this.checked?${JSON.stringify(rows.map(x => String(x.r.id))).replace(/"/g, "'")}:[];render()"></th>
+    <th>${t('plot')}</th><th>${t('area.marla')}</th><th>${t('cn.owner')}</th><th>${t('cn.disc_marla')}</th><th>${t('cn.disc_total')}</th><th>${t('cn.status')}</th><th>${t('cn.letters')}</th><th></th></tr>
+    ${rows.map(x => { const r = x.r, on = sel.includes(String(r.id)); return `<tr class="${on ? 'bg-teal-50' : 'hover:bg-slate-50'}">
+      <td><input type="checkbox" ${on ? 'checked' : ''} onchange="cnTick('${r.id}',this.checked)"></td>
+      <td class="num font-medium">${r.plot_id ? `<a class="link" onclick="go('#/plot/${r.plot_id}')">${esc(r.plot_no)}</a>` : esc(r.plot_no)}</td>
+      <td class="num">${esc(r.marla)}</td>
+      <td><a class="link" onclick="cnEdit('${r.id}')">${esc(r.owner_name || '—')}</a><div class="text-xs text-slate-500" style="max-width:260px">${esc(r.address || '')}</div></td>
+      <td class="num">${x.disc ? fmt(x.disc) : '—'}</td><td class="num">${x.total ? fmt(x.total) : '—'}</td>
+      <td>${cnChip(x.state)}${r['done_' + s] ? `<div class="text-xs num text-slate-500">${dmy(r['done_' + s])}</div>` : ''}</td>
+      <td><div class="flex flex-wrap gap-1">${x.ls.map(n => `<button type="button" class="fchip" style="padding:2px 8px" onclick="cnLetter('${n.id}')" title="${esc(n.letter_no)} · ${dmy(n.letter_date)}">${cnLetterIcon(n)} ${t('cn.k_' + n.kind)}</button>`).join('') || '<span class="text-slate-400 text-xs">—</span>'}</div></td>
+      <td class="whitespace-nowrap">${x.due ? `<button class="inp text-xs" onclick="cnF().sel=['${r.id}'];cnMakeBox('${x.due}')">📝 ${t('cn.k_' + x.due)}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="9" class="text-slate-500">${d.rows.length ? t('nothing') : t('cn.empty')}</td></tr>`}</table></div>`;
+};
+
+function cnSet(k, v) { cnF()[k] = v; cnF().sel = []; render(); }
+function cnFilter(v) { cnSet('filter', v); }
+function cnTick(id, on) { const f = cnF(); f.sel = f.sel.filter(x => x !== String(id)); if (on) f.sel.push(String(id)); render(); }
+const cnSelRows = () => cnF().sel.map(cnRow).filter(Boolean);
+
+function cnMakeBox(kind) {
+  const d = S.data, s = cnStage(d), rows = cnSelRows();
+  if (!rows.length) return;
+  const due = {}; rows.forEach(r => { const k = cnState(r, s, d).due; if (k) due[k] = (due[k] || 0) + 1; });
+  kind = kind || Object.keys(due).sort((a, b) => due[b] - due[a])[0] || 'notice';
+  modal(`📝 ${t('cn.make')} · ${t('cn.stage')} ${s}`, `<form class="space-y-3 text-sm" onsubmit="return cnMake(event)">
+    <p>${t('cn.for_n', { n: rows.length })}: <span class="num">${esc(rows.map(r => r.plot_no).join(', '))}</span></p>
+    <div><div class="text-slate-500 mb-1">${t('cn.kind')}</div>${seg('kind', CN_KINDS, kind, k => t('cn.k_' + k))}</div>
+    <div class="grid grid-cols-2 gap-2"><label>${t('cn.letter_no')}<input name="letter_no" class="inp w-full num" required value="${esc(d.next_no[s] || '')}"></label>
+      <label>${t('cn.letter_date')}<input name="letter_date" type="date" class="inp w-full" required value="${today()}"></label></div>
+    <label class="flex gap-2 items-center"><input type="checkbox" name="again" value="TRUE"> ${t('cn.again')}</label>
+    <p class="text-xs text-slate-500">${t('cn.make_help')}</p>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('cn.make_print')}</button></div></form>`);
+}
+async function cnMake(ev) {
+  ev.preventDefault();
+  const fd = formData(ev.target), btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true;
+  const w = window.open('', '_blank');
+  try {
+    const r = await call('cnCreate', Object.assign(fd, { stage: cnStage(S.data), ids: cnF().sel }));
+    closeModal();
+    if (r.skipped.length) toast(t('cn.skipped', { list: r.skipped.join(', ') }), true); else toast(t('saved'));
+    await load(true);
+    if (r.made.length) cnPrint(r.made, w); else if (w) w.close();
+  } catch (e) { if (w) w.close(); toast(e.message, true); btn.disabled = false; }
+  return false;
+}
+
+/** Letters of the selected plots in this stage, of one kind. */
+function cnSelLetters(kind) {
+  const s = String(cnStage(S.data)), out = [];
+  cnSelRows().forEach(r => { const ls = (r.notices || []).filter(n => String(n.stage) === s && (!kind || n.kind === kind)); if (ls.length) out.push(ls[ls.length - 1]); });
+  return out;
+}
+function cnKindPicker(action, title) {
+  const s = String(cnStage(S.data)), have = CN_KINDS.filter(k => cnSelRows().some(r => (r.notices || []).some(n => String(n.stage) === s && n.kind === k)));
+  if (!have.length) return toast(t('cn.no_letters'), true);
+  return have;
+}
+function cnPrintSel() {
+  const have = cnKindPicker(); if (!have) return;
+  if (have.length === 1) return cnPrint(cnSelLetters(have[0]).map(n => n.id));
+  modal(`🖨 ${t('cn.print')}`, `<div class="flex flex-wrap gap-2">${have.map(k => `<button class="btn bg-p" onclick="closeModal();cnPrint(cnSelLetters('${k}').map(n=>n.id))">${t('cn.k_' + k)} (${cnSelLetters(k).length})</button>`).join('')}</div>`);
+}
+function cnBulkBox() {
+  const have = cnKindPicker(); if (!have) return;
+  modal(`📤 ${t('cn.mark')}`, `<form class="space-y-3 text-sm" onsubmit="return cnBulk(event)">
+    <div><div class="text-slate-500 mb-1">${t('cn.kind')}</div>${seg('kind', have, have[have.length - 1], k => t('cn.k_' + k))}</div>
+    <div><div class="text-slate-500 mb-1">${t('cn.status')}</div>${seg('status', ['sent', 'received', 'pending'], 'sent', k => t('cn.s_' + k))}</div>
+    <div><div class="text-slate-500 mb-1">${t('cn.via')}</div>${seg('sent_via', ['hand', 'post', 'courier', 'whatsapp'], 'hand', k => t('cn.v_' + k))}</div>
+    <label>${t('date')}<input name="date" type="date" class="inp w-full" value="${today()}"></label>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function cnBulk(ev) {
+  ev.preventDefault(); const fd = formData(ev.target);
+  const ids = cnSelLetters(fd.kind).map(n => n.id); delete fd.kind;
+  try { await call('cnMark', Object.assign(fd, { notice_ids: ids })); closeModal(); toast(t('saved')); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
+}
+function cnDoneBox() {
+  const s = cnStage(S.data);
+  modal(`✔ ${t('cn.mark_done')} · ${t('cn.stage')} ${s}`, `<form class="space-y-3 text-sm" onsubmit="return cnDone(event)">
+    <p>${t('cn.done_help')}</p><label>${t('date')}<input name="date" type="date" class="inp w-full" value="${today()}"></label>
+    <div class="flex justify-between"><button type="button" class="inp" onclick="this.form.date.value='';this.form.requestSubmit()">${t('cn.undo_done')}</button><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function cnDone(ev) {
+  ev.preventDefault();
+  try { await call('cnDone', { stage: cnStage(S.data), ids: cnF().sel, date: ev.target.date.value }); closeModal(); toast(t('saved')); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
+}
+
+/** One letter: details, mark sent / received, scan link, print, delete. */
+function cnLetter(id) {
+  let n, r; (S.data.rows || []).forEach(x => (x.notices || []).forEach(y => { if (String(y.id) === String(id)) { n = y; r = x; } }));
+  if (!n) return;
+  modal(`${cnLetterIcon(n)} ${t('cn.k_' + n.kind)} · ${t('plot')} ${esc(r.plot_no)}`, `<div class="text-sm space-y-1 mb-3">
+      <div>${t('cn.letter_no')}: <b class="num">${esc(n.letter_no || '—')}</b> · ${t('cn.letter_date')}: <b class="num">${dmy(n.letter_date)}</b></div>
+      <div>${t('cn.stage')} ${esc(n.stage)} · ${t('cn.disc_total')}: <b class="num">Rs ${fmt(n.amount)}</b></div>
+      <div>${t('cn.status')}: <b>${t('cn.s_' + n.status)}</b>${n.sent_on ? ` · ${t('cn.sent_on')} <span class="num">${dmy(n.sent_on)}</span>` : ''}${n.sent_via ? ` (${esc(t('cn.v_' + n.sent_via) === 'cn.v_' + n.sent_via ? n.sent_via : t('cn.v_' + n.sent_via))})` : ''}${n.received_on ? ` · ${t('cn.received_on')} <span class="num">${dmy(n.received_on)}</span>` : ''}</div>
+      ${n.scan_url ? `<div><a class="link" href="${esc(n.scan_url)}" target="_blank" rel="noopener">📎 ${t('cn.scan_open')}</a></div>` : ''}
+      ${n.notes ? `<div class="text-slate-600">📝 ${esc(n.notes)}</div>` : ''}</div>
+    <form class="space-y-3 text-sm border-t pt-3" onsubmit="return closeModalAfter(event,'cnMark',{notice_ids:['${n.id}']})">
+      <div>${seg('status', ['pending', 'sent', 'received'], n.status, k => t('cn.s_' + k))}</div>
+      <div><div class="text-slate-500 mb-1">${t('cn.via')}</div>${seg('sent_via', ['hand', 'post', 'courier', 'whatsapp'], n.sent_via || 'hand', k => t('cn.v_' + k))}</div>
+      <label>${t('date')}<input name="date" type="date" class="inp w-full" value="${n.received_on || n.sent_on || today()}"></label>
+      <label>${t('cn.scan')}<input name="scan_url" class="inp w-full num" placeholder="https://drive.google.com/..." value="${esc(n.scan_url || '')}"></label>
+      <label>${t('cn.notes')}<input name="notes" class="inp w-full" value="${esc(n.notes || '')}"></label>
+      <div class="flex justify-between gap-2"><span class="flex gap-2"><button type="button" class="inp" onclick="cnPrint(['${n.id}'])">🖨 ${t('cn.print')}</button>
+        ${n.status === 'pending' || can('admin') ? `<button type="button" class="inp text-red-600" onclick="cnDelLetter('${n.id}')">🗑 ${t('delete')}</button>` : ''}</span>
+        <button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function cnDelLetter(id) {
+  if (!confirm(t('cn.del_confirm'))) return;
+  try { await call('cnDeleteNotice', { id }); closeModal(); toast(t('deleted')); await load(true); } catch (e) { toast(e.message, true); }
+}
+
+function cnEdit(id) {
+  const r = id ? cnRow(id) : { possession_date: S.data.config.possession }, st = S.data.config.stages;
+  modal(id ? `✏ ${t('plot')} ${esc(r.plot_no)}` : `＋ ${t('cn.add_plot')}`, `<form class="space-y-2 text-sm" onsubmit="return closeModalAfter(event,'cnSave',{id:'${id || ''}',project_id:S.projectId})">
+    <div class="grid grid-cols-2 gap-2"><label>${t('plot')}<input name="plot_no" class="inp w-full num" required value="${esc(r.plot_no || '')}"></label>
+      <label>${t('area.marla')}<input name="marla" class="inp w-full num" value="${esc(r.marla || '')}"></label></div>
+    <label>${t('cn.owner')}<input name="owner_name" class="inp w-full" value="${esc(r.owner_name || '')}"></label>
+    <label>${t('c.address')}<input name="address" class="inp w-full" value="${esc(r.address || '')}"></label>
+    <div class="grid grid-cols-2 gap-2"><label>${t('c.phone')}<input name="phone" class="inp w-full num" value="${esc(r.phone || '')}"></label>
+      <label>${t('c.cnic')}<input name="cnic" class="inp w-full num" value="${esc(r.cnic || '')}"></label>
+      <label>${t('cn.agreement')}<input name="agreement_date" type="date" class="inp w-full" value="${esc(r.agreement_date || '')}"></label>
+      <label>${t('cn.possession')}<input name="possession_date" type="date" class="inp w-full" value="${esc(r.possession_date || '')}"></label></div>
+    <div class="border rounded p-2"><div class="font-semibold mb-1">${t('cn.disc_marla')} / ${t('cn.done_date')}</div>
+      ${st.map(x => `<div class="grid gap-2 items-center mb-1" style="grid-template-columns:1fr 110px 140px"><span>${x.no}. ${esc(S.lang === 'ur' ? x.name_ur || x.name : x.name)}</span>
+        <input name="disc_${x.no}" class="inp num money" value="${r['disc_' + x.no] ? fmt(r['disc_' + x.no]) : ''}" placeholder="0">
+        <input name="done_${x.no}" type="date" class="inp" value="${esc(r['done_' + x.no] || '')}"></div>`).join('')}</div>
+    <input type="hidden" name="possession_applied" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="possession_applied" value="TRUE" ${isTrue(r.possession_applied) ? 'checked' : ''}> ${t('cn.applied')}</label>
+    <input type="hidden" name="excluded" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="excluded" value="TRUE" ${isTrue(r.excluded) ? 'checked' : ''}> ${t('cn.excluded')}</label>
+    <label>${t('cn.notes')}<input name="notes" class="inp w-full" value="${esc(r.notes || '')}"></label>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function cnAddSold() {
+  try { const n = await call('cnAddSold', { project_id: S.projectId }); toast(t('cn.added_n', { n })); await load(true); } catch (e) { toast(e.message, true); }
+}
+
+// ---- letter text and printing
+function cnFill(tpl, v) { return String(tpl || '').replace(/\{(\w+)\}/g, (m, k) => v[k] !== undefined ? v[k] : m); }
+function cnLetterHtml(n, r, d) {
+  const cfg = d.config, s = +n.stage, st = cfg.stages[s - 1] || {}, nx = cfg.stages[s] || null;
+  const disc = num(r['disc_' + s]), total = num(n.amount) || Math.round(disc * num(r.marla));
+  const prev = (r.notices || []).filter(x => String(x.stage) === String(s) && x.id !== n.id && x.letter_no && (String(x.letter_date) < String(n.letter_date) || (x.letter_date === n.letter_date && num(x.id) < num(n.id))))
+    .sort((a, b) => String(a.letter_date).localeCompare(String(b.letter_date)));
+  const refs = prev.map(x => `${x.letter_no} مورخہ ${cnUrDate(x.letter_date)}`).join('، ');
+  const nd = nx ? Math.round(num(r['disc_' + nx.no]) * num(r.marla)) : 0;
+  const v = { owner: esc(r.owner_name), plot: `<span dir="ltr">${esc(r.plot_no)}</span>`, marla: esc(r.marla), address: esc(r.address), stage: esc(st.name_ur || st.name),
+    deadline: cnUrDate(st.deadline), possession: cnUrDate(r.possession_date || cfg.possession), months: esc(st.months), disc_marla: fmt(disc), disc_total: fmt(total),
+    letter_no: esc(n.letter_no), letter_date: cnUrDate(n.letter_date), agreement_date: cnUrDate(r.agreement_date),
+    prev_letters: refs ? 'خط نمبر ' + refs : 'سابقہ خط', next_stage: nx ? esc(nx.name_ur || nx.name) : '', next_deadline: nx ? cnUrDate(nx.deadline) : '', next_months: nx ? esc(nx.months) : '', next_disc_total: fmt(nd) };
+  v.next_line = n.kind === 'termination' && nx && nd && !r['done_' + nx.no] ? cnFill(esc(cfg.templates.next_line), v) : '';
+  const body = cnFill(esc(cfg.templates[n.kind] || ''), v).split('\n').map(p => p.trim() ? `<p>${p}</p>` : '<p class="gap"></p>').join('');
+  const title = { notice: `${v.stage} – نوٹس`, reminder: `یاد دہانی – ${v.stage}`, termination: `${v.stage} کی رعایت ختم کرنے کا نوٹس` }[n.kind];
+  return `<div class="page${cfg.letterhead === 'print' ? '' : ' lh'}">
+    ${cfg.letterhead === 'print' ? `<div class="hd"><b>رائل سٹی ہاؤسنگ سوسائٹی</b><div>جھنگ روڈ، گوجرہ</div></div>` : ''}
+    <div class="row"><span>خط نمبر: <b dir="ltr">${v.letter_no}</b></span><span>مورخہ: <b>${v.letter_date}</b></span></div>
+    ${refs ? `<div class="ref">بحوالہ سابقہ خط نمبران: ${refs}</div>` : ''}
+    <div class="to"><div>نام: <b>${v.owner}</b></div><div>پلاٹ نمبر: <b>${v.plot}</b> &nbsp;&nbsp; رقبہ (مرلہ): <b dir="ltr">${v.marla}</b></div>${r.address ? `<div>پتہ: ${v.address}</div>` : ''}</div>
+    <h2>${title}</h2>
+    <table class="kv"><tr><td>درکار مرحلہ</td><td>${v.stage}</td></tr><tr><td>مرحلے کی تاریخ</td><td>${v.deadline} تک</td></tr>
+      <tr><td>مشروط رعایت فی مرلہ</td><td dir="ltr" style="text-align:right">-/${v.disc_marla}</td></tr><tr><td>مشروط رعایت کی کل رقم</td><td dir="ltr" style="text-align:right">-/${v.disc_total}</td></tr></table>
+    <div class="body">${body}</div></div>`;
+}
+const CN_PRINT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+  @page { size: A4; margin: 14mm 16mm; } body { margin: 0; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 15px; line-height: 2.1; color: #111; direction: rtl; }
+  .page { page-break-after: always; } .page:last-child { page-break-after: auto; } .page.lh { padding-top: 38mm; }
+  .hd { text-align: center; font-size: 20px; border-bottom: 2px solid #111; margin-bottom: 8px; line-height: 1.8; } .row { display: flex; justify-content: space-between; }
+  .ref { font-size: 13px; } .to { margin: 6px 0; } h2 { text-align: center; font-size: 18px; margin: 8px 0; text-decoration: underline; }
+  .kv { border-collapse: collapse; margin: 0 0 8px; } .kv td { border: 1px solid #555; padding: 0 10px; } .kv td:first-child { background: #f3f4f6; }
+  .body p { margin: 0 0 4px; text-align: justify; } .body p.gap { height: 6px; }
+  .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; } .label { border: 1px dashed #777; padding: 4mm 6mm; min-height: 30mm; page-break-inside: avoid; }
+  @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { padding-top: 52mm; } }`;
+function cnPrintWin(html, title, w) {
+  w = w || window.open('', '_blank'); if (!w) return toast(t('newtab_blocked'), true);
+  w.document.open(); w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CN_PRINT_CSS}</style></head><body>${html}</body></html>`);
+  w.document.close(); w.focus();
+  const go = () => setTimeout(() => w.print(), 400);
+  try { w.document.fonts.ready.then(go); } catch (e) { go(); }
+}
+function cnPrint(ids, w) {
+  const d = S.data, out = [];
+  ids.forEach(id => (d.rows || []).forEach(r => (r.notices || []).forEach(n => { if (String(n.id) === String(id)) out.push(cnLetterHtml(n, r, d)); })));
+  if (!out.length) { if (w) w.close(); return toast(t('cn.no_letters'), true); }
+  cnPrintWin(out.join(''), t('cn.title'), w);
+}
+function cnLabels() {
+  const rows = cnSelRows(); if (!rows.length) return;
+  cnPrintWin(`<div class="labels">${rows.map(r => `<div class="label"><b>${esc(r.owner_name)}</b><div>پلاٹ نمبر: <span dir="ltr">${esc(r.plot_no)}</span> · ${esc(r.marla)} مرلہ</div><div>${esc(r.address)}</div></div>`).join('')}</div>`, t('cn.labels'));
+}
+
+// ---- settings: stages, letter text
+function cnConfig() {
+  const c = S.data.config;
+  modal(`⚙ ${t('cn.config')}`, `<form class="space-y-3 text-sm" onsubmit="return cnSaveConfig(event)">
+    <div class="grid grid-cols-3 gap-2"><label>${t('cn.possession')}<input name="possession" type="date" class="inp w-full" value="${esc(c.possession)}"></label>
+      <label>${t('cn.prefix')}<input name="prefix" class="inp w-full num" value="${esc(c.prefix)}"></label>
+      <div>${t('cn.paper')}${seg('letterhead', ['blank', 'print'], c.letterhead, k => t('cn.lh_' + k))}</div></div>
+    <div class="border rounded p-2"><div class="font-semibold mb-1">${t('cn.stages')}</div>
+      ${c.stages.map((x, i) => `<div class="grid gap-1 mb-1" style="grid-template-columns:20px 1fr 1fr 55px 135px"><span>${i + 1}</span>
+        <input name="st_name_${i}" class="inp" value="${esc(x.name)}"><input name="st_ur_${i}" dir="rtl" class="inp" value="${esc(x.name_ur)}">
+        <input name="st_m_${i}" class="inp num" title="${t('cn.months')}" value="${esc(x.months)}"><input name="st_d_${i}" type="date" class="inp" value="${esc(x.deadline)}"></div>`).join('')}
+      <div class="text-xs text-slate-500">${t('cn.stages_help')}</div></div>
+    ${['notice', 'reminder', 'termination', 'next_line'].map(k => `<label class="block"><span class="flex justify-between"><b>${t('cn.tpl_' + k)}</b><a class="link text-xs" onclick="this.closest('label').querySelector('textarea').value=S.data.config.defaults['${k}']">${t('cn.reset')}</a></span>
+      <textarea name="tpl_${k}" dir="rtl" rows="${k === 'next_line' ? 3 : 7}" class="inp w-full" style="font-family:'Noto Nastaliq Urdu',serif;line-height:2">${esc(c.templates[k])}</textarea></label>`).join('')}
+    <p class="text-xs text-slate-500">${t('cn.placeholders')}: <span class="num" dir="ltr">{owner} {plot} {marla} {address} {stage} {deadline} {possession} {months} {disc_marla} {disc_total} {letter_no} {letter_date} {agreement_date} {prev_letters} {next_line} {next_stage} {next_deadline} {next_months} {next_disc_total}</span></p>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+  document.querySelector('#modal .card').style.maxWidth = '820px';
+}
+async function cnSaveConfig(ev) {
+  ev.preventDefault(); const f = formData(ev.target);
+  const stages = S.data.config.stages.map((x, i) => ({ name: f['st_name_' + i], name_ur: f['st_ur_' + i], months: f['st_m_' + i], deadline: f['st_d_' + i] }));
+  const templates = {}; ['notice', 'reminder', 'termination', 'next_line'].forEach(k => templates[k] = f['tpl_' + k]);
+  try { await call('cnSaveConfig', { stages, templates, possession: f.possession, prefix: f.prefix, letterhead: f.letterhead }); closeModal(); toast(t('saved')); await load(true); }
+  catch (e) { toast(e.message, true); }
+  return false;
+}
+
+// ---- import from the old House Construction Tracker sheet (copy all cells, paste here)
+function cnImportBox() {
+  modal(`⬆ ${t('cn.import')}`, `<div class="space-y-2 text-sm"><p>${t('cn.import_help')}</p>
+    <textarea id="cn-paste" rows="8" class="inp w-full num" placeholder="Plot No	Marla	Sale Agreement Date	Owner Name ..."></textarea>
+    <div id="cn-imp-res" class="text-sm"></div>
+    <div class="flex justify-end"><button class="btn bg-p" onclick="cnImport(this)">${t('cn.import')}</button></div></div>`);
+}
+const CN_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function cnDate(s) {
+  s = String(s || '').trim(); if (!s) return ''; let m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  if ((m = /^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/.exec(s))) return `${m[3]}-${String(CN_MON[m[1].toLowerCase()]).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  if ((m = /^(\d{1,2})[- ]([A-Za-z]{3})[a-z]*[- ](\d{4})$/.exec(s))) return `${m[3]}-${String(CN_MON[m[2].toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  return '';
+}
+/** Old tracker rows -> import rows. Stage 1 letters: R2/01/001 (20 Jun 2026), reminder R2/01/002 (11 Aug), termination R2/01/003 (10 Sep). */
+function cnParseTracker(text) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.split('\t'));
+  const hi = lines.findIndex(l => l.some(c => c.trim() === 'Plot No')); if (hi < 0) return null;
+  const H = lines[hi].map(c => c.trim()), col = n => H.indexOf(n), get = (l, n) => (col(n) >= 0 ? String(l[col(n)] || '').trim() : '');
+  const ord = ['1st', '2nd', '3rd', '4th', '5th'], money = v => String(v).replace(/[^\d.]/g, '');
+  const via = v => /whats/i.test(v) ? 'whatsapp' : 'hand', got = v => !!v && !/^(n\/?a|pending)$/i.test(v);
+  return lines.slice(hi + 1).filter(l => /^\d+(\.\d+)?$/.test(String(l[col('Plot No')] || '').trim())).map(l => {
+    const pos = cnDate(get(l, 'Possession Date')), notices = [];
+    if (/sent/i.test(get(l, '1stNoticeStatus'))) { const sc = get(l, '1stNoticeRegNo'); notices.push({ stage: 1, kind: 'notice', letter_no: 'R2/01/001', letter_date: '2026-06-20', status: got(sc) && !/whats/i.test(sc) ? 'received' : 'sent', sent_via: via(sc), notes: sc }); }
+    const rs = get(l, '1NoticeRegScan'); if (got(rs)) notices.push({ stage: 1, kind: 'reminder', letter_no: 'R2/01/002', letter_date: '2026-08-11', status: /whats/i.test(rs) ? 'sent' : 'received', sent_via: via(rs), notes: rs });
+    const ts = get(l, '1stStageNoticeTerminationDiscReceivingScan'); if (got(ts)) notices.push({ stage: 1, kind: 'termination', letter_no: 'R2/01/003', letter_date: '2026-09-10', status: /receiv/i.test(ts) ? 'received' : 'sent', sent_via: via(ts), notes: ts });
+    for (let i = 1; i < 5; i++) if (/sent/i.test(get(l, ord[i] + 'NoticeStatus'))) notices.push({ stage: i + 1, kind: 'notice', letter_no: get(l, ord[i] + 'NoticeRegNo'), letter_date: cnDate(get(l, ord[i] + 'StageNotice')), status: 'sent' });
+    return { plot_no: get(l, 'Plot No'), marla: get(l, 'Marla'), owner_name: get(l, 'Owner Name'), cnic: get(l, 'CNIC'), address: get(l, 'Address'),
+      agreement_date: cnDate(get(l, 'Sale Agreement Date')), possession_date: pos, possession_applied: /apply/i.test(get(l, 'Possession file Start Y/N')),
+      disc: ord.map(o => money(get(l, o + 'StageDisAmount/Marla'))), done: [/^y/i.test(get(l, 'Construction Start Y/N')) ? today() : ''], notices };
+  });
+}
+async function cnImport(btn) {
+  const rows = cnParseTracker(document.getElementById('cn-paste').value), res = document.getElementById('cn-imp-res');
+  if (!rows || !rows.length) { res.innerHTML = `<span class="text-red-600">${t('cn.import_bad')}</span>`; return; }
+  btn.disabled = true;
+  try {
+    const r = await call('cnImport', { project_id: S.projectId, rows });
+    res.innerHTML = t('cn.import_done', { a: r.added, u: r.updated, l: r.letters }) + (r.errors.length ? `<div class="text-red-600">${r.errors.map(e => esc(e.plot_no) + ': ' + esc(t(e.code, e.params))).join('<br>')}</div>` : '');
+    await load(true);
+  } catch (e) { toast(e.message, true); btn.disabled = false; }
+}
 
 VIEWS.settings = ([rates, st, users, perms]) => `<h1 class="text-xl font-semibold mb-4">${t('nav.settings')}</h1>
   ${S.user && S.user.role === 'admin' ? `<section class="card mb-6"><h2 class="font-semibold">${t('x.data_title')}</h2><p class="text-sm text-slate-500 mb-3">${t('x.import_help')}</p>

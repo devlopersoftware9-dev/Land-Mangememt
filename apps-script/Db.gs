@@ -25,6 +25,8 @@ var SCHEMA = {
   Rates: ['id', 'code', 'label', 'label_ur', 'payer', 'calc_type', 'rate', 'non_filer_rate', 'fixed_amount', 'params', 'receipt', 'default_on', 'sort', 'is_active'],
   Notifications: ['id', 'user_id', 'approval_id', 'reason', 'detail', 'read_at', 'created_at'],
   Audit: ['id', 'at', 'user_id', 'action', 'table', 'record_id', 'details'],
+  ConstructionDiscounts: ['id', 'project_id', 'plot_no', 'marla', 'owner_name', 'cnic', 'phone', 'address', 'agreement_date', 'possession_date', 'disc_1', 'disc_2', 'disc_3', 'disc_4', 'disc_5', 'done_1', 'done_2', 'done_3', 'done_4', 'done_5', 'possession_applied', 'excluded', 'notes', 'created_at', 'updated_at'],
+  Notices: ['id', 'project_id', 'cd_id', 'plot_no', 'stage', 'kind', 'letter_no', 'letter_date', 'amount', 'status', 'sent_via', 'sent_on', 'received_on', 'scan_url', 'notes', 'created_by', 'created_at'],
   MapShapes: ['id', 'project_id', 'plot_no', 'kind', 'd', 'cx', 'cy', 'w', 'h', 'note', 'created_at'],
 };
 
@@ -40,6 +42,7 @@ var Db = (function () {
       sh = ss.insertSheet(table);
       sh.getRange(1, 1, 1, SCHEMA[table].length).setValues([SCHEMA[table]]).setFontWeight('bold');
       sh.setFrozenRows(1);
+      sh.getRange(1, 1, sh.getMaxRows(), SCHEMA[table].length).setNumberFormat('@');   // plot no "21.10" must stay text
     }
     if (!sh) fail('err.setup_missing', { table: table });
     return sh;

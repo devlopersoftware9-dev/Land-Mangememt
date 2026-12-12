@@ -22,13 +22,14 @@ var Notices = (function () {
     { no: 5, name: 'Liveable', name_ur: 'رہائش کے قابل گھر', months: 16, deadline: '2027-10-20' },
   ];
 
+  var NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ سے وصول کی جائے گی۔\n';
   var SIGN = '\n\nرفیق بلڈرز اینڈ ڈیولپرز';
   var OLD_SIGN = 'عرفان بیگ\nمینیجنگ ڈائریکٹر\n';
   /** Letter text. {placeholders} are filled per plot; see the list in the UI. */
   var DEFAULT_TEMPLATES = {
     notice: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n{history}' +
       'ایگریمنٹ کے مطابق آپ کو مندرجہ بالا مشروط رعایت اس شرط پر دی گئی ہے کہ آپ قبضہ کی تاریخ {possession} سے {months} ماہ کے اندر یعنی {deadline} تک {stage} کا مرحلہ مکمل کر لیں گے۔\n' +
-      'اگر آپ اس مرحلے کی رعایت برقرار رکھنا چاہتے ہیں تو {deadline} تک اپنا گھر {stage} کے مرحلے تک لے جائیں۔ واضح رہے کہ اگر {deadline} تک {stage} کا مرحلہ مکمل نہ ہوا تو آپ اس مرحلے کی رعایت -/{disc_total} کے حقدار نہیں رہیں گے۔\n' +
+      'اگر آپ اس مرحلے کی رعایت برقرار رکھنا چاہتے ہیں تو {deadline} تک اپنا گھر {stage} کے مرحلے تک لے جائیں۔ واضح رہے کہ اگر {deadline} تک {stage} کا مرحلہ مکمل نہ ہوا تو آپ اس مرحلے کی رعایت -/{disc_total} کے حقدار نہیں رہیں گے۔\n' + NOT_NEW +
       'کسی بھی قسم کی رہنمائی یا مزید معلومات کے لیے آپ ہمارے آفس سے رابطہ کر سکتے ہیں۔\n\nآپ کے تعاون کا بہت شکریہ' + SIGN,
     reminder: 'محترم کسٹمر\nالسلام علیکم، امید ہے آپ خیریت سے ہوں گے۔\n{history}' +
       'یہ خط آپ کو یاد دہانی کے طور پر بھیجا جا رہا ہے۔ جیسا کہ آپ کو پہلے خط کے ذریعے اطلاع دی گئی تھی، آپ مندرجہ بالا رعایت کے حقدار ہیں۔ اس رعایت کو برقرار رکھنے کے لیے ضروری ہے کہ آپ {deadline} تک {stage} کا مرحلہ مکمل کریں۔\n' +
@@ -46,6 +47,8 @@ var Notices = (function () {
   function stages() { return json('cn_stages', DEFAULT_STAGES); }
   function templates() {
     var saved = json('cn_templates', {});
+    // the notice says this is not a new discount (user, 12 Dec 2026), also in a saved copy of the template
+    if (saved.notice && String(saved.notice).indexOf(NOT_NEW.trim()) < 0) { var nl = String(saved.notice), at = nl.lastIndexOf('\n\n'), cut = at > 0 ? nl.lastIndexOf('\n', at - 1) + 1 : 0; if (cut > 0) saved.notice = nl.slice(0, cut) + NOT_NEW + nl.slice(cut); }
     // letters are signed by the company only (user, 12 Dec 2026)
     Object.keys(saved).forEach(function (k) { saved[k] = String(saved[k]).split(OLD_SIGN).join(''); });
     return Object.assign({}, DEFAULT_TEMPLATES, saved);

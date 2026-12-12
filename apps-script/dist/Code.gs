@@ -2728,7 +2728,8 @@ var Notices = (function () {
     { no: 5, name: 'Liveable', name_ur: 'رہائش کے قابل گھر', months: 16, deadline: '2027-10-20' },
   ];
 
-  var NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ سے وصول کی جائے گی۔\n';
+  var NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ کے ذمے واجب الادا ہوگی۔\n';
+  var OLD_NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ سے وصول کی جائے گی۔\n';
   var SIGN = '\n\nرفیق بلڈرز اینڈ ڈیولپرز';
   var OLD_SIGN = 'عرفان بیگ\nمینیجنگ ڈائریکٹر\n';
   /** Letter text. {placeholders} are filled per plot; see the list in the UI. */
@@ -2754,6 +2755,7 @@ var Notices = (function () {
   function templates() {
     var saved = json('cn_templates', {});
     // the notice says this is not a new discount (user, 12 Dec 2026), also in a saved copy of the template
+    if (saved.notice) saved.notice = String(saved.notice).split(OLD_NOT_NEW).join(NOT_NEW);
     if (saved.notice && String(saved.notice).indexOf(NOT_NEW.trim()) < 0) { var nl = String(saved.notice), at = nl.lastIndexOf('\n\n'), cut = at > 0 ? nl.lastIndexOf('\n', at - 1) + 1 : 0; if (cut > 0) saved.notice = nl.slice(0, cut) + NOT_NEW + nl.slice(cut); }
     // letters are signed by the company only (user, 12 Dec 2026)
     Object.keys(saved).forEach(function (k) { saved[k] = String(saved[k]).split(OLD_SIGN).join(''); });

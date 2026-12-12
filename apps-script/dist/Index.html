@@ -2607,7 +2607,8 @@ function cnLetterHtml(n, r, d) {
       <tr><td>مشروط رعایت فی مرلہ</td><td dir="ltr" style="text-align:right">-/${v.disc_marla}</td></tr><tr><td>مشروط رعایت کی کل رقم</td><td dir="ltr" style="text-align:right">-/${v.disc_total}</td></tr></table>
     <div class="body">${body}</div></div>`;
 }
-const CN_FONT_URL = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=block';
+// built from parts: HtmlService mangles a quoted URL that starts right after a quote
+const CN_FONT_URL = ['https:', '', 'fonts.googleapis.com', 'css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=block'].join('/');
 const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 14mm 16mm; } body { margin: 0; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 15px; line-height: 2.1; color: #111; direction: rtl; }
   .page { page-break-after: always; } .page:last-child { page-break-after: auto; } .page.lh { padding-top: 38mm; }
@@ -2619,7 +2620,7 @@ const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust:
   @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { padding-top: 52mm; } }`;
 function cnPrintWin(html, title, w) {
   w = w || window.open('', '_blank'); if (!w) return toast(t('newtab_blocked'), true);
-  w.document.open(); w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${CN_FONT_URL}"><style>${CN_PRINT_CSS}</style></head><body>${html}</body></html>`);
+  w.document.open(); w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="stylesheet" href="${CN_FONT_URL}"><style>${CN_PRINT_CSS}</style></head><body>${html}</body></html>`);
   w.document.close(); w.focus();
   // print only once the Nastaliq font is really in (else the computer own Urdu font is used)
   let done = false; const go = () => { if (done) return; done = true; setTimeout(() => w.print(), 300); };

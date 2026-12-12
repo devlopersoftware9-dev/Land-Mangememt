@@ -800,6 +800,7 @@ var Plots = (function () {
     changeHolder(plot, c.id, date, 'sold');
     Db.update('Plots', plot.id, { sale_status: 'sold', current_customer_id: c.id, sold_on: date, payment_cleared_at: '', payment_cleared_by: '' });
     event(u, plot, 'sold', '', c.id, date, p.reference, p.notes);
+    if (typeof Notices !== 'undefined') Notices.onSale(u, Db.get('Plots', plot.id), c, Object.assign({}, p, { date: date }));
     return true;
   }
 
@@ -2958,7 +2959,26 @@ var Notices = (function () {
     return rows.length;
   }
 
-  return { KINDS: KINDS, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
+  /** A plot was sold: put it in the Notices list with the discount details given on the sale form (user, 12 Dec 2026). */
+  function onSale(u, plot, cust, p) {
+    var pid = String(plot.project_id), c = cust || {};
+    var data = clean({ plot_no: plot.plot_no, marla: num(plot.size_marla) > 0 ? str(plot.size_marla) : (num(plot.area_sqft) > 0 ? String(Math.round(num(plot.area_sqft) / 272.25 * 100) / 100) : ''),
+      owner_name: str(c.name), cnic: str(c.cnic), phone: str(c.phone), address: str(p.cn_address) || str(c.address),
+      agreement_date: str(p.cn_agreement) || str(p.date).slice(0, 10), possession_date: str(p.cn_possession) || setting('cn_possession', '2026-06-20') });
+    [1, 2, 3, 4, 5].forEach(function (i) { var v = p['cn_disc_' + i]; if (v !== undefined && str(v) !== '') data['disc_' + i] = String(num(String(v).replace(/,/g, ''))); });
+    var old = rowsOf(pid).filter(function (r) { return r.plot_no === plot.plot_no; })[0];
+    if (old) {
+      // a resale: new owner and dates; discounts change only when typed on the form
+      Db.update('ConstructionDiscounts', old.id, Object.assign(data, { updated_at: nowIso() }));
+      audit(u, 'cn.saved', 'ConstructionDiscounts', old.id, { from: 'sale' });
+      return old.id;
+    }
+    var ins = Db.insert('ConstructionDiscounts', Object.assign({ project_id: pid }, data, { updated_at: nowIso() }));
+    audit(u, 'cn.added', 'ConstructionDiscounts', ins.id, { from: 'sale' });
+    return ins.id;
+  }
+
+  return { KINDS: KINDS, onSale: onSale, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
     removeNotice: removeNotice, saveConfig: saveConfig, importRows: importRows, addSold: addSold, config: config };
 })();
 

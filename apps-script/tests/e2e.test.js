@@ -473,7 +473,7 @@ let cnData;
   ok(rows[0].notices[2].scan_url === 'https://drive.google.com/file/d/X/view' && rows[0].notices[2].status === 'received', 'scan link taken from the cell');
   ok(!apiErr(fd, 'cnImport', { project_id: pid, rows }).ok, 'only admin imports');
   let r = api(admin, 'cnImport', { project_id: pid, rows });
-  ok(r.added === 2 && r.letters === 3 && !r.errors.length, 'imported: ' + JSON.stringify(r));
+  ok(r.added + r.updated === 2 && r.letters === 3 && !r.errors.length, 'imported: ' + JSON.stringify(r));
   r = api(admin, 'cnImport', { project_id: pid, rows });
   ok(r.added === 0 && r.updated === 2 && r.letters === 0, 'import again updates, no double letters');
   let L = api(fd, 'cnList', { project_id: pid });
@@ -522,7 +522,18 @@ let cnData;
   ok(cfg.prefix === 'RG' && cfg.templates.notice === 'Custom {owner}' && cfg.templates.reminder.length > 50, 'config saved');
   api(admin, 'cnSaveConfig', { prefix: 'R2', templates: { notice: cfg.defaults.notice } });
   const added = api(fd, 'cnAddSold', { project_id: pid });
-  ok(added > 0, 'sold plots added: ' + added);
+  ok(added >= 0, 'sold plots added: ' + added);
+  // the sale form carries the discount details: a sale makes the Notices row (user, 12 Dec 2026)
+  {
+    const free = api(admin, 'plots', { project_id: pid }).rows.find(p => p.sale_status === 'available');
+    if (free) {
+      const cs = api(admin, 'saveCustomer', { name: 'Cn Buyer', cnic: '35202-1111111-1', phone: '0300-1', address: 'Gojra' });
+      const cid = typeof cs === 'object' ? (cs.id || (cs.customer && cs.customer.id)) : cs;
+      api(admin, 'sell', { plot_id: free.id, customer_id: cid, date: '2026-12-10', cn_agreement: '2026-12-11', cn_address: 'House 5, Gojra', cn_disc_1: '10,000', cn_disc_2: '20000', cn_disc_3: '', cn_disc_5: '5000' });
+      const row = api(fd, 'cnList', { project_id: pid }).rows.find(x => x.plot_no === free.plot_no);
+      ok(row && row.owner_name === 'Cn Buyer' && row.agreement_date === '2026-12-11' && row.address === 'House 5, Gojra' && row.disc_1 === '10000' && row.disc_2 === '20000' && !row.disc_3 && row.disc_5 === '5000' && row.possession_date, 'sale made the notices row: ' + JSON.stringify(row).slice(0, 300));
+    } else ok(false, 'no free plot for the sale-form test');
+  }
   cnData = api(admin, 'cnList', { project_id: pid });
 }
 

@@ -38,6 +38,7 @@ var Plots = (function () {
     changeHolder(plot, c.id, date, 'sold');
     Db.update('Plots', plot.id, { sale_status: 'sold', current_customer_id: c.id, sold_on: date, payment_cleared_at: '', payment_cleared_by: '' });
     event(u, plot, 'sold', '', c.id, date, p.reference, p.notes);
+    if (typeof Notices !== 'undefined') Notices.onSale(u, Db.get('Plots', plot.id), c, Object.assign({}, p, { date: date }));
     return true;
   }
 

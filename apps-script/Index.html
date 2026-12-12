@@ -2709,19 +2709,20 @@ const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust:
   .page { page-break-after: always; } .page:last-child { page-break-after: auto; } .page.lh { padding-top: 38mm; }
   /* letters print with no page margin, so the browser adds no date / title / about:blank / page number lines (user, 12 Dec 2026); the margin is padding instead */
   @page letter { size: A4; margin: 0; }
-  @media print { .page { page: letter; padding: 14mm 16mm; box-sizing: border-box; height: 296mm; overflow: hidden; } .page.lh { padding-top: 52mm; } }
+  /* letterhead pad: logo on top, blue band on the left, address in the bottom corner, so the text keeps clear of them (user, 12 Dec 2026) */
+  @media print { .page { page: letter; padding: 14mm 16mm; box-sizing: border-box; height: 296mm; overflow: hidden; } .page.lh { padding: 38mm 16mm 45mm 42mm; } }
   .hd { text-align: center; font-size: 20px; border-bottom: 2px solid #111; margin-bottom: 8px; line-height: 1.8; } .row { display: flex; justify-content: space-between; }
   .ref { font-size: 13px; } .to { margin: 6px 0; } h2 { text-align: center; font-size: 18px; margin: 8px 0; text-decoration: underline; }
   .kv { border-collapse: collapse; margin: 0 0 8px; } .kv td { border: 1px solid #333; padding: 0 10px; } .kv td:first-child { background: #f3f4f6; }
   .body p { margin: 0 0 4px; text-align: justify; } .body p.gap { height: 6px; }
   .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; } .label { border: 1px dashed #777; padding: 4mm 6mm; min-height: 30mm; page-break-inside: avoid; }
-  @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { padding-top: 52mm; } }`;
+  @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { width: 152mm; padding: 38mm 16mm 45mm 42mm; } }`;
 /** Keep every letter on one A4 sheet: shrink the text of a page that would spill onto a second sheet (user, 12 Dec 2026). */
 function cnFitPages(doc) {
   const mm = 96 / 25.4, steps = [[15, 2.1], [14.5, 1.95], [14, 1.85], [13.5, 1.75], [13, 1.65], [12.5, 1.55], [12, 1.5], [11.5, 1.45]];
   doc.querySelectorAll('.page').forEach(pg => {
     const cs = doc.defaultView.getComputedStyle(pg), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    const limit = (269 - (pg.classList.contains('lh') ? 38 : 0)) * mm * 0.97;
+    const limit = (297 * mm - pad) * 0.97;
     for (const [f, l] of steps) { pg.style.fontSize = f + 'px'; pg.style.lineHeight = String(l); if (pg.scrollHeight - pad <= limit) break; }
   });
 }

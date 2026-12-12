@@ -2621,7 +2621,7 @@ function cnPrintWin(html, title, w) {
   w = w || window.open('', '_blank'); if (!w) return toast(t('newtab_blocked'), true);
   w.document.open(); w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${CN_FONT_URL}"><style>${CN_PRINT_CSS}</style></head><body>${html}</body></html>`);
   w.document.close(); w.focus();
-  // print only once the Nastaliq font is really in (else the PC's own Urdu font is used)
+  // print only once the Nastaliq font is really in (else the computer own Urdu font is used)
   let done = false; const go = () => { if (done) return; done = true; setTimeout(() => w.print(), 300); };
   setTimeout(go, 8000);
   const want = () => Promise.all(['400', '700'].map(wt => w.document.fonts.load(`${wt} 16px "Noto Nastaliq Urdu"`, 'اردو')));

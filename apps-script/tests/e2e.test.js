@@ -504,6 +504,7 @@ let cnData;
   ok(/پہلا لینٹر/.test(html3) && /رعایت ختم ہو چکی ہے/.test(html3) && /برقرار رکھنا چاہتے ہیں تو 20 مارچ 2027 تک/.test(html3), 'stage 3 notice: earlier discounts lost, keep this one by the date');
   ok(!/\{[a-z_]+\}/.test(html3), 'stage 3: no unfilled placeholders');
   ok(/کوئی نئی رعایت نہیں/.test(html3) && !/کوئی نئی رعایت نہیں/.test(html), 'notice says it is not a new discount (not in the withdrawal letter)');
+  ok(!/کوئی نئی رعایت نہیں/.test(ux.cnLetterHtml(Object.assign({}, r3.notices.find(x => x.id === n3.made[0]), { stage: 2 }), r3, L)), 'other stages\' notices do not get the line');
   if (process.env.CN_DUMP3) fs.writeFileSync(process.env.CN_DUMP3, '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + vm.runInContext('CN_PRINT_CSS', ux) + '</style></head><body>' + html3 + '</body></html>');
   const pd = r3.plot_id ? api(fd, 'plot', { id: r3.plot_id }) : null;
   ok(pd && pd.events.length, 'plot 21.30 has sale events');

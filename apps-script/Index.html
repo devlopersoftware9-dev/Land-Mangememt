@@ -2670,6 +2670,7 @@ function cnHistory(n, r, d) {
   }
   return { text: parts.length ? parts.join('\n') + '\n' : '', refs: all.map(x => `<span dir="ltr">${esc(x.letter_no)}</span> مورخہ ${cnUrDate(x.letter_date)}`).join('، ') };
 }
+const CN_NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ سے وصول کی جائے گی۔\n';
 function cnLetterHtml(n, r, d) {
   const cfg = d.config, s = +n.stage, st = cfg.stages[s - 1] || {}, nx = cfg.stages[s] || null;
   const disc = num(r['disc_' + s]), total = num(n.amount) || Math.round(disc * num(r.marla));
@@ -2684,6 +2685,8 @@ function cnLetterHtml(n, r, d) {
     prev_letters: refs ? 'خط نمبر ' + refs : 'سابقہ خط', history: hist.text, next_stage: nx ? esc(nx.name_ur || nx.name) : '', next_deadline: nx ? cnUrDate(nx.deadline) : '', next_months: nx ? esc(nx.months) : '', next_disc_total: fmt(nd) };
   v.next_line = n.kind === 'termination' && nx && nd && !r['done_' + nx.no] ? cnFill(esc(cfg.templates.next_line), v) : '';
   let tpl = esc(cfg.templates[n.kind] || '');
+  // the "not a new discount" line goes only in the Stage 3 (plaster, boundary) letter (user, 12 Dec 2026)
+  if (s !== 3) tpl = tpl.split(CN_NOT_NEW).join('');
   // a template saved before {history} existed: put the history right after the greeting
   if (hist.text && tpl.indexOf('{history}') < 0) { const g = tpl.indexOf('\n', tpl.indexOf('\n') + 1); tpl = g < 0 ? '{history}' + tpl : tpl.slice(0, g + 1) + '{history}' + tpl.slice(g + 1); }
   const body = cnFill(tpl, v).split('\n').map(p => p.trim() ? `<p>${p}</p>` : '<p class="gap"></p>').join('');

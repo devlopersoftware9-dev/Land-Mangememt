@@ -2651,7 +2651,8 @@ const CN_KIND_UR = { notice: 'نوٹس', reminder: 'یاد دہانی', terminat
 /** Earlier letters of this plot and the discounts already lost, for the letter body (user, 12 Dec 2026). */
 function cnHistory(n, r, d) {
   const cfg = d.config, s = +n.stage, ur = x => `${x.letter_no} مورخہ ${cnUrDate(x.letter_date)}`;
-  const before = x => x.id !== n.id && x.letter_no && (+x.stage < s || (+x.stage === s && (String(x.letter_date) < String(n.letter_date) || (x.letter_date === n.letter_date && num(x.id) < num(n.id)))));
+  // only letters that really went out (sent or received); a made but unsent letter is not mentioned (user, 13 Dec 2026)
+  const before = x => x.id !== n.id && x.letter_no && String(x.status || 'sent') !== 'pending' && (+x.stage < s || (+x.stage === s && (String(x.letter_date) < String(n.letter_date) || (x.letter_date === n.letter_date && num(x.id) < num(n.id)))));
   const all = (r.notices || []).filter(before).sort((a, b) => (+a.stage - +b.stage) || String(a.letter_date).localeCompare(String(b.letter_date)));
   const date = n.letter_date || d.today || '';
   const parts = [], lost = [];

@@ -1,4 +1,4 @@
-/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-12-12). Paste this as Code.gs. */
+/* Land Management System – single-file build (generated from apps-script/*.gs on 2026-12-13). Paste this as Code.gs. */
 
 // ======================================================================== Core.gs
 /**

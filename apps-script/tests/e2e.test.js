@@ -511,6 +511,8 @@ let cnData;
   if (process.env.CN_ENV) fs.writeFileSync(process.env.CN_ENV, '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + vm.runInContext('CN_PRINT_CSS', ux) + '@page env { size: 220mm 110mm; margin: 0; } .env { page: env; }</style></head><body>' + eh + eh + '</body></html>');
   ok(/کوئی نئی رعایت نہیں/.test(html3) && !/کوئی نئی رعایت نہیں/.test(html), 'notice says it is not a new discount (not in the withdrawal letter)');
   ok(/واجب الادا ہوگی/.test(html3) && !/وصول کی جائے گی/.test(html3), 'stage 3 line says the amount is payable by you');
+  ok(html3.indexOf('class="note"') > 0 && html3.indexOf('class="note"') < html3.indexOf('<h2>') && (html3.match(/<li>/g) || []).length >= 5 && !/<li>[^<]*کوئی نئی رعایت/.test(html3), 'stage 3: line under the address, body point-wise');
+  ok(!/<li>/.test(html), 'other letters not point-wise');
   ok(!/کوئی نئی رعایت نہیں/.test(ux.cnLetterHtml(Object.assign({}, r3.notices.find(x => x.id === n3.made[0]), { stage: 2 }), r3, L)), 'other stages\' notices do not get the line');
   if (process.env.CN_DUMP3) fs.writeFileSync(process.env.CN_DUMP3, '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + vm.runInContext('CN_PRINT_CSS', ux) + '</style></head><body>' + html3 + '</body></html>');
   const pd = r3.plot_id ? api(fd, 'plot', { id: r3.plot_id }) : null;

@@ -2672,6 +2672,7 @@ function cnHistory(n, r, d) {
   return { text: parts.length ? parts.join('\n') + '\n' : '', refs: all.map(x => `<span dir="ltr">${esc(x.letter_no)}</span> مورخہ ${cnUrDate(x.letter_date)}`).join('، ') };
 }
 const CN_NOT_NEW = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ کے ذمے واجب الادا ہوگی۔\n', CN_NOT_NEW_OLD = 'واضح رہے کہ یہ کوئی نئی رعایت نہیں، بلکہ خریداری کے وقت دی گئی مشروط رعایت ہے؛ کام مقررہ تاریخ تک مکمل نہ ہونے پر یہ رقم آپ سے وصول کی جائے گی۔\n';
+const CN_OFFICE_PHONE = '0300 0456333';
 function cnLetterHtml(n, r, d) {
   const cfg = d.config, s = +n.stage, st = cfg.stages[s - 1] || {}, nx = cfg.stages[s] || null;
   const disc = num(r['disc_' + s]), total = num(n.amount) || Math.round(disc * num(r.marla));
@@ -2709,7 +2710,9 @@ function cnLetterHtml(n, r, d) {
     const ag = pts.findIndex(x => x.indexOf('ایگریمنٹ کے مطابق ') === 0);
     if (ag >= 0) pts.unshift(pts.splice(ag, 1)[0].replace('ایگریمنٹ کے مطابق ', ''));
     const lis = pts.map(x => `<li>${x}۔</li>`).join('');
-    body = lines.slice(0, 2).map(p => p.trim() ? `<p class="greet">${p}</p>` : '').join('') + `<ul class="pts">${lis}</ul>` + lines.slice(end).map(p => p.trim() ? `<p class="close">${p}</p>` : '').join('');
+    body = lines.slice(0, 2).map(p => p.trim() ? `<p class="greet">${p}</p>` : '').join('') + `<ul class="pts">${lis}</ul>` + lines.slice(end).map(p => p.trim() ? `<p class="close">${p}</p>` : '').join('')
+      // office phone under the company name (user, 13 Dec 2026)
+      + `<p class="close phone">فون: <b dir="ltr">${CN_OFFICE_PHONE}</b></p>`;
   } else body = lines.map(para).join('');
   const title = { notice: `${v.stage} – نوٹس`, reminder: `یاد دہانی – ${v.stage}`, termination: `${v.stage} کی رعایت ختم کرنے کا نوٹس` }[n.kind];
   return `<div class="page${cfg.letterhead === 'print' ? '' : ' lh'}">
@@ -2735,7 +2738,7 @@ const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust:
   .ref { font-size: 13px; } .to { margin: 6px 0; } h2 { text-align: center; font-size: 18px; margin: 8px 0; text-decoration: underline; }
   .kv { border-collapse: collapse; margin: 0 0 8px; } .kv td { border: 1px solid #333; padding: 0 10px; } .kv td:first-child { background: #f3f4f6; }
   .body p { margin: 0 0 4px; text-align: justify; } .body p.gap { height: 6px; }
-  .note { font-weight: 700; text-align: center; margin: 16px 0 14px; padding: 4px 0; line-height: 2.4; white-space: nowrap; overflow: hidden; } /* more room around the subject, title and greeting so each line stands apart (user, 13 Dec 2026) */ .to:has(.note) + h2 { margin: 14px 0 12px; } .body p.greet { margin: 0 0 10px; line-height: 2.4; } .body p.greet:first-child { margin-top: 12px; } .kvrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 4mm; } .kvrow .kv { margin-bottom: 8px; } .kv.sched { font-size: 0.8em; line-height: 1.7; } .kv.sched th { border: 1px solid #333; background: #e5e7eb; padding: 0 8px; font-weight: 700; } .kv.sched td:first-child { background: none; } .kv.sched tr.cur td { font-weight: 700; background: #e5e7eb; } .body p.close { margin: 0 0 10px; line-height: 2.4; } .pts + p.close { margin-top: 18px; } .pts { margin: 0 0 4px; padding: 0 18px 0 0; list-style: disc; } .pts li { margin: 0 0 2px; text-align: justify; }
+  .note { font-weight: 700; text-align: center; margin: 16px 0 14px; padding: 4px 0; line-height: 2.4; white-space: nowrap; overflow: hidden; } /* more room around the subject, title and greeting so each line stands apart (user, 13 Dec 2026) */ .to:has(.note) + h2 { margin: 14px 0 12px; } .body p.greet { margin: 0 0 10px; line-height: 2.4; } .body p.greet:first-child { margin-top: 12px; } .kvrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 4mm; } .kvrow .kv { margin-bottom: 8px; } .kv.sched { font-size: 0.8em; line-height: 1.7; } .kv.sched th { border: 1px solid #333; background: #e5e7eb; padding: 0 8px; font-weight: 700; } .kv.sched td:first-child { background: none; } .kv.sched tr.cur td { font-weight: 700; background: #e5e7eb; } .body p.close { margin: 0 0 10px; line-height: 2.4; } .body p.close.phone { margin-top: -8px; } .pts + p.close { margin-top: 18px; } .pts { margin: 0 0 4px; padding: 0 18px 0 0; list-style: disc; } .pts li { margin: 0 0 2px; text-align: justify; }
   .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; } .label { border: 1px dashed #777; padding: 4mm 6mm; min-height: 30mm; page-break-inside: avoid; }
   @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { width: 152mm; padding: 38mm 16mm 45mm 42mm; } }`;
 /** Keep every letter on one A4 sheet: shrink the text of a page that would spill onto a second sheet (user, 12 Dec 2026). */

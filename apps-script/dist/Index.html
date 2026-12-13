@@ -2701,9 +2701,12 @@ function cnLetterHtml(n, r, d) {
     let end = lines.findIndex((p, i) => i >= 2 && !p.trim()); if (end < 0) end = lines.length;
     const pts = lines.slice(2, end).join(' ').split('۔').map(x => x.trim()).filter(x => x && x !== '-')
       // shorter wording so no word hangs alone on a new line (user, 13 Dec 2026)
-      .map(x => x.replace(/\(خط نمبر /g, '(').replace('اپنا گھر ' + v.stage + ' کے مرحلے تک لے جائیں', 'یہ مرحلہ مکمل کر لیں'))
-      .map(x => `<li>${x}۔</li>`).join('');
-    body = lines.slice(0, 2).map(p => p.trim() ? `<p class="greet">${p}</p>` : '').join('') + `<ul class="pts">${pts}</ul>` + lines.slice(end).map(p => p.trim() ? `<p class="close">${p}</p>` : '').join('');
+      .map(x => x.replace(/\(خط نمبر /g, '(').replace('اپنا گھر ' + v.stage + ' کے مرحلے تک لے جائیں', 'یہ مرحلہ مکمل کر لیں'));
+    // the agreement point comes first, without "ایگریمنٹ کے مطابق" (user, 13 Dec 2026)
+    const ag = pts.findIndex(x => x.indexOf('ایگریمنٹ کے مطابق ') === 0);
+    if (ag >= 0) pts.unshift(pts.splice(ag, 1)[0].replace('ایگریمنٹ کے مطابق ', ''));
+    const lis = pts.map(x => `<li>${x}۔</li>`).join('');
+    body = lines.slice(0, 2).map(p => p.trim() ? `<p class="greet">${p}</p>` : '').join('') + `<ul class="pts">${lis}</ul>` + lines.slice(end).map(p => p.trim() ? `<p class="close">${p}</p>` : '').join('');
   } else body = lines.map(para).join('');
   const title = { notice: `${v.stage} – نوٹس`, reminder: `یاد دہانی – ${v.stage}`, termination: `${v.stage} کی رعایت ختم کرنے کا نوٹس` }[n.kind];
   return `<div class="page${cfg.letterhead === 'print' ? '' : ' lh'}">

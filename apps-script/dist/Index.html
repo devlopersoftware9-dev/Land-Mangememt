@@ -2729,7 +2729,7 @@ const CN_PRINT_CSS = `* { -webkit-print-color-adjust: exact; print-color-adjust:
   .ref { font-size: 13px; } .to { margin: 6px 0; } h2 { text-align: center; font-size: 18px; margin: 8px 0; text-decoration: underline; }
   .kv { border-collapse: collapse; margin: 0 0 8px; } .kv td { border: 1px solid #333; padding: 0 10px; } .kv td:first-child { background: #f3f4f6; }
   .body p { margin: 0 0 4px; text-align: justify; } .body p.gap { height: 6px; }
-  .note { font-weight: 700; text-align: center; margin: 10px 6mm 6px; } .pts { margin: 0 0 4px; padding: 0 18px 0 0; list-style: disc; } .pts li { margin: 0 0 2px; text-align: justify; }
+  .note { font-weight: 700; text-align: center; margin: 10px 0 6px; white-space: nowrap; overflow: hidden; } .pts { margin: 0 0 4px; padding: 0 18px 0 0; list-style: disc; } .pts li { margin: 0 0 2px; text-align: justify; }
   .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; } .label { border: 1px dashed #777; padding: 4mm 6mm; min-height: 30mm; page-break-inside: avoid; }
   @media screen { body { background: #e5e7eb; } .page { background: #fff; width: 178mm; margin: 12px auto; padding: 14mm 16mm; box-shadow: 0 1px 4px #0003; } .page.lh { width: 152mm; padding: 38mm 16mm 45mm 42mm; } }`;
 /** Keep every letter on one A4 sheet: shrink the text of a page that would spill onto a second sheet (user, 12 Dec 2026). */
@@ -2739,6 +2739,8 @@ function cnFitPages(doc) {
     const cs = doc.defaultView.getComputedStyle(pg), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     const limit = (297 * mm - pad) * 0.97;
     for (const [f, l] of steps) { pg.style.fontSize = f + 'px'; pg.style.lineHeight = String(l); if (pg.scrollHeight - pad <= limit) break; }
+    // the subject line stays on one line: shrink it until it fits the width (user, 13 Dec 2026)
+    pg.querySelectorAll('.note').forEach(nt => { let f = parseFloat(doc.defaultView.getComputedStyle(nt).fontSize); while (nt.scrollWidth > nt.clientWidth && f > 8) { f -= 0.5; nt.style.fontSize = f + 'px'; } });
   });
 }
 function cnPrintWin(html, title, w) {

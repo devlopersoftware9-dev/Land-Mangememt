@@ -2699,7 +2699,10 @@ function cnLetterHtml(n, r, d) {
   if (s === 3) {
     // Stage 3 letter point-wise: every sentence between the greeting and the thanks is its own point (user, 13 Dec 2026)
     let end = lines.findIndex((p, i) => i >= 2 && !p.trim()); if (end < 0) end = lines.length;
-    const pts = lines.slice(2, end).join(' ').split('۔').map(x => x.trim()).filter(x => x && x !== '-').map(x => `<li>${x}۔</li>`).join('');
+    const pts = lines.slice(2, end).join(' ').split('۔').map(x => x.trim()).filter(x => x && x !== '-')
+      // shorter wording so no word hangs alone on a new line (user, 13 Dec 2026)
+      .map(x => x.replace(/\(خط نمبر /g, '(').replace('اپنا گھر ' + v.stage + ' کے مرحلے تک لے جائیں', 'یہ مرحلہ مکمل کر لیں'))
+      .map(x => `<li>${x}۔</li>`).join('');
     body = lines.slice(0, 2).map(para).join('') + `<ul class="pts">${pts}</ul>` + lines.slice(end).map(para).join('');
   } else body = lines.map(para).join('');
   const title = { notice: `${v.stage} – نوٹس`, reminder: `یاد دہانی – ${v.stage}`, termination: `${v.stage} کی رعایت ختم کرنے کا نوٹس` }[n.kind];

@@ -32,6 +32,8 @@ var CASE_ACTOR = {
  * Role permissions. Admin can change who may do what in Settings > Permissions
  * (stored in the Settings tab as JSON). Admin is always allowed.
  */
+/** Default owner of each button. User, 14 Dec 2026: only 3 designations (Front Desk, Accounts, Land Management), one owner per step;
+ *  the old Registry Officer steps went to Land Management. Admin can still change these in Settings → Permissions. */
 var PERMISSIONS = [
   { key: 'sell', group: 'plots', roles: ['front_desk'] },
   { key: 'payment_clear', group: 'plots', roles: ['accounts'] },
@@ -43,19 +45,19 @@ var PERMISSIONS = [
   { key: 'possession', group: 'plots', roles: ['front_desk'] },
   { key: 'edit_plot', group: 'plots', roles: [] },
   { key: 'notices', group: 'plots', roles: ['front_desk'] },
-  { key: 'customers', group: 'plots', roles: ['front_desk', 'accounts'] },
+  { key: 'customers', group: 'plots', roles: ['front_desk'] },
   { key: 'land', group: 'land', roles: ['land_management'] },
   { key: 'send_approval', group: 'registry', roles: ['accounts'] },
   { key: 'verify_approval', group: 'registry', roles: ['accounts'] },
   { key: 'fard_jari', group: 'registry', roles: ['land_management'] },
-  { key: 'fard_received', group: 'registry', roles: ['registry_officer'] },
-  { key: 'hand_over_fard', group: 'registry', roles: ['registry_officer', 'accounts'] },
-  { key: 'client_registry', group: 'registry', roles: ['accounts', 'registry_officer'] },
+  { key: 'fard_received', group: 'registry', roles: ['land_management'] },
+  { key: 'hand_over_fard', group: 'registry', roles: ['land_management'] },
+  { key: 'client_registry', group: 'registry', roles: ['land_management'] },
   { key: 'expense', group: 'registry', roles: ['accounts'] },
   { key: 'expense_paid', group: 'registry', roles: ['accounts'] },
-  { key: 'registry_done', group: 'registry', roles: ['registry_officer'] },
-  { key: 'record_in_office', group: 'registry', roles: ['accounts', 'registry_officer'] },
-  { key: 'hand_over', group: 'registry', roles: ['accounts', 'registry_officer'] },
+  { key: 'registry_done', group: 'registry', roles: ['land_management'] },
+  { key: 'record_in_office', group: 'registry', roles: ['accounts'] },
+  { key: 'hand_over', group: 'registry', roles: ['accounts'] },
   { key: 'cancel_case', group: 'registry', roles: [] },
   { key: 'map', group: 'privacy', roles: ['front_desk', 'accounts', 'land_management', 'registry_officer', 'viewer'] },
   { key: 'see_name', group: 'privacy', roles: ['front_desk', 'accounts', 'land_management', 'registry_officer', 'viewer'] },

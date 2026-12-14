@@ -111,7 +111,13 @@ const fd = api(null, 'login', { email: 'desk@x.com', password: 'password123' }).
   ok(api(admin, 'plots', { project_id: api(admin, 'bootstrap', {}).projects[0].id }).rows.find(p => p.id === pb.id).sale_status === 'available', 'test sale undone: ' + JSON.stringify(cs).slice(0, 120));
 }
 // the rest of this test runs the whole flow with one accounts login, so give accounts the front-desk steps too
-{ const pm = api(admin, 'getPermissions', {}).map; ['sell', 'fard_demand', 'transfer', 'construction'].forEach(k => pm[k] = pm[k].concat('accounts')); api(admin, 'savePermissions', { map: pm }); }
+{ const pm = api(admin, 'getPermissions', {}).map;
+  ok(['fard_received', 'hand_over_fard', 'client_registry', 'registry_done'].every(k => pm[k].join() === 'land_management') && pm.record_in_office.join() === 'accounts' && pm.hand_over.join() === 'accounts' && pm.customers.join() === 'front_desk'
+    && !Object.keys(pm).some(k => !['map', 'see_name', 'see_phone', 'see_cnic', 'see_amount'].includes(k) && pm[k].includes('registry_officer')), 'default: 3 designations, one owner per step, no registry officer steps');
+  ['sell', 'fard_demand', 'transfer', 'construction', 'customers'].forEach(k => pm[k] = pm[k].concat('accounts'));
+  // the old registry-officer flow below still runs with the officer login
+  Object.assign(pm, { fard_received: ['registry_officer'], hand_over_fard: ['registry_officer', 'accounts'], client_registry: ['accounts', 'registry_officer'], registry_done: ['registry_officer'], record_in_office: ['accounts', 'registry_officer'], hand_over: ['accounts', 'registry_officer'] });
+  api(admin, 'savePermissions', { map: pm }); }
 
 const boot = api(acc, 'bootstrap', {});
 const pid = boot.projects[0].id;

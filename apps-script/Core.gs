@@ -248,6 +248,7 @@ var API = {
   cnCreate: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.create(u, p); } },
   cnMark: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.mark(u, p); } },
   cnDeleteNotice: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.removeNotice(u, p); } },
+  cnRemovePlot: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.removePlot(u, p); } },
   cnAddSold: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.addSold(u, p); } },
   cnSaveConfig: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.saveConfig(u, p); } },
   cnSaveEnvelope: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.saveEnvelope(u, p); } },

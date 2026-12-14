@@ -519,6 +519,15 @@ let cnData;
   ok(a.rc_ok && b.rc_ok, 'approved plots open for notices');
   { let ui = ''; try { ux.rcF().filter = 'all'; ui = ux.rcView(L); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Reconciliation/.test(ui) && /21\.30/.test(ui), 'reconciliation view renders: ' + ui.slice(0, 300)); }
   { let ui = ''; try { ui = ux.msView(Object.assign({}, L, { today: '2026-12-12' })); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Master summary/.test(ui) && /Stage by stage/.test(ui) && /21\.30|reason/i.test(ui) && !/undefined|NaN/.test(ui), 'master summary renders: ' + ui.slice(0, 300)); }
+  // remove a plot that is not sold from Notices (returned sale, user 14 Dec 2026); a sold plot is refused
+  { const Lr = api(fd, 'cnList', { project_id: pid }), soldNo = Lr.recon.find(x => x.cd_id && !x.issues.includes('not_sold') && !x.issues.includes('no_plot')).plot_no, sold = Lr.rows.find(x => x.plot_no === soldNo);
+    ok(!apiErr(admin, 'cnRemovePlot', { id: sold.id, reason: 'x' }).ok, 'sold plot cannot be removed from Notices');
+    const extra = api(admin, 'cnSave', { project_id: pid, plot_no: '99.99', owner_name: 'Returned buyer', marla: '5', disc_1: '1000' });
+    ok(!apiErr(fd, 'cnRemovePlot', { id: extra, reason: 'x' }).ok, 'only admin removes a plot from Notices');
+    ok(!apiErr(admin, 'cnRemovePlot', { id: extra }).ok, 'remark needed to remove');
+    const rm = api(admin, 'cnRemovePlot', { id: extra, reason: 'sale returned' });
+    const L2 = api(fd, 'cnList', { project_id: pid });
+    ok(rm && !L2.rows.some(x => x.plot_no === '99.99') && !L2.recon.some(x => x.plot_no === '99.99') && L2.rows.find(x => x.plot_no === '21.30'), 'returned plot removed from Notices and Reconciliation: ' + JSON.stringify(rm)); }
   // stage 2 deadline (20 Nov 2026) has passed: withdrawal letter is due for 21.30, none for the investor plot
   ok(ux.cnState(a, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'need_termination', 'stage 2: withdrawal due');
   ok(ux.cnState(b, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'na', 'no discount: no letter');

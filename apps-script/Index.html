@@ -199,6 +199,7 @@ en: {
     prefix: 'Letter no. prefix', paper: 'Paper', lh_blank: 'Letterhead pad (blank top)', lh_print: 'Plain paper (print heading)', stages: 'Stages (English, Urdu, months after possession, deadline)', months: 'Months',
     stages_help: 'The deadline is what the letters say. Change it here if the brochure dates change.', tpl_notice: 'Notice text', tpl_reminder: 'Reminder text', tpl_termination: 'Discount withdrawn text', tpl_next_line: 'Next stage line (inside the withdrawn letter)', reset: 'Reset to default', placeholders: 'Fill-ins',
     import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
+  cx: { remove: 'Remove from Notices', help: 'Plot {p} ({o}) is taken off the Notices list, with its {n} letter(s) and its reconciliation row. Only for a plot that is not sold in Plots (e.g. a returned sale). The audit log keeps a copy.', removed: 'Removed from Notices ({n} letters).' },
   ms: { btn: 'Master summary', title: 'Master summary – who gets a notice and why not', intro: 'One page for the whole notice work: how many plots are sold, how many are in Notices, how many get a letter in each stage, and for every plot that gets no letter, the reason. Click any number to open that list.',
     sold: 'Sold plots (in Plots)', in_cn: 'In Notices list', with_disc: 'Have construction discount', no_disc: 'No construction discount', kept: 'Kept apart (owner booking)', rc_ok: 'Reconciled (clear + approved)', rc_open: 'Reconciliation to clear', rc_hold: 'On hold',
     matrix: 'Stage by stage', g_send: 'Letter to send now', g_wait: 'Letter already sent / stage over', g_none: 'No letter – why', total: 'Total', state: 'Where the plot stands',
@@ -288,7 +289,7 @@ en: {
     result: { approved: 'Approved', rejected: 'Rejected', unclear: 'Unclear', unknown_sender: 'Unknown sender', unmatched: 'Not matched', not_authenticated: 'Not verified', already_decided: 'Already answered', duplicate: 'Duplicate' },
   },
   err: { agreement_not_ok: 'Plot {plot}: the sale agreement is not checked yet (Notices → Reconciliation). Payment can be cleared after the Admin marks it OK.', resale_unsold: 'Only a plot we have sold can be put up for sale on the owner\'s behalf.', backup_no_email: 'Write at least one e-mail for the backup.', case_open: 'Plot {plot} already has an open registry file.', area_more_than_pending: 'Area is more than the pending area ({pending} Marla).', nothing_pending: 'Plot {plot} has no pending area left for registry.', plot_other_customer: 'Plot {plot} is sold to another customer in the system.', area_required: 'Enter the area (kanal / marla / sq ft).', pending_amount: 'Enter the pending payment amount.', in_use: 'This record is used elsewhere (intiqal / fard jari), so it cannot be deleted.', area_below_issued: 'Area cannot be less than the area already issued ({issued} marla).', required: '{field} is required.', date: '{field}: enter a valid date.', login: 'Email or password is wrong.', session: 'Please log in again.',
-    not_allowed: 'Your role is not allowed to do this.', not_found: 'Record not found.', busy: 'System is busy, try again.', server: 'Error: {msg}',
+    cn_sold: 'This plot is sold in Plots. Cancel the sale first.', not_allowed: 'Your role is not allowed to do this.', not_found: 'Record not found.', busy: 'System is busy, try again.', server: 'Error: {msg}',
     plot_status: 'Plot {plot} is "{status}", so this is not possible.', same_customer: 'Plot is already with this customer.',
     payment_not_cleared: 'Payment of plot {plot} is not cleared yet.', maliyat: 'Registry maliyat is required.', plot_size_missing: 'Enter the size of plot {plot} first.',
     case_status: 'File {ref} is at "{status}"; this step is not possible now.', wrong_mode: 'This step is not for this registry type.',
@@ -333,6 +334,7 @@ ur: {
     prefix: 'خط نمبر کا شروع', paper: 'کاغذ', lh_blank: 'لیٹر ہیڈ پیڈ (اوپر خالی)', lh_print: 'سادہ کاغذ (عنوان پرنٹ)', stages: 'مراحل (انگریزی، اردو، قبضہ سے ماہ، آخری تاریخ)', months: 'ماہ',
     stages_help: 'خط میں یہی آخری تاریخ لکھی جائے گی۔ بروشر کی تاریخ بدلے تو یہاں بدلیں۔', tpl_notice: 'نوٹس کی عبارت', tpl_reminder: 'یاد دہانی کی عبارت', tpl_termination: 'رعایت ختم کی عبارت', tpl_next_line: 'اگلے مرحلے کی سطر (رعایت ختم والے خط میں)', reset: 'اصل عبارت', placeholders: 'خود بھرنے والے',
     import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
+  cx: { remove: 'نوٹسز سے ہٹائیں', help: 'پلاٹ {p} ({o}) نوٹسز کی فہرست سے ہٹ جائے گا، اس کے {n} خط اور مطابقت کی قطار سمیت۔ صرف اس پلاٹ کے لیے جو پلاٹس میں فروخت شدہ نہیں (مثلاً واپس ہوئی سیل)۔ آڈٹ لاگ میں نقل رہتی ہے۔', removed: 'نوٹسز سے ہٹا دیا ({n} خط)۔' },
   ms: { btn: 'ماسٹر خلاصہ', title: 'ماسٹر خلاصہ – کس کو نوٹس جائے گا اور کس کو کیوں نہیں', intro: 'پورے نوٹس کام کا ایک صفحہ: کتنے پلاٹ فروخت ہوئے، کتنے نوٹسز میں ہیں، ہر مرحلے میں کتنوں کو خط جانا ہے، اور جن کو خط نہیں جا رہا ان کی وجہ۔ کسی بھی نمبر پر کلک کریں تو وہ فہرست کھل جائے گی۔',
     sold: 'فروخت شدہ پلاٹ (پلاٹس میں)', in_cn: 'نوٹسز کی فہرست میں', with_disc: 'تعمیراتی رعایت والے', no_disc: 'تعمیراتی رعایت نہیں', kept: 'الگ (مالک کی بکنگ)', rc_ok: 'مطابقت مکمل (کلیئر + منظور)', rc_open: 'مطابقت میں کلیئر کرنے ہیں', rc_hold: 'ہولڈ',
     matrix: 'مرحلہ وار', g_send: 'ابھی خط بھیجنا ہے', g_wait: 'خط جا چکا / مرحلہ ختم', g_none: 'خط نہیں – وجہ', total: 'کل', state: 'پلاٹ کی حالت',
@@ -420,7 +422,7 @@ ur: {
     result: { approved: 'منظور', rejected: 'نامنظور', unclear: 'غیر واضح', unknown_sender: 'نامعلوم بھیجنے والا', unmatched: 'میچ نہیں ہوا', not_authenticated: 'تصدیق نہیں ہوئی', already_decided: 'پہلے ہی جواب دیا جا چکا', duplicate: 'دوہری' },
   },
   err: { agreement_not_ok: 'پلاٹ {plot}: سیل ایگریمنٹ ابھی چیک نہیں ہوا (نوٹسز ← مطابقت)۔ ایڈمن کے OK کرنے کے بعد پیمنٹ کلیئر ہو گی۔', resale_unsold: 'صرف وہی پلاٹ مالک کی طرف سے فروخت پر لگ سکتا ہے جو ہم بیچ چکے ہوں۔', backup_no_email: 'بیک اپ کے لیے کم از کم ایک ای میل لکھیں۔', case_open: 'پلاٹ {plot} کی رجسٹری فائل پہلے سے جاری ہے۔', area_more_than_pending: 'رقبہ باقی رقبے ({pending} مرلہ) سے زیادہ ہے۔', nothing_pending: 'پلاٹ {plot} کا رجسٹری کے لیے کوئی رقبہ باقی نہیں۔', plot_other_customer: 'سسٹم میں پلاٹ {plot} کسی اور کسٹمر کو فروخت شدہ ہے۔', area_required: 'رقبہ درج کریں (کنال / مرلہ / مربع فٹ)۔', pending_amount: 'باقی پیمنٹ کی رقم درج کریں۔', in_use: 'یہ ریکارڈ کہیں اور استعمال ہو رہا ہے (انتقال / فرد جاری)، اس لیے حذف نہیں ہو سکتا۔', area_below_issued: 'رقبہ جاری شدہ رقبے ({issued} مرلہ) سے کم نہیں ہو سکتا۔', required: '{field} ضروری ہے۔', date: '{field}: درست تاریخ درج کریں۔', login: 'ای میل یا پاس ورڈ غلط ہے۔', session: 'دوبارہ لاگ اِن کریں۔',
-    not_allowed: 'آپ کے رول کو اس کی اجازت نہیں۔', not_found: 'ریکارڈ نہیں ملا۔', busy: 'سسٹم مصروف ہے، دوبارہ کوشش کریں۔', server: 'خرابی: {msg}',
+    cn_sold: 'یہ پلاٹ پلاٹس میں فروخت شدہ ہے۔ پہلے سیل منسوخ کریں۔', not_allowed: 'آپ کے رول کو اس کی اجازت نہیں۔', not_found: 'ریکارڈ نہیں ملا۔', busy: 'سسٹم مصروف ہے، دوبارہ کوشش کریں۔', server: 'خرابی: {msg}',
     plot_status: 'پلاٹ {plot} اس وقت "{status}" ہے، یہ ممکن نہیں۔', same_customer: 'پلاٹ پہلے ہی اسی کسٹمر کے پاس ہے۔',
     payment_not_cleared: 'پلاٹ {plot} کی پیمنٹ ابھی کلیئر نہیں ہوئی۔', maliyat: 'رجسٹری مالیت ضروری ہے۔', plot_size_missing: 'پہلے پلاٹ {plot} کا سائز درج کریں۔',
     case_status: 'فائل {ref} اس وقت "{status}" پر ہے، یہ مرحلہ ابھی ممکن نہیں۔', wrong_mode: 'یہ مرحلہ اس قسم کی رجسٹری کے لیے نہیں۔',
@@ -2867,7 +2869,20 @@ function cnEdit(id) {
         <input name="done_${x.no}" type="date" class="inp" value="${esc(r['done_' + x.no] || '')}"></div>`).join('')}</div>
     <input type="hidden" name="possession_applied" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="possession_applied" value="TRUE" ${isTrue(r.possession_applied) ? 'checked' : ''}> ${t('cn.applied')}</label>
     <label>${t('cn.notes')}<input name="notes" class="inp w-full" value="${esc(r.notes || '')}"></label>
-    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+    <div class="flex justify-between gap-2">${id && can('admin') ? `<button type="button" class="inp" style="color:#b91c1c;border-color:#fca5a5" onclick="cnRemoveBox('${id}')">🗑 ${t('cx.remove')}</button>` : '<span></span>'}<button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+/** Admin: take a plot off the Notices list when it is not sold (e.g. a returned sale). Server refuses a plot sold in Plots. */
+function cnRemoveBox(id) {
+  const r = cnRow(id); if (!r) return;
+  modal(`🗑 ${t('cx.remove')} · ${esc(r.plot_no)}`, `<form class="space-y-2 text-sm" onsubmit="return cnRemovePlot(event,'${id}')">
+    <div>${t('cx.help', { p: esc(r.plot_no), o: esc(r.owner_name || '—'), n: (r.notices || []).length })}</div>
+    <label class="block">${t('rc.remark')}<textarea name="reason" class="inp w-full" rows="2" required></textarea></label>
+    <div class="flex justify-end"><button type="submit" class="btn" style="background:#dc2626;color:#fff">🗑 ${t('cx.remove')}</button></div></form>`);
+}
+async function cnRemovePlot(ev, id) {
+  ev.preventDefault();
+  try { const x = await call('cnRemovePlot', { id, reason: formData(ev.target).reason }); closeModal(); toast(t('cx.removed', { n: x.letters })); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
 }
 async function cnAddSold() {
   try { const n = await call('cnAddSold', { project_id: S.projectId }); toast(t('cn.added_n', { n })); await load(true); } catch (e) { toast(e.message, true); }

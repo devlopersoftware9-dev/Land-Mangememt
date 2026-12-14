@@ -225,6 +225,22 @@ var Notices = (function () {
     return true;
   }
 
+  /** Take a plot off the Notices list (admin), only when it is not sold in Plots, e.g. a sale that was returned (user, 14 Dec 2026).
+   *  Its letters and its reconciliation row go too; the audit log keeps a full copy. */
+  function removePlot(u, p) {
+    var r = Db.get('ConstructionDiscounts', p.id), pl = plotOf(r);
+    if (!str(p.reason)) fail('err.required', { field: 'remark' });
+    if (pl && pl.sale_status !== 'available') fail('err.cn_sold');
+    var letters = Db.where('Notices', 'cd_id', r.id), recs = Db.where('Reconcile', 'project_id', String(r.project_id)).filter(function (x) { return x.plot_no === r.plot_no; });
+    [['Notices', letters], ['Reconcile', recs], ['ConstructionDiscounts', [r]]].forEach(function (t) {
+      var sh = SpreadsheetApp.getActive().getSheetByName(t[0]);
+      t[1].map(function (x) { return x._row; }).sort(function (a, b) { return b - a; }).forEach(function (n) { sh.deleteRow(n); });
+      Db.clearCache();
+    });
+    audit(u, 'cn.plot_removed', 'ConstructionDiscounts', r.id, { row: r, letters: letters, recon: recs, reason: str(p.reason) });
+    return { letters: letters.length };
+  }
+
   function removeNotice(u, p) {
     var n = Db.get('Notices', p.id);
     if (n.status !== 'pending' && u.role !== 'admin') fail('err.not_allowed');
@@ -452,7 +468,7 @@ var Notices = (function () {
   }
 
   return { onSiteStage: onSiteStage, onPossession: onPossession, onTransfer: onTransfer, onBackToCompany: onBackToCompany, recon: recon, reconRows: reconRows, reconSave: reconSave, reconDecide: reconDecide, reconSeed: reconSeed, KINDS: KINDS, onSale: onSale, saveEnvelope: saveEnvelope, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
-    removeNotice: removeNotice, saveConfig: saveConfig, importRows: importRows, addSold: addSold, config: config };
+    removeNotice: removeNotice, removePlot: removePlot, saveConfig: saveConfig, importRows: importRows, addSold: addSold, config: config };
 })();
 
 if (typeof module !== 'undefined') module.exports = Notices;

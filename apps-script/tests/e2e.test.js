@@ -468,7 +468,7 @@ let cnData;
     sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {} },
     google: { script: { run: {}, history: { setChangeHandler() {}, push() {} }, url: { getLocation() {} } } }, console, setTimeout, clearTimeout, URL };
   vm.createContext(ux);
-  vm.runInContext(fs.readFileSync(path.join(dir, 'Index.html'), 'utf8').split('<script>').pop().split('</script>')[0] + ';this.cnParseTracker=cnParseTracker;this.cnLetterHtml=cnLetterHtml;this.cnState=cnState;this.rcView=rcView;this.cnF=cnF;this.rcF=rcF;', ux);
+  vm.runInContext(fs.readFileSync(path.join(dir, 'Index.html'), 'utf8').split('<script>').pop().split('</script>')[0] + ';this.cnParseTracker=cnParseTracker;this.cnLetterHtml=cnLetterHtml;this.cnState=cnState;this.rcView=rcView;this.msView=msView;this.cnF=cnF;this.rcF=rcF;', ux);
   const rows = ux.cnParseTracker(tsv);
   ok(rows.length === 2 && rows[0].plot_no === '21.30' && rows[0].agreement_date === '2025-09-20' && rows[0].possession_date === '2026-06-20' && rows[0].disc[1] === '30000', 'tracker parsed: ' + JSON.stringify(rows[0]).slice(0, 160));
   ok(rows[0].notices.length === 3 && rows[0].notices[2].kind === 'termination' && rows[0].notices[1].letter_no === 'R2/01/002', 'stage 1 letters parsed');
@@ -518,6 +518,7 @@ let cnData;
   L = api(fd, 'cnList', { project_id: pid }); a = L.rows.find(x => x.plot_no === '21.30'); b = L.rows.find(x => x.plot_no === '22.05');
   ok(a.rc_ok && b.rc_ok, 'approved plots open for notices');
   { let ui = ''; try { ux.rcF().filter = 'all'; ui = ux.rcView(L); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Reconciliation/.test(ui) && /21\.30/.test(ui), 'reconciliation view renders: ' + ui.slice(0, 300)); }
+  { let ui = ''; try { ui = ux.msView(Object.assign({}, L, { today: '2026-12-12' })); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Master summary/.test(ui) && /Stage by stage/.test(ui) && /21\.30|reason/i.test(ui) && !/undefined|NaN/.test(ui), 'master summary renders: ' + ui.slice(0, 300)); }
   // stage 2 deadline (20 Nov 2026) has passed: withdrawal letter is due for 21.30, none for the investor plot
   ok(ux.cnState(a, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'need_termination', 'stage 2: withdrawal due');
   ok(ux.cnState(b, 2, Object.assign({}, L, { today: '2026-12-12' })).state === 'na', 'no discount: no letter');

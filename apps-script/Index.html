@@ -199,6 +199,10 @@ en: {
     prefix: 'Letter no. prefix', paper: 'Paper', lh_blank: 'Letterhead pad (blank top)', lh_print: 'Plain paper (print heading)', stages: 'Stages (English, Urdu, months after possession, deadline)', months: 'Months',
     stages_help: 'The deadline is what the letters say. Change it here if the brochure dates change.', tpl_notice: 'Notice text', tpl_reminder: 'Reminder text', tpl_termination: 'Discount withdrawn text', tpl_next_line: 'Next stage line (inside the withdrawn letter)', reset: 'Reset to default', placeholders: 'Fill-ins',
     import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
+  ms: { btn: 'Master summary', title: 'Master summary – who gets a notice and why not', intro: 'One page for the whole notice work: how many plots are sold, how many are in Notices, how many get a letter in each stage, and for every plot that gets no letter, the reason. Click any number to open that list.',
+    sold: 'Sold plots (in Plots)', in_cn: 'In Notices list', with_disc: 'Have construction discount', no_disc: 'No construction discount', kept: 'Kept apart (owner booking)', rc_ok: 'Reconciled (clear + approved)', rc_open: 'Reconciliation to clear', rc_hold: 'On hold',
+    matrix: 'Stage by stage', g_send: 'Letter to send now', g_wait: 'Letter already sent / stage over', g_none: 'No letter – why', total: 'Total', state: 'Where the plot stands',
+    why: 'Plots with no letter due in Stage {s} – reason', reason: 'Reason', r_separate: 'Kept apart by admin', r_excluded: '"Do not send letters" ticked', r_nodisc: 'No discount for this stage', r_recon: 'Blocked until Reconciliation is clear', r_done: 'Stage done on {d}', r_lost: 'Discount already withdrawn', r_waiting: 'Notice and reminder sent, deadline not passed', print: 'Print', back: 'Back to notices' },
   rc: { btn: 'Reconciliation', title: 'Reconciliation – sale agreements vs Notices', intro: 'Every sold plot is checked against its sale agreement before any notice can go: sold in Plots, in the Notices list, the agreement construction discount equals the 5 stage discounts, same marla, owner and agreement date, PDF linked. A plot with a difference stays blocked until an admin approves it with a remark and who allowed it, or puts it on hold. If the data changes after that, it is blocked again. This list is worked out fresh every time it opens.',
     open_n: '{n} to clear', back: 'Back to notices', refresh: 'Refresh', seed: 'Load agreement check (13 Dec)', seed_q: 'Load the agreement details read on 13 Dec 2026 for the plots not in this list yet?', seeded: '{n} plots loaded', add_sold: 'Add missing sold plots to Notices',
     f_all: 'All', f_open: 'To clear', f_changed: 'Changed after OK', f_hold: 'On hold', f_approved: 'Approved', f_clear: 'Clear', f_separate: 'Kept apart (owner booking)',
@@ -329,6 +333,10 @@ ur: {
     prefix: 'خط نمبر کا شروع', paper: 'کاغذ', lh_blank: 'لیٹر ہیڈ پیڈ (اوپر خالی)', lh_print: 'سادہ کاغذ (عنوان پرنٹ)', stages: 'مراحل (انگریزی، اردو، قبضہ سے ماہ، آخری تاریخ)', months: 'ماہ',
     stages_help: 'خط میں یہی آخری تاریخ لکھی جائے گی۔ بروشر کی تاریخ بدلے تو یہاں بدلیں۔', tpl_notice: 'نوٹس کی عبارت', tpl_reminder: 'یاد دہانی کی عبارت', tpl_termination: 'رعایت ختم کی عبارت', tpl_next_line: 'اگلے مرحلے کی سطر (رعایت ختم والے خط میں)', reset: 'اصل عبارت', placeholders: 'خود بھرنے والے',
     import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
+  ms: { btn: 'ماسٹر خلاصہ', title: 'ماسٹر خلاصہ – کس کو نوٹس جائے گا اور کس کو کیوں نہیں', intro: 'پورے نوٹس کام کا ایک صفحہ: کتنے پلاٹ فروخت ہوئے، کتنے نوٹسز میں ہیں، ہر مرحلے میں کتنوں کو خط جانا ہے، اور جن کو خط نہیں جا رہا ان کی وجہ۔ کسی بھی نمبر پر کلک کریں تو وہ فہرست کھل جائے گی۔',
+    sold: 'فروخت شدہ پلاٹ (پلاٹس میں)', in_cn: 'نوٹسز کی فہرست میں', with_disc: 'تعمیراتی رعایت والے', no_disc: 'تعمیراتی رعایت نہیں', kept: 'الگ (مالک کی بکنگ)', rc_ok: 'مطابقت مکمل (کلیئر + منظور)', rc_open: 'مطابقت میں کلیئر کرنے ہیں', rc_hold: 'ہولڈ',
+    matrix: 'مرحلہ وار', g_send: 'ابھی خط بھیجنا ہے', g_wait: 'خط جا چکا / مرحلہ ختم', g_none: 'خط نہیں – وجہ', total: 'کل', state: 'پلاٹ کی حالت',
+    why: 'مرحلہ {s} میں جن پلاٹس کو خط نہیں جا رہا – وجہ', reason: 'وجہ', r_separate: 'ایڈمن نے الگ کیا', r_excluded: '"خط نہ بھیجیں" ٹک ہے', r_nodisc: 'اس مرحلے کی رعایت نہیں', r_recon: 'مطابقت کلیئر ہونے تک رکا ہوا', r_done: 'مرحلہ مکمل {d}', r_lost: 'رعایت پہلے ہی ختم', r_waiting: 'نوٹس اور یاد دہانی جا چکی، تاریخ باقی', print: 'پرنٹ', back: 'نوٹسز پر واپس' },
   rc: { btn: 'مطابقت', title: 'مطابقت – سیل ایگریمنٹ اور نوٹسز', intro: 'ہر فروخت شدہ پلاٹ کو نوٹس سے پہلے اس کے ایگریمنٹ سے ملایا جاتا ہے۔ جس پلاٹ میں فرق ہو، وہ تب تک رکا رہتا ہے جب تک ایڈمن ریمارکس اور منظوری دینے والے کے نام کے ساتھ OK نہ کرے یا ہولڈ نہ کرے۔ بعد میں ڈیٹا بدلے تو پلاٹ پھر رک جاتا ہے۔',
     open_n: '{n} کلیئر کرنے ہیں', back: 'نوٹسز پر واپس', refresh: 'ریفریش', seed: 'ایگریمنٹ چیک لوڈ کریں (13 دسمبر)', seed_q: '13 دسمبر 2026 کو پڑھے گئے ایگریمنٹس کی تفصیل لوڈ کریں؟', seeded: '{n} پلاٹ لوڈ ہوئے', add_sold: 'نوٹسز میں رہ جانے والے فروخت شدہ پلاٹ شامل کریں',
     f_all: 'سب', f_open: 'کلیئر کرنے ہیں', f_changed: 'OK کے بعد بدلا', f_hold: 'ہولڈ', f_approved: 'منظور', f_clear: 'کلیئر', f_separate: 'الگ (مالک کی بکنگ)',
@@ -2475,9 +2483,50 @@ const cnChip = s => `<span class="chip" style="white-space:nowrap;background:${C
 const cnLetterIcon = n => n.status === 'received' ? '✅' : n.status === 'sent' ? '📤' : '⏳';
 const cnRow = id => (S.data.rows || []).find(r => String(r.id) === String(id));
 
+// ===================================================================== master summary of the notice work (user, 14 Dec 2026)
+function msView(d) {
+  const cfg = d.config, s = cnStage(d), rc = d.recon || [], byNo = {}; rc.forEach(x => { byNo[x.plot_no] = x; });
+  const live = d.rows.filter(r => r.rc_state !== 'separate'), anyDisc = r => [1, 2, 3, 4, 5].some(i => num(r['disc_' + i]) > 0);
+  const open = (st, f) => `cnF().mode='';cnF().stage=${st};cnF().filter='${f}';cnF().q='';cnF().sel=[];render()`;
+  const rcOpen = f => `cnF().mode='recon';rcF().filter='${f}';rcF().q='';render()`;
+  const card = (lb, n, col, on) => `<button type="button" class="card text-start" style="padding:10px 12px;border-inline-start:4px solid ${col}" ${on ? `onclick="${on}"` : ''}><div class="text-xs text-slate-500">${lb}</div><div class="text-2xl font-semibold num" style="color:${col}">${n}</div></button>`;
+  const sold = rc.filter(x => !x.issues.includes('not_sold') && !x.issues.includes('no_plot')).length;
+  const groups = [['g_send', ['need_notice', 'need_reminder', 'need_termination']], ['g_wait', ['waiting', 'done', 'lost']], ['g_none', ['recon', 'na', 'separate']]];
+  const per = cfg.stages.map(x => { const c = {}; d.rows.forEach(r => { const k = cnState(r, x.no, d).state; c[k] = (c[k] || 0) + 1; }); return c; });
+  const cell = (st, k, n) => n ? `<a class="link num" onclick="${open(st, k)}">${n}</a>` : '<span class="text-slate-300">0</span>';
+  const why = d.rows.map(r => Object.assign({ r }, cnState(r, s, d))).filter(x => !x.due).sort((a, b) => String(a.state).localeCompare(b.state) || String(a.r.plot_no).localeCompare(String(b.r.plot_no)));
+  const reason = x => { const r = x.r, rcx = byNo[String(r.plot_no)] || {};
+    if (x.state === 'separate') return t('ms.r_separate') + (rcx.remark ? ': ' + esc(rcx.remark) : '') + (rcx.authority ? ` <span class="text-slate-500">(${esc(rcx.authority)})</span>` : '');
+    if (x.state === 'na') return isTrue(r.excluded) ? t('ms.r_excluded') : t('ms.r_nodisc');
+    if (x.state === 'recon') return t('ms.r_recon') + ((rcx.issues || []).length ? ': ' + rcx.issues.map(i => t('rc.i_' + i)).join(', ') : '');
+    if (x.state === 'done') return t('ms.r_done', { d: dmy(r['done_' + s]) });
+    if (x.state === 'lost') return t('ms.r_lost');
+    if (x.state === 'waiting') return t('ms.r_waiting');
+    return '';
+  };
+  return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📊 ${t('ms.title')}</h1>${projTag()}
+    <div class="ms-auto flex flex-wrap gap-2 text-sm no-print"><button class="inp" onclick="cnF().mode='';render()">← ${t('ms.back')}</button><button class="inp" onclick="load(true)">↻ ${t('rc.refresh')}</button><button class="inp" onclick="window.print()">🖨 ${t('ms.print')}</button></div></div>
+  <p class="text-sm text-slate-500 mb-3" style="max-width:90ch">${t('ms.intro')}</p>
+  <div class="grid gap-2 mb-4" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    ${card(t('ms.sold'), sold, '#0f766e', rcOpen('all'))}${card(t('ms.in_cn'), d.rows.length, '#334155', open(s, 'all'))}
+    ${card(t('ms.with_disc'), live.filter(r => !isTrue(r.excluded) && anyDisc(r)).length, '#2563eb')}${card(t('ms.no_disc'), live.filter(r => isTrue(r.excluded) || !anyDisc(r)).length, '#94a3b8')}
+    ${card(t('ms.kept'), d.rows.length - live.length, '#64748b', open(s, 'separate'))}
+    ${card(t('ms.rc_ok'), rc.filter(x => x.ok && x.state !== 'separate').length, '#16a34a', rcOpen('clear'))}
+    ${card(t('ms.rc_open'), rc.filter(x => !x.ok && x.state !== 'hold' && x.state !== 'separate').length, '#dc2626', rcOpen('open'))}
+    ${card(t('ms.rc_hold'), rc.filter(x => x.state === 'hold').length, '#7c3aed', rcOpen('hold'))}</div>
+  <h2 class="font-semibold mb-2">${t('ms.matrix')}</h2>
+  <div class="card p-0 scroll-table mb-5"><table class="t text-sm"><tr><th>${t('ms.state')}</th>${cfg.stages.map(x => `<th class="text-center">${t('cn.stage')} ${x.no}<div class="text-xs font-normal">${esc(x.name)}</div><div class="text-xs font-normal num">⏰ ${dmy(x.deadline)}</div></th>`).join('')}</tr>
+    ${groups.map(([g, ks]) => `<tr><td colspan="${cfg.stages.length + 1}" class="font-semibold" style="background:#f1f5f9">${t('ms.' + g)}</td></tr>` + ks.map(k => `<tr><td>${cnChip(k)}</td>${cfg.stages.map((x, i) => `<td class="text-center">${cell(x.no, k, per[i][k] || 0)}</td>`).join('')}</tr>`).join('') + (g === 'g_send' ? `<tr><td class="font-semibold">${t('cn.f_due')}</td>${cfg.stages.map((x, i) => `<td class="text-center font-semibold">${cell(x.no, 'due', ks.reduce((a, k) => a + (per[i][k] || 0), 0))}</td>`).join('')}</tr>` : '')).join('')}
+    <tr><td class="font-semibold">${t('ms.total')}</td>${cfg.stages.map(() => `<td class="text-center num font-semibold">${d.rows.length}</td>`).join('')}</tr></table></div>
+  <div class="flex flex-wrap items-center gap-2 mb-2"><h2 class="font-semibold">${t('ms.why', { s })}</h2><div class="flex flex-wrap gap-1 no-print">${cfg.stages.map(x => `<button class="fchip ${x.no === s ? 'on' : ''}" onclick="cnF().stage=${x.no};render()">${x.no}</button>`).join('')}</div></div>
+  <div class="card p-0 scroll-table mb-6"><table class="t text-sm"><tr><th>${t('plot')}</th><th>${t('cn.owner')}</th><th>${t('cn.status')}</th><th>${t('ms.reason')}</th></tr>
+    ${why.map(x => `<tr style="vertical-align:top"><td class="num font-medium">${x.r.plot_id ? `<a class="link" onclick="go('#/plot/${x.r.plot_id}')">${esc(x.r.plot_no)}</a>` : esc(x.r.plot_no)}</td><td>${esc(x.r.owner_name || '—')}</td><td>${cnChip(x.state)}</td><td style="max-width:420px">${reason(x)}</td></tr>`).join('') || `<tr><td colspan="4" class="text-slate-500">${t('nothing')}</td></tr>`}</table></div>`;
+}
+
 VIEWS.notices = d => {
   S.cnPoss = d.config.possession; S.cnStages = d.config.stages;
   if (cnF().mode === 'recon') return rcView(d);
+  if (cnF().mode === 'summary') return msView(d);
   const f = cnF(), s = cnStage(d), cfg = d.config, st = cfg.stages[s - 1] || {};
   const all = d.rows.map(r => Object.assign({ r }, cnState(r, s, d)));
   const q = f.q.trim().toLowerCase();
@@ -2495,6 +2544,7 @@ VIEWS.notices = d => {
   return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📨 ${t('cn.title')}</h1>${projTag()}
     <div class="ms-auto flex flex-wrap gap-2 text-sm">
       ${rcButton(d)}
+      <button class="inp" onclick="cnF().mode='summary';render()">📊 ${t('ms.btn')}</button>
       <button class="inp" onclick="cnEdit()">＋ ${t('cn.add_plot')}</button>
       <button class="inp" onclick="cnAddSold()">＋ ${t('cn.add_sold')}</button>
       ${can('admin') ? `<button class="inp" onclick="cnImportBox()">⬆ ${t('cn.import')}</button><button class="inp" onclick="cnConfig()">⚙ ${t('cn.config')}</button>` : ''}</div></div>

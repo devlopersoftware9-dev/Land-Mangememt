@@ -474,7 +474,7 @@ let cnData;
     sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {} },
     google: { script: { run: {}, history: { setChangeHandler() {}, push() {} }, url: { getLocation() {} } } }, console, setTimeout, clearTimeout, URL };
   vm.createContext(ux);
-  vm.runInContext(fs.readFileSync(path.join(dir, 'Index.html'), 'utf8').split('<script>').pop().split('</script>')[0] + ';this.cnParseTracker=cnParseTracker;this.cnLetterHtml=cnLetterHtml;this.cnState=cnState;this.rcView=rcView;this.msView=msView;this.cnF=cnF;this.rcF=rcF;', ux);
+  vm.runInContext(fs.readFileSync(path.join(dir, 'Index.html'), 'utf8').split('<script>').pop().split('</script>')[0] + ';this.cnParseTracker=cnParseTracker;this.cnLetterHtml=cnLetterHtml;this.cnState=cnState;this.rcView=rcView;this.msView=msView;this.cnF=cnF;this.rcF=rcF;this.mrF=mrF;', ux);
   const rows = ux.cnParseTracker(tsv);
   ok(rows.length === 2 && rows[0].plot_no === '21.30' && rows[0].agreement_date === '2025-09-20' && rows[0].possession_date === '2026-06-20' && rows[0].disc[1] === '30000', 'tracker parsed: ' + JSON.stringify(rows[0]).slice(0, 160));
   ok(rows[0].notices.length === 3 && rows[0].notices[2].kind === 'termination' && rows[0].notices[1].letter_no === 'R2/01/002', 'stage 1 letters parsed');
@@ -525,6 +525,8 @@ let cnData;
   ok(a.rc_ok && b.rc_ok, 'approved plots open for notices');
   { let ui = ''; try { ux.rcF().filter = 'all'; ui = ux.rcView(L); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Reconciliation/.test(ui) && /21\.30/.test(ui), 'reconciliation view renders: ' + ui.slice(0, 300)); }
   { let ui = ''; try { ui = ux.msView(Object.assign({}, L, { today: '2026-12-12' })); } catch (e) { ui = 'ERR ' + e.stack; } ok(/Master summary/.test(ui) && /Stage by stage/.test(ui) && /21\.30|reason/i.test(ui) && !/undefined|NaN/.test(ui), 'master summary renders: ' + ui.slice(0, 300)); }
+  { let ui = ''; try { ux.mrF().stage = 1; ui = ux.msView(Object.assign({}, L, { today: '2026-12-12' })); ux.mrF().stage = 0; } catch (e) { ui = 'ERR ' + e.stack; }
+    ok(/Master report/.test(ui) && /Discount withdrawn/.test(ui) && /Reminder/.test(ui) && !/undefined|NaN|ERR/.test(ui), 'master report renders (stage 1): ' + ui.slice(0, 300)); }
   // remove a plot that is not sold from Notices (returned sale, user 14 Dec 2026); a sold plot is refused
   { const Lr = api(fd, 'cnList', { project_id: pid }), soldNo = Lr.recon.find(x => x.cd_id && !x.issues.includes('not_sold') && !x.issues.includes('no_plot')).plot_no, sold = Lr.rows.find(x => x.plot_no === soldNo);
     ok(!apiErr(admin, 'cnRemovePlot', { id: sold.id, reason: 'x' }).ok, 'sold plot cannot be removed from Notices');

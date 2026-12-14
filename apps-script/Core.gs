@@ -184,7 +184,7 @@ var API = {
       .forEach(function (n) { Db.update('Notifications', n.id, { read_at: nowIso() }); });
     return true;
   } },
-  dashboard: { fn: function (u, p) { return Views.dashboard(p.project_id); } },
+  dashboard: { fn: function (u, p) { return Views.dashboard(p.project_id, u); } },
   plots: { fn: function (u, p) { return SiteMap.maskRows(u, Views.plots(p)); } },
   mapView: { fn: function (u, p) { return SiteMap.view(u, p.project_id); } },
   mapResale: { write: true, fn: function (u, p) { return SiteMap.setResale(u, p.plot_id, !!p.on); } },

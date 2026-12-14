@@ -88,7 +88,29 @@ var Views = (function () {
     };
   }
 
-  function dashboard(projectId) {
+  /**
+   * "Total sold" for the dashboard: every plot that is not available / blocked, split two ways so each adds up to the
+   * same total: who holds it (customers, sold through an investor, investor still holds it – per investor) and which step it is on.
+   */
+  function soldSummary(projectId, plots, u) {
+    var hold = SiteMap.holders(projectId), seeName = !u || Auth.allowed(u, 'see_name');
+    var out = { total: 0, marla: 0, customers: 0, via: 0, stock: [], steps: {} }, inv = {}, names = {};
+    plots.forEach(function (p) {
+      if (p.sale_status === 'available' || p.sale_status === 'blocked') return;
+      out.total++; out.marla += num(p.size_marla);
+      out.steps[p.sale_status] = (out.steps[p.sale_status] || 0) + 1;
+      var h = hold[p.id];
+      if (!h) { out.customers++; return; }
+      if (!h.stock) { out.via++; return; }
+      if (!(h.by in names)) names[h.by] = seeName ? h.by : '•••' + (Object.keys(names).length + 1);
+      var k = names[h.by]; inv[k] = inv[k] || { by: k, n: 0, marla: 0 }; inv[k].n++; inv[k].marla += num(p.size_marla);
+    });
+    out.stock = Object.keys(inv).map(function (k) { inv[k].marla = Math.round(inv[k].marla * 100) / 100; return inv[k]; }).sort(function (a, b) { return b.n - a.n; });
+    out.marla = Math.round(out.marla * 100) / 100;
+    return out;
+  }
+
+  function dashboard(projectId, u) {
     var plots = plotsOf(projectId), byStatus = {}, areaByStatus = {}, byConstruction = {};
     plots.forEach(function (p) {
       byStatus[p.sale_status] = (byStatus[p.sale_status] || 0) + 1;
@@ -100,6 +122,7 @@ var Views = (function () {
     var approvals = approvalsOf(projectId);
     return {
       byStatus: byStatus, areaByStatus: areaByStatus, byConstruction: byConstruction, caseCounts: caseCounts, actors: CASE_ACTOR,
+      sold: soldSummary(projectId, plots, u),
       toVerify: approvals.filter(function (a) { return ['director_approved', 'director_rejected', 'needs_review'].indexOf(a.status) >= 0; }),
       waitingDirector: approvals.filter(function (a) { return a.status === 'sent'; }).length,
       intiqals: intiqalRows(projectId), area: areaSummary(projectId),

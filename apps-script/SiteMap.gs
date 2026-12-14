@@ -19,6 +19,28 @@ var SiteMap = (function () {
     return { by: hit.name, buyer: buyer, stock: !buyer };
   }
 
+  function invListNow() { return str(setting('map_investors', INVESTORS)).split(/[,\n;]+/).map(function (x) { return { name: x.trim(), key: invKey(x) }; }).filter(function (x) { return x.key; }); }
+
+  /**
+   * Who holds each sold plot, for the dashboard "Total sold" box: { plot_id: { by: investor, stock: true } } for a plot
+   * an investor still holds, { by, stock: false } for a plot sold through an investor; plots of ordinary customers are left out.
+   */
+  function holders(projectId) {
+    var customers = {}; Db.all('Customers').forEach(function (c) { customers[c.id] = c; });
+    var list = invListNow(), invCust = {}, out = {};
+    Object.keys(customers).forEach(function (id) { var v = investorOf(customers[id].name, list); if (v && v.stock) invCust[id] = v.by; });
+    var viaEv = {}; Db.all('PlotEvents').forEach(function (e) { if (e.event === 'transferred' && invCust[e.from_customer_id]) viaEv[e.plot_id] = e; });
+    var resale = resaleMap();
+    Db.where('Plots', 'project_id', String(projectId)).forEach(function (p) {
+      if (!p.current_customer_id || p.sale_status === 'available' || p.sale_status === 'blocked') return;
+      var c = customers[p.current_customer_id], v = c ? investorOf(c.name, list) : null, e = viaEv[p.id], rs = resale[p.id];
+      if (!v && e && str(e.to_customer_id) === str(p.current_customer_id)) v = { by: invCust[e.from_customer_id], stock: false };
+      if (!v && rs) v = { by: rs.by, stock: str(rs.c) === str(p.current_customer_id), resale: true };
+      if (v) out[p.id] = { by: v.by, stock: !!v.stock, resale: !!v.resale };
+    });
+    return out;
+  }
+
   /** Hide customer fields the user may not see (plots list, grid, status check). */
   function maskRows(u, data) {
     var name = can(u, 'see_name'), phone = can(u, 'see_phone'), cnic = can(u, 'see_cnic');
@@ -63,7 +85,7 @@ var SiteMap = (function () {
       if (ENUM.finalCase.indexOf(c.status) < 0) cases[c.plot_id] = c;
       else if (c.status !== 'cancelled') done[c.plot_id] = c;
     });
-    var invList = str(setting('map_investors', INVESTORS)).split(/[,\n;]+/).map(function (x) { return { name: x.trim(), key: invKey(x) }; }).filter(function (x) { return x.key; });
+    var invList = invListNow();
     var invCust = {}; Object.keys(customers).forEach(function (id) { var v = investorOf(customers[id].name, invList); if (v && v.stock) invCust[id] = v.by; });
     var resale = resaleMap();
     var viaEv = {}; Db.all('PlotEvents').forEach(function (e) { if (e.event === 'transferred' && invCust[e.from_customer_id]) viaEv[e.plot_id] = e; });
@@ -114,5 +136,5 @@ var SiteMap = (function () {
     return true;
   }
 
-  return { view: view, importSeed: importSeed, maskRows: maskRows, setResale: setResale, INVESTORS: INVESTORS };
+  return { view: view, importSeed: importSeed, maskRows: maskRows, setResale: setResale, holders: holders, INVESTORS: INVESTORS };
 })();

@@ -208,6 +208,9 @@ api(lm, 'deleteLand', { kind: 'parcel', id: par.id });
 ok(!api(lm, 'land', { project_id: pid }).parcels.some(x => x.id === par.id), 'parcel deleted');
 const dash = api(acc, 'dashboard', { project_id: pid });
 ok(dash.byStatus.available === 297, 'dashboard counts');
+{ const x = dash.sold, st = Object.keys(x.steps).reduce((a, k) => a + x.steps[k], 0), who = x.customers + x.via + x.stock.reduce((a, i) => a + i.n, 0);
+  const sold = Object.keys(dash.byStatus).filter(k => k !== 'available' && k !== 'blocked').reduce((a, k) => a + dash.byStatus[k], 0);
+  ok(x.total === sold && st === x.total && who === x.total, `dashboard total sold adds up both ways (${x.total}/${st}/${who})`); }
 ok(!JSON.stringify(api(acc, 'approval', { id: cs.approvals[0].id })).includes('token_hash'), 'token hashes never sent to browser');
 ok(api(acc, 'bootstrap', {}).unread > 0, 'in-app notifications recorded');
 
@@ -430,6 +433,9 @@ ok(pv1.grand_total === 213200 && pv2.grand_total === 213200 + 31000, 'settings c
   ok(b && !b.stock && b.buyer === 'Fahad Aziz', 'sold via investor (bracket): ' + JSON.stringify(b));
   ok(c && !c.stock && c.buyer === 'Nadeem' && c.by === 'Mian Asim Bashir', 'sold via investor (transfer): ' + JSON.stringify(c));
   ok(api(admin, 'getSettings', {}).map_investors === 'Mian Asim Bashir, Fahim Rafiq', 'investor list default');
+  const ds = api(acc, 'dashboard', { project_id: pid }).sold, st = ds.stock.find(i => i.by === 'Mian Asim Bashir');
+  const stepN = Object.keys(ds.steps).reduce((x, k) => x + ds.steps[k], 0), whoN = ds.customers + ds.via + ds.stock.reduce((x, i) => x + i.n, 0);
+  ok(ds.total > 0 && stepN === ds.total && whoN === ds.total && st && st.n >= 1 && ds.via >= 2, 'dashboard total sold: investor stock + sold via investor counted, both lists add up ' + JSON.stringify(ds));
 }
 
 // ---------------- resale: a sold plot the owner asked us to sell shows as "for sale" with the owner's name; never on an unsold plot

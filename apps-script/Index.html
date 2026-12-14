@@ -226,7 +226,7 @@ en: {
     c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
     t1: 'Your role, your lane: show each person their coloured lane – only those boxes are theirs.', t2: 'Your own login: never use someone else\'s login, because every tick saves the login\'s name.', t3: 'A mistake? Do not fix it yourself – tell the Admin.', t4: 'Front Desk enters the sale; only Accounts clears the payment; then Front Desk raises the demand.' },
   nav: { notices: 'Notices', map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
-  dash: { to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
+  dash: { sold_total: 'Total sold', sold_help: 'Every plot sold so far, whoever holds it now. Both lists below add up to this number.', who: 'Who holds them', step: 'Which step', customers: 'Customers (sold directly)', via: 'Sold through an investor', inv_stock: 'With investor {by} (can be resold)', step_sold: 'Sale only (payment not cleared)', check: 'Check', to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
   area: { no_purchase: 'Land purchase is not entered yet (Land → Add land purchase), so total and unallocated cannot be shown.', total: 'Total land purchased', non: 'Non-saleable', sale: 'Saleable (plots)', unalloc: 'Not yet allocated', kanal: 'Kanal', marla: 'Marla', sqft: 'Sq ft' },
   p: { search: 'Plot no, customer, CNIC', street: 'Street', size: 'Size', category: 'Category', status: 'Status', customer: 'Customer',
     construction: 'Construction', facing: 'East / West', east: 'East', west: 'West', corner: 'Corner', park_facing: 'Park facing', details: 'Details', actions: 'Actions', sold_on: 'Sold on',
@@ -359,7 +359,7 @@ ur: {
     c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
     t1: 'آپ کا رول، آپ کی لین: ہر بندے کو اس کی رنگین لین دکھائیں – صرف وہی خانے اس کے ہیں۔', t2: 'اپنا لاگ ان: کسی اور کے لاگ ان سے کام نہ کریں، کیونکہ ہر ٹک پر لاگ ان والے کا نام محفوظ ہوتا ہے۔', t3: 'غلطی ہو جائے؟ خود ٹھیک نہ کریں – ایڈمن کو بتائیں۔', t4: 'فرنٹ ڈیسک سیل کی انٹری کرتا ہے؛ پیمنٹ کلیئر صرف اکاؤنٹس کرتا ہے؛ پھر فرنٹ ڈیسک ڈیمانڈ لگاتا ہے۔' },
   nav: { notices: 'نوٹسز', map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
-  dash: { to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
+  dash: { sold_total: 'کل فروخت شدہ', sold_help: 'اب تک بکنے والے سارے پلاٹ، چاہے اب کسی کے پاس ہوں۔ نیچے دونوں فہرستوں کا جوڑ یہی ہے۔', who: 'کس کے پاس', step: 'کس مرحلے پر', customers: 'کسٹمرز (براہ راست فروخت)', via: 'انویسٹر کے ذریعے فروخت', inv_stock: 'انویسٹر {by} کے پاس (دوبارہ بک سکتا ہے)', step_sold: 'صرف فروخت (پیمنٹ کلیئر نہیں)', check: 'جانچ', to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
   area: { no_purchase: 'زمین کی خریداری ابھی درج نہیں ہوئی (زمین ← خریداری درج کریں)، اس لیے کل اور باقی رقبہ نہیں دکھایا جا سکتا۔', total: 'کل خریدی گئی زمین', non: 'ناقابلِ فروخت', sale: 'قابلِ فروخت (پلاٹس)', unalloc: 'ابھی تقسیم نہیں ہوئی', kanal: 'کنال', marla: 'مرلہ', sqft: 'مربع فٹ' },
   p: { search: 'پلاٹ نمبر، کسٹمر، شناختی کارڈ', street: 'گلی', size: 'سائز', category: 'قسم', status: 'اسٹیٹس', customer: 'کسٹمر',
     construction: 'تعمیر', facing: 'رخ (مشرق / مغرب)', east: 'مشرق', west: 'مغرب', corner: 'کارنر', park_facing: 'پارک فیسنگ', details: 'تفصیل', actions: 'کارروائی', sold_on: 'فروخت کی تاریخ',
@@ -1586,6 +1586,22 @@ function donutLegend(d, st, cnt, tot) {
       `${lbl(s)} <b class="num rounded-full px-2.5 text-white" style="background:${C(s)}">${cnt(s)}</b>`)).join(''));
   }
 }
+function soldBox(d) {
+  const x = d.sold; if (!x) return '';
+  const row = (lb, n, extra) => `<div class="flex justify-between border-b py-1 text-sm${extra ? ' cursor-pointer hover:bg-slate-50' : ''}" ${extra || ''}><span>${lb}</span><b class="num">${n}</b></div>`;
+  const who = [row(t('dash.customers'), x.customers), row(t('dash.via'), x.via)].concat(x.stock.map(i => row(t('dash.inv_stock', { by: esc(i.by) }) + ` <span class="text-slate-400">· ${fmt(i.marla)} M</span>`, i.n))).join('');
+  const steps = ['sold', 'payment_cleared', 'registry_in_process', 'registered'].map(s => row(s === 'sold' ? t('dash.step_sold') : L('plotStatus', s), x.steps[s] || 0, tileGo(s))).join('');
+  const sum = a => a.reduce((p, n) => p + n, 0), whoN = x.customers + x.via + sum(x.stock.map(i => i.n)), stepN = sum(Object.keys(x.steps).map(k => x.steps[k]));
+  const ok = n => n === x.total ? `<span class="text-emerald-700">✓ ${n}</span>` : `<span class="text-red-700">✗ ${n}</span>`;
+  return `<section class="card mb-6" style="border-left:4px solid ${COLORS.sold}">
+    <div class="flex flex-wrap items-baseline gap-3"><h2 class="font-semibold">${t('dash.sold_total')}</h2><span class="text-3xl font-semibold num">${x.total}</span><span class="text-slate-500 num">· ${fmt(x.marla)} M</span></div>
+    <p class="text-xs text-slate-500 mb-2">${t('dash.sold_help')}</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div><h3 class="text-sm font-semibold text-slate-600 mb-1">${t('dash.who')}</h3>${who}<div class="flex justify-between py-1 text-xs text-slate-500"><span>${t('dash.check')}</span>${ok(whoN)}</div></div>
+      <div><h3 class="text-sm font-semibold text-slate-600 mb-1">${t('dash.step')}</h3>${steps}<div class="flex justify-between py-1 text-xs text-slate-500"><span>${t('dash.check')}</span>${ok(stepN)}</div></div>
+    </div></section>`;
+}
+
 function dashTiles(d) {
   const st = S.enums.plotStatus || [], cnt = s => d.byStatus[s] || 0, tot = st.reduce((a, s) => a + cnt(s), 0) || 1;
   const ms = d.marla_sqft || 270, marla = s => fmt(Math.round(((d.areaByStatus || {})[s] || 0) / ms * 100) / 100);
@@ -1622,6 +1638,7 @@ function dashTiles(d) {
 VIEWS.dashboard = d => {
   const ms = d.marla_sqft;
   return `<div class="flex flex-wrap items-center gap-3 mb-4"><h1 class="text-xl font-semibold">${t('nav.dashboard')}</h1>${qcBox()}</div>
+  ${soldBox(d)}
   ${dashTiles(d)}
   <section class="card mb-6"><h2 class="font-semibold mb-2">${t('land.intiqals')} ${projTag()}</h2>
     ${intiqalTable(d.intiqals, ms)}</section>

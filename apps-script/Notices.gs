@@ -143,10 +143,46 @@ var Notices = (function () {
     var date = str(p.date); if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('err.date', { field: 'date' });
     (p.ids || [p.id]).forEach(function (id) {
       var patch = { updated_at: nowIso() }; patch['done_' + st] = date;
-      Db.update('ConstructionDiscounts', Db.get('ConstructionDiscounts', id).id, patch);
+      var rec = Db.get('ConstructionDiscounts', id);
+      Db.update('ConstructionDiscounts', rec.id, patch);
+      syncPlotStage(u, Db.get('ConstructionDiscounts', rec.id), date || today());
     });
     audit(u, 'cn.stage_done', 'ConstructionDiscounts', '', { ids: p.ids || [p.id], stage: st, date: date });
     return true;
+  }
+
+  /** Stage reached = the highest stage with every stage before it done. */
+  function reached(r) { var n = 0; for (var i = 1; i <= 5; i++) { if (str(r['done_' + i])) n = i; else break; } return n; }
+  function plotOf(r) { return Db.where('Plots', 'project_id', String(r.project_id)).filter(function (x) { return x.plot_no === r.plot_no; })[0]; }
+  /** Stage marked in Notices: the plot's site stage and construction status follow it (one place for the stage, user 14 Dec 2026). */
+  function syncPlotStage(u, r, date) {
+    var pl = plotOf(r); if (!pl || typeof Plots === 'undefined') return;
+    var n = reached(r);
+    if (String(n) !== str(pl.site_stage)) Plots.applySiteStage(u, pl, n, date, 'Notices');
+  }
+  function cdOf(plot) { return rowsOf(String(plot.project_id)).filter(function (r) { return r.plot_no === plot.plot_no; })[0]; }
+  /** Site stage entered on the plot page: stages up to it are done (first date kept), later ones cleared. */
+  function onSiteStage(u, plot, st, date) {
+    var r = cdOf(plot); if (!r) return;
+    var patch = { updated_at: nowIso() };
+    for (var i = 1; i <= 5; i++) patch['done_' + i] = i <= st ? (str(r['done_' + i]) || date) : '';
+    Db.update('ConstructionDiscounts', r.id, patch);
+  }
+  function onPossession(u, plot, date) {
+    var r = cdOf(plot); if (r) Db.update('ConstructionDiscounts', r.id, { possession_applied: 'TRUE', updated_at: nowIso() });
+  }
+  /** Plot moved to a new owner: the Notices row follows (letters go to the new owner). */
+  function onTransfer(u, plot, c) {
+    var r = cdOf(plot); if (!r) return;
+    Db.update('ConstructionDiscounts', r.id, { owner_name: str(c.name), cnic: str(c.cnic), phone: str(c.phone), address: str(c.address) || str(r.address), updated_at: nowIso() });
+    audit(u, 'cn.owner_changed', 'ConstructionDiscounts', r.id, { from: r.owner_name, to: c.name });
+  }
+  /** Sale cancelled or plot taken back: the plot is kept apart in Reconciliation, so no letter goes. */
+  function onBackToCompany(u, plot, ev, date) {
+    if (!cdOf(plot)) return;
+    var pid = String(plot.project_id), rec = Db.where('Reconcile', 'project_id', pid).filter(function (r) { return r.plot_no === plot.plot_no; })[0];
+    var patch = { status: 'separate', reason: 'cancelled', remark: ev + ' ' + date, authority: 'App', decided_by: u.name || u.email || u.id, decided_at: nowIso(), snapshot: '', updated_at: nowIso() };
+    if (rec) Db.update('Reconcile', rec.id, patch); else Db.insert('Reconcile', Object.assign({ project_id: pid, plot_no: plot.plot_no }, patch));
   }
 
   /** Make one letter (same no + date) for many plots. Plots that already have this stage + kind are skipped unless again=true. */
@@ -288,10 +324,13 @@ var Notices = (function () {
     // a new sale = a new agreement: link and discount as typed now (empty = still to be entered)
     reconSave(u, { plot_no: plot.plot_no, project_id: pid, agr_date: data.agreement_date, agr_buyer: data.owner_name, agr_marla: data.marla,
       agr_url: str(p.rc_url), agr_disc: str(p.rc_disc), agr_stages: '', agr_note: '' });
+    // a new sale needs a fresh agreement check: the old decision does not carry over
+    var rcRec = Db.where('Reconcile', 'project_id', pid).filter(function (r) { return r.plot_no === plot.plot_no; })[0];
+    if (rcRec && rcRec.status) Db.update('Reconcile', rcRec.id, { status: '', reason: '', remark: '', authority: '', decided_by: '', decided_at: '', snapshot: '', updated_at: nowIso() });
     var old = rowsOf(pid).filter(function (r) { return r.plot_no === plot.plot_no; })[0];
     if (old) {
       // a resale: new owner and dates; discounts change only when typed on the form
-      Db.update('ConstructionDiscounts', old.id, Object.assign(data, { updated_at: nowIso() }));
+      Db.update('ConstructionDiscounts', old.id, Object.assign(data, { excluded: 'FALSE', updated_at: nowIso() }));
       audit(u, 'cn.saved', 'ConstructionDiscounts', old.id, { from: 'sale' });
       return old.id;
     }
@@ -350,10 +389,12 @@ var Notices = (function () {
         cd_date: cd ? str(cd.agreement_date).slice(0, 10) : '', cd_total: cdTotal, cd_stages: cdSt.join('/'),
         agr_url: str(rec.agr_url), agr_date: str(rec.agr_date).slice(0, 10), agr_buyer: str(rec.agr_buyer), agr_marla: str(rec.agr_marla),
         agr_disc: str(rec.agr_disc), agr_stages: str(rec.agr_stages), agr_note: str(rec.agr_note),
-        status: str(rec.status), remark: str(rec.remark), authority: str(rec.authority), decided_by: str(rec.decided_by), decided_at: str(rec.decided_at), issues: issues };
+        status: str(rec.status), reason: str(rec.reason), remark: str(rec.remark), authority: str(rec.authority), decided_by: str(rec.decided_by), decided_at: str(rec.decided_at), issues: issues };
       var fp = fingerprint(x);
       // 'separate': booked for an owner, no proper sale entry, no construction discount: stays listed, never gets a notice (user, 14 Dec 2026)
-      x.state = rec.status === 'separate' ? 'separate' : rec.status === 'hold' ? 'hold' : !issues.length ? 'clear' : rec.status === 'ok' && rec.snapshot === fp ? 'approved' : rec.status === 'ok' ? 'changed' : 'open';
+      // the old "do not send letters" tick on the Notices row now counts as kept apart
+      if (!rec.status && cd && bool(cd.excluded)) { x.status = 'separate'; x.reason = 'old_tick'; }
+      x.state = x.status === 'separate' ? 'separate' : rec.status === 'hold' ? 'hold' : !issues.length ? 'clear' : rec.status === 'ok' && rec.snapshot === fp ? 'approved' : rec.status === 'ok' ? 'changed' : 'open';
       x.ok = x.state === 'clear' || x.state === 'approved';
       return x;
     });
@@ -381,15 +422,17 @@ var Notices = (function () {
     var pid = String(required(p.project_id, 'project')), status = str(p.status);
     if (['ok', 'hold', 'separate', ''].indexOf(status) < 0) fail('err.required', { field: 'status' });
     var remark = status ? required(p.remark, 'remark') : str(p.remark), authority = status ? required(p.authority, 'authority') : '';
+    var reason = status === 'separate' ? required(p.reason, 'reason') : '';
     var rows = reconRows(pid), recs = {};
     Db.where('Reconcile', 'project_id', pid).forEach(function (r) { recs[r.plot_no] = r; });
     (p.plot_nos || []).forEach(function (no) {
       var x = rows.filter(function (r) { return r.plot_no === no; })[0]; if (!x) return;
-      var patch = { status: status, remark: remark, authority: authority, decided_by: u.name || u.email || u.id, decided_at: nowIso(), snapshot: status === 'ok' ? fingerprint(x) : '', updated_at: nowIso() };
+      var patch = { status: status, reason: reason, remark: remark, authority: authority, decided_by: u.name || u.email || u.id, decided_at: nowIso(), snapshot: status === 'ok' ? fingerprint(x) : '', updated_at: nowIso() };
+      if (status !== 'separate' && x.cd_id && bool(Db.get('ConstructionDiscounts', x.cd_id).excluded)) Db.update('ConstructionDiscounts', x.cd_id, { excluded: 'FALSE', updated_at: nowIso() });
       if (recs[no]) Db.update('Reconcile', recs[no].id, patch);
       else Db.insert('Reconcile', Object.assign({ project_id: pid, plot_no: no }, patch));
     });
-    audit(u, 'rc.decided', 'Reconcile', '', { plot_nos: p.plot_nos, status: status, remark: remark, authority: authority });
+    audit(u, 'rc.decided', 'Reconcile', '', { plot_nos: p.plot_nos, status: status, reason: reason, remark: remark, authority: authority });
     return true;
   }
 
@@ -408,7 +451,7 @@ var Notices = (function () {
     return rows.length;
   }
 
-  return { recon: recon, reconRows: reconRows, reconSave: reconSave, reconDecide: reconDecide, reconSeed: reconSeed, KINDS: KINDS, onSale: onSale, saveEnvelope: saveEnvelope, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
+  return { onSiteStage: onSiteStage, onPossession: onPossession, onTransfer: onTransfer, onBackToCompany: onBackToCompany, recon: recon, reconRows: reconRows, reconSave: reconSave, reconDecide: reconDecide, reconSeed: reconSeed, KINDS: KINDS, onSale: onSale, saveEnvelope: saveEnvelope, DEFAULT_STAGES: DEFAULT_STAGES, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, list: list, save: save, done: done, create: create, mark: mark,
     removeNotice: removeNotice, saveConfig: saveConfig, importRows: importRows, addSold: addSold, config: config };
 })();
 

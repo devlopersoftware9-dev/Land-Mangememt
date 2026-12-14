@@ -42,8 +42,21 @@ var Plots = (function () {
     return true;
   }
 
+  /** New flow (user, 14 Dec 2026): Accounts clears the payment only after the sale agreement is checked (Reconciliation OK).
+   *  Setting pay_gate_from: sales on or after this date are checked; empty = every plot. */
+  var PAY_GATE_DEFAULT = '2026-12-15';   // only sales from the new version on (user's choice pending: '' = all plots)
+  function agreementGate(plot) {
+    if (typeof Notices === 'undefined') return;
+    var from = str(setting('pay_gate_from', PAY_GATE_DEFAULT));
+    if (from === 'off') return;
+    if (from && str(plot.sold_on).slice(0, 10) < from) return;
+    var x = Notices.reconRows(String(plot.project_id)).filter(function (r) { return r.plot_no === plot.plot_no; })[0];
+    if (x && !x.ok && x.state !== 'separate') fail('err.agreement_not_ok', { plot: plot.plot_no });
+  }
+
   function clearPayment(u, p) {
     var plot = load(p), date = validDate(p.date, 'date');
+    agreementGate(plot);
     if (bool(plot.payment_pending)) {
       // registry already moving with director approval: only record that the money came in
       Db.update('Plots', plot.id, { payment_pending: false, payment_cleared_at: nowIso(), payment_cleared_by: u.id });
@@ -64,6 +77,7 @@ var Plots = (function () {
     changeHolder(plot, c.id, date, 'transferred');
     Db.update('Plots', plot.id, { current_customer_id: c.id });
     event(u, plot, 'transferred', from, c.id, date, p.reference, p.notes);
+    if (typeof Notices !== 'undefined') Notices.onTransfer(u, plot, c);
     return true;
   }
 
@@ -72,6 +86,7 @@ var Plots = (function () {
     changeHolder(plot, '', date, ev);
     Db.update('Plots', plot.id, { sale_status: 'available', current_customer_id: '', sold_on: '', payment_cleared_at: '', payment_cleared_by: '' });
     event(u, plot, ev, from, '', date, ref, notes);
+    if (typeof Notices !== 'undefined') Notices.onBackToCompany(u, plot, ev, date);
     return true;
   }
 
@@ -95,6 +110,34 @@ var Plots = (function () {
     Db.update('Plots', plot.id, { construction_status: p.status });
     event(u, plot, 'construction_changed', '', '', validDate(p.date, 'date'), '', p.notes, JSON.stringify({ from: old, to: p.status }));
     return true;
+  }
+
+  /** Qabza (possession) given to the buyer (user, 14 Dec 2026). If the payment is not cleared yet, the person who allowed it and a remark are required. */
+  function possession(u, p) {
+    var plot = load(p), date = validDate(p.date, 'date');
+    expect(plot, ['sold', 'payment_cleared', 'registry_in_process', 'registered'], 'possession');
+    var unpaid = plot.sale_status === 'sold' || bool(plot.payment_pending);
+    var allowedBy = str(p.allowed_by), note = str(p.notes);
+    if (unpaid) { required(allowedBy, 'allowed_by'); required(note, 'remark'); }
+    Db.update('Plots', plot.id, { possession_on: date, possession_by: u.name || u.email || u.id, possession_note: note, possession_allowed_by: unpaid ? allowedBy : '' });
+    event(u, plot, 'possession', plot.current_customer_id, plot.current_customer_id, date, '', note, JSON.stringify({ unpaid: unpaid, allowed_by: unpaid ? allowedBy : '' }));
+    if (typeof Notices !== 'undefined') Notices.onPossession(u, plot, date);
+    return true;
+  }
+
+  /** Site visit: how far the house has reached, 0 = nothing built, 1..5 = construction discount stages done.
+   *  One place for the stage: it also fills the Notices stage-done dates and the plot's construction status. */
+  function siteStage(u, p) {
+    var plot = load(p), date = validDate(p.date, 'date'), st = int(p.stage);
+    if (st < 0 || st > 5 || str(p.stage) === '') fail('err.required', { field: 'stage' });
+    applySiteStage(u, plot, st, date, p.notes);
+    if (typeof Notices !== 'undefined') Notices.onSiteStage(u, plot, st, date);
+    return true;
+  }
+  function applySiteStage(u, plot, st, date, notes) {
+    var cs = st <= 0 ? 'empty' : st >= 5 ? 'residence' : 'started', old = plot.construction_status;
+    Db.update('Plots', plot.id, { site_stage: String(st), site_checked_on: date, construction_status: cs });
+    event(u, plot, 'site_stage', '', '', date, '', notes || '', JSON.stringify({ stage: st, from: old, to: cs }));
   }
 
   // ---- called by Registry
@@ -152,7 +195,7 @@ var Plots = (function () {
 
   return {
     sell: sell, clearPayment: clearPayment, transfer: transfer, cancelSale: cancelSale, repurchase: repurchase,
-    construction: construction, markRegistryStarted: markRegistryStarted, markRegistered: markRegistered,
+    construction: construction, possession: possession, siteStage: siteStage, applySiteStage: applySiteStage, markRegistryStarted: markRegistryStarted, markRegistered: markRegistered,
     revertRegistry: revertRegistry, savePlot: savePlot, saveCustomer: saveCustomer,
   };
 })();

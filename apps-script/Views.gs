@@ -177,8 +177,22 @@ var Views = (function () {
       plot: x, street: street ? street.number : '', customer: c, customer_label: customerLabel(c),
       ownerships: ownerships, events: events, cases: cases, active_case: active,
       areas: Registry.plotAreas(x, null, cases),
+      flow: plotFlow(x),
       customers: Db.all('Customers').map(function (k) { return { id: k.id, label: customerLabel(k) + (k.cnic ? ' (' + k.cnic + ')' : '') }; }),
     };
+  }
+
+  /** The 7 steps of a plot, sale to notices (user, 14 Dec 2026): agreement check and notices data for the plot page. */
+  function plotFlow(x) {
+    if (typeof Notices === 'undefined' || ['available', 'blocked'].indexOf(x.sale_status) >= 0) return null;
+    var pid = String(x.project_id);
+    var rc = Notices.reconRows(pid).filter(function (r) { return r.plot_no === x.plot_no; })[0] || null;
+    var cd = Db.where('ConstructionDiscounts', 'project_id', pid).filter(function (r) { return r.plot_no === x.plot_no; })[0] || null;
+    var letters = cd ? Db.where('Notices', 'cd_id', cd.id) : [];
+    var disc = cd ? [1, 2, 3, 4, 5].reduce(function (a, i) { return a + num(cd['disc_' + i]); }, 0) : 0;
+    return { rc_state: rc ? rc.state : '', rc_ok: rc ? rc.ok : false, rc_reason: rc ? rc.reason : '', rc_remark: rc ? rc.remark : '', rc_issues: rc ? rc.issues : [],
+      cd_id: cd ? cd.id : '', disc: disc, letters: letters.length, sent: letters.filter(function (n) { return n.status === 'sent' || n.status === 'received'; }).length,
+      pay_gate_from: str(setting('pay_gate_from', '2026-12-15')) };
   }
 
   function customers(q) {

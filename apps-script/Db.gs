@@ -9,7 +9,7 @@ var SCHEMA = {
   Users: ['id', 'name', 'email', 'role', 'department', 'locale', 'is_active', 'salt', 'password_hash', 'created_at'],
   Customers: ['id', 'name', 'name_ur', 'relation', 'father_name', 'cnic', 'phone', 'email', 'address', 'is_filer', 'nominee_name', 'nominee_cnic', 'nominee_relation', 'created_at'],
   Streets: ['id', 'project_id', 'number', 'width_ft'],
-  Plots: ['id', 'project_id', 'street_id', 'plot_no', 'category', 'size_marla', 'area_sqft', 'width_ft', 'depth_ft', 'is_corner', 'is_park_facing', 'sale_status', 'construction_status', 'current_customer_id', 'sold_on', 'payment_cleared_at', 'payment_cleared_by', 'notes', 'created_at', 'updated_at', 'facing', 'payment_pending'],
+  Plots: ['id', 'project_id', 'street_id', 'plot_no', 'category', 'size_marla', 'area_sqft', 'width_ft', 'depth_ft', 'is_corner', 'is_park_facing', 'sale_status', 'construction_status', 'current_customer_id', 'sold_on', 'payment_cleared_at', 'payment_cleared_by', 'notes', 'created_at', 'updated_at', 'facing', 'payment_pending', 'possession_on', 'possession_by', 'possession_note', 'possession_allowed_by', 'site_stage', 'site_checked_on'],
   PlotEvents: ['id', 'plot_id', 'event', 'from_customer_id', 'to_customer_id', 'event_date', 'reference', 'notes', 'meta', 'created_by', 'created_at'],
   Ownerships: ['id', 'plot_id', 'customer_id', 'started_on', 'ended_on', 'start_event', 'end_event'],
   LandPurchases: ['id', 'project_id', 'seller_name', 'seller_father_name', 'seller_cnic', 'seller_phone', 'mauza', 'khewat_no', 'khatooni_no', 'khasra_nos', 'area_sqft', 'agreement_date', 'payment_cleared', 'payment_cleared_at', 'intiqal_done', 'intiqal_done_at', 'notes', 'created_at'],
@@ -27,7 +27,7 @@ var SCHEMA = {
   Audit: ['id', 'at', 'user_id', 'action', 'table', 'record_id', 'details'],
   ConstructionDiscounts: ['id', 'project_id', 'plot_no', 'marla', 'owner_name', 'cnic', 'phone', 'address', 'agreement_date', 'possession_date', 'disc_1', 'disc_2', 'disc_3', 'disc_4', 'disc_5', 'done_1', 'done_2', 'done_3', 'done_4', 'done_5', 'possession_applied', 'excluded', 'notes', 'created_at', 'updated_at'],
   Notices: ['id', 'project_id', 'cd_id', 'plot_no', 'stage', 'kind', 'letter_no', 'letter_date', 'amount', 'status', 'sent_via', 'sent_on', 'received_on', 'scan_url', 'notes', 'created_by', 'created_at'],
-  Reconcile: ['id', 'project_id', 'plot_no', 'agr_url', 'agr_date', 'agr_buyer', 'agr_marla', 'agr_disc', 'agr_stages', 'agr_note', 'status', 'remark', 'authority', 'decided_by', 'decided_at', 'snapshot', 'created_at', 'updated_at'],
+  Reconcile: ['id', 'project_id', 'plot_no', 'agr_url', 'agr_date', 'agr_buyer', 'agr_marla', 'agr_disc', 'agr_stages', 'agr_note', 'status', 'remark', 'authority', 'decided_by', 'decided_at', 'snapshot', 'created_at', 'updated_at', 'reason'],
   MapShapes: ['id', 'project_id', 'plot_no', 'kind', 'd', 'cx', 'cy', 'w', 'h', 'note', 'created_at'],
 };
 

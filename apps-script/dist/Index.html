@@ -166,7 +166,7 @@ setTimeout(function () { var a = document.getElementById('app'); if (a && !a.inn
 const I18N = {
 en: {
   perm: { notices: 'Construction discount notices', map: 'See the society map', see_name: 'See customer name', see_phone: 'See customer phone no.', see_cnic: 'See customer CNIC', see_amount: 'See pending amount (Rs)', sell: 'Sell plot (Sold tick)', payment_clear: 'Payment Clear tick', fard_demand: 'Fard demand', cancel_sale: 'Cancel sale', repurchase: 'Repurchase (wapas liya)',
-    transfer: 'Transfer to another customer', construction: 'Construction status', edit_plot: 'Edit plot details (size, E/W)', customers: 'Add / edit customers',
+    transfer: 'Transfer to another customer', construction: 'Construction status / site stage', possession: 'Possession (qabza)', edit_plot: 'Edit plot details (size, E/W)', customers: 'Add / edit customers',
     land: 'Land purchase, intiqals, parcels', send_approval: 'Send Fard approval email', verify_approval: 'Check & Verify director reply', fard_jari: 'Select intiqal + Fard Jari',
     fard_received: 'Fard received', hand_over_fard: 'Hand over fard (Raasta A)', client_registry: 'Record client registry (Raasta A)', expense: 'Registry expense sheet + email',
     expense_paid: 'Expense Paid tick', registry_done: 'Registry done', record_in_office: 'Record registry in office', hand_over: 'Hand over registry', cancel_case: 'Cancel registry file' },
@@ -209,6 +209,13 @@ en: {
     f_url: 'Agreement PDF link', f_date: 'Agreement date', f_buyer: 'Buyer in agreement', f_marla: 'Marla in agreement', f_disc: 'Construction discount /M in agreement (total)', f_disc_help: 'Leave empty if the agreement does not say. Write 0 if it says no construction discount.', f_stages: 'Stage split /M (5 numbers, e.g. 80000/40000/40000/40000/100000)', f_note: 'Note',
     d_title: 'Decision for {n} plot(s)', d_ok: 'OK – notices may go', d_hold: 'Hold – no notice until further order', d_reopen: 'Reopen (take back the decision)', authority: 'Allowed by (authority)', authority_ph: 'e.g. Director, MD', remark: 'Remark', d_help: 'Only an admin can decide. The remark and the authority are kept with your name and the time.',
     blocked: 'Not reconciled, no letter made: {list}', sale_help: 'The agreement link and its construction discount go to Reconciliation; notices start only when they match the stage discounts below.', tick_help: 'Tick plots to approve or hold them.', none: 'Nothing here.' },
+  fl: { title: 'Steps of this plot', s1: 'Sale', s2: 'Agreement check', s3: 'Payment clear', s4: 'Registry', s5: 'Possession (qabza)', s6: 'Site stage', s7: 'Notices',
+    done: 'Done', todo: 'To do', approval: 'With approval', not_needed: 'Not needed', blocked: 'Waiting', stage_n: 'Stage {n} of 5', stage0: 'Nothing built',
+    letters_n: '{n} letters', no_disc: 'No discount', kept_apart: 'No notice', rc_open: 'Agreement check pending', rc_hold: 'On hold',
+    pos_title: 'Possession (qabza) given', pos_help: 'Date the buyer was given possession of the plot.', pos_unpaid: 'Payment is not cleared yet: write who allowed possession and why.', pos_allowed: 'Allowed by (e.g. Director)', pos_remark: 'Remark', pos_done: 'Possession given on {d} by {by}', pos_change: 'Change possession date',
+    site_title: 'Site stage (house check)', site_help: 'Stage the house has reached on the site visit. It also marks the stages done in Notices.', site_0: '0 – nothing built',
+    pay_wait: 'Payment clear opens after the agreement check is OK (Notices → Reconciliation).',
+    r_owner_booking: 'Owner booking (no proper sale entry)', r_investor: 'Investor plot', r_no_discount: 'No construction discount in agreement', r_cancelled: 'Sale cancelled / taken back', r_old_tick: 'Old "do not send letters" tick', r_other: 'Other', reason: 'Reason' },
   rl: { btn: 'Who does what', title: 'Who does what – staff responsibilities', intro: 'Each button belongs to a role. A person without that role cannot use the button, and every tick saves who did it and when. This chart is drawn from Settings → Permissions, so it changes when the permissions change.', flow1: '1. From plot sale to fard', flowA: 'Path A: client does the registry', flowB: 'Path B: company does the registry', cap1: 'Each box is a button only the role in that lane can press. The next button opens only after the previous step is done.', capB: 'The director approves by e-mail; the person who sent the e-mail then presses Check & Verify.', director: 'Director (e-mail)', approve: 'Approve|by e-mail', also: 'also', nobody: 'Admin only', cards: 'What each role can do', checks: 'Checks already in the app', talk: 'How to explain it to staff', cant: 'Cannot do anything else.', viewer_only: 'Only sees, cannot press any button.', admin_all: 'Everything: users, permissions, settings, cancel, edit.', dir_d: 'Not an app user. Approves or rejects the fard and expense e-mails.', edit: 'Change permissions',
     s_sell: 'Plot sale|data entry', s_payment_clear: 'Payment Clear', s_fard_demand: 'Fard demand', s_send_approval: 'Fard approval|e-mail', s_verify_approval: 'Check & Verify', s_fard_jari: 'Intiqal +|Fard Jari', s_fard_received: 'Fard received', s_hand_over_fard: 'Hand over fard', s_client_registry: 'Client registry|record', s_expense: 'Expense sheet|+ e-mail', s_expense_paid: 'Expense Paid', s_registry_done: 'Registry done', s_record_in_office: 'Record in office', s_hand_over: 'Hand over|registry',
     c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
@@ -269,14 +276,14 @@ en: {
     category: { residential: 'Residential', commercial: 'Commercial' },
     parcelType: { road: 'Road', park: 'Park', masjid: 'Masjid', green_belt: 'Green belt', graveyard: 'Graveyard', public_building: 'Public building', solid_waste: 'Solid waste', water_course: 'Water course', other: 'Other' },
     registryMode: { client_self: 'Client himself (fard to client)', company_managed: 'Company gets registry done' },
-    event: { sold: 'Sold', payment_cleared: 'Payment cleared', transferred: 'Transferred', cancelled: 'Sale cancelled', repurchased: 'Repurchased by company', registry_started: 'Registry demand', registered: 'Registered', construction_changed: 'Construction updated', note: 'Note' },
+    event: { possession: 'Possession given', site_stage: 'Site stage', sold: 'Sold', payment_cleared: 'Payment cleared', transferred: 'Transferred', cancelled: 'Sale cancelled', repurchased: 'Repurchased by company', registry_started: 'Registry demand', registered: 'Registered', construction_changed: 'Construction updated', note: 'Note' },
     caseStatus: { demand: 'Demand', fard_approval_pending: 'Fard approval – with director', fard_approval_review: 'Fard approval – check & verify', fard_approved: 'Fard approved – select intiqal', fard_jari_issued: 'Fard jari message issued', fard_received: 'Fard received', fard_handed_over: 'Fard handed to client', client_registry_recorded: 'Client registry recorded', expense_approval_pending: 'Expense approval – with director', expense_approval_review: 'Expense approval – check & verify', expense_approved: 'Expense approved', expense_paid: 'Expense paid', registry_done: 'Registry done', registry_recorded: 'Registry recorded in office', handed_over: 'Registry handed over', cancelled: 'Cancelled' },
     approvalType: { fard: 'Fard approval', registry_expense: 'Registry expense approval', seller_expense: 'Seller expense approval' },
     approvalStatus: { sent: 'With director', director_approved: 'Director approved – verify', director_rejected: 'Director rejected – verify', needs_review: 'Needs review', verified: 'Verified', closed: 'Closed (rejected)', expired: 'Expired' },
     payer: { buyer: 'Buyer', seller: 'Seller' },
     result: { approved: 'Approved', rejected: 'Rejected', unclear: 'Unclear', unknown_sender: 'Unknown sender', unmatched: 'Not matched', not_authenticated: 'Not verified', already_decided: 'Already answered', duplicate: 'Duplicate' },
   },
-  err: { resale_unsold: 'Only a plot we have sold can be put up for sale on the owner\'s behalf.', backup_no_email: 'Write at least one e-mail for the backup.', case_open: 'Plot {plot} already has an open registry file.', area_more_than_pending: 'Area is more than the pending area ({pending} Marla).', nothing_pending: 'Plot {plot} has no pending area left for registry.', plot_other_customer: 'Plot {plot} is sold to another customer in the system.', area_required: 'Enter the area (kanal / marla / sq ft).', pending_amount: 'Enter the pending payment amount.', in_use: 'This record is used elsewhere (intiqal / fard jari), so it cannot be deleted.', area_below_issued: 'Area cannot be less than the area already issued ({issued} marla).', required: '{field} is required.', date: '{field}: enter a valid date.', login: 'Email or password is wrong.', session: 'Please log in again.',
+  err: { agreement_not_ok: 'Plot {plot}: the sale agreement is not checked yet (Notices → Reconciliation). Payment can be cleared after the Admin marks it OK.', resale_unsold: 'Only a plot we have sold can be put up for sale on the owner\'s behalf.', backup_no_email: 'Write at least one e-mail for the backup.', case_open: 'Plot {plot} already has an open registry file.', area_more_than_pending: 'Area is more than the pending area ({pending} Marla).', nothing_pending: 'Plot {plot} has no pending area left for registry.', plot_other_customer: 'Plot {plot} is sold to another customer in the system.', area_required: 'Enter the area (kanal / marla / sq ft).', pending_amount: 'Enter the pending payment amount.', in_use: 'This record is used elsewhere (intiqal / fard jari), so it cannot be deleted.', area_below_issued: 'Area cannot be less than the area already issued ({issued} marla).', required: '{field} is required.', date: '{field}: enter a valid date.', login: 'Email or password is wrong.', session: 'Please log in again.',
     not_allowed: 'Your role is not allowed to do this.', not_found: 'Record not found.', busy: 'System is busy, try again.', server: 'Error: {msg}',
     plot_status: 'Plot {plot} is "{status}", so this is not possible.', same_customer: 'Plot is already with this customer.',
     payment_not_cleared: 'Payment of plot {plot} is not cleared yet.', maliyat: 'Registry maliyat is required.', plot_size_missing: 'Enter the size of plot {plot} first.',
@@ -289,7 +296,7 @@ en: {
 },
 ur: {
   perm: { notices: 'تعمیراتی رعایت کے نوٹس', map: 'سوسائٹی کا نقشہ دیکھ سکے', see_name: 'کسٹمر کا نام دیکھ سکے', see_phone: 'کسٹمر کا فون نمبر دیکھ سکے', see_cnic: 'کسٹمر کا شناختی کارڈ دیکھ سکے', see_amount: 'باقی رقم دیکھ سکے', sell: 'پلاٹ فروخت (Sold ٹک)', payment_clear: 'پیمنٹ کلیئر ٹک', fard_demand: 'فرد ڈیمانڈ', cancel_sale: 'سیل منسوخ', repurchase: 'واپس خریدیں',
-    transfer: 'دوسرے کسٹمر کو منتقلی', construction: 'تعمیر کا اسٹیٹس', edit_plot: 'پلاٹ کی تفصیل (سائز، رخ)', customers: 'کسٹمر شامل / تبدیل',
+    transfer: 'دوسرے کسٹمر کو منتقلی', construction: 'تعمیر کا اسٹیٹس / سائٹ مرحلہ', possession: 'قبضہ', edit_plot: 'پلاٹ کی تفصیل (سائز، رخ)', customers: 'کسٹمر شامل / تبدیل',
     land: 'زمین، انتقالات، رقبے', send_approval: 'فرد منظوری کی ای میل', verify_approval: 'ڈائریکٹر کے جواب کی تصدیق', fard_jari: 'انتقال منتخب + فرد جاری',
     fard_received: 'فرد وصول', hand_over_fard: 'فرد حوالے (راستہ A)', client_registry: 'کلائنٹ کی رجسٹری درج (راستہ A)', expense: 'رجسٹری اخراجات + ای میل',
     expense_paid: 'اخراجات ادا ٹک', registry_done: 'رجسٹری ہو گئی', record_in_office: 'رجسٹری دفتر میں درج', hand_over: 'رجسٹری حوالے', cancel_case: 'رجسٹری فائل منسوخ' },
@@ -330,6 +337,13 @@ ur: {
     i_not_sold: 'پلاٹس میں فروخت شدہ نہیں', i_no_plot: 'پلاٹس میں نہیں', i_no_notice: 'نوٹسز میں نہیں', i_no_agr: 'ایگریمنٹ کی رعایت درج نہیں', i_no_pdf: 'ایگریمنٹ PDF نہیں', i_disc_diff: 'رعایت مختلف', i_stage_diff: 'مراحل کی تقسیم مختلف', i_marla_diff: 'مرلے مختلف', i_owner_diff: 'مالک مختلف', i_date_diff: 'ایگریمنٹ کی تاریخ مختلف',
     owner: 'مالک (نوٹسز / پلاٹس / ایگریمنٹ)', agr: 'ایگریمنٹ', notices: 'نوٹسز', disc: 'تعمیراتی رعایت فی مرلہ', date: 'ایگریمنٹ کی تاریخ', issues: 'فرق', state: 'اسٹیٹس', decision: 'ریمارکس · منظوری', pdf: 'PDF', edit: 'ایگریمنٹ کی تفصیل', ok: 'OK', hold: 'ہولڈ', reopen: 'دوبارہ کھولیں',
     d_title: '{n} پلاٹ کا فیصلہ', d_ok: 'OK – نوٹس جا سکتا ہے', d_hold: 'ہولڈ – اگلے حکم تک نوٹس نہیں', d_reopen: 'فیصلہ واپس لیں', authority: 'منظوری دینے والا', authority_ph: 'مثلاً ڈائریکٹر، MD', remark: 'ریمارکس', blocked: 'مطابقت نہیں، خط نہیں بنا: {list}', sale_help: 'ایگریمنٹ کا لنک اور اس کی رعایت مطابقت میں جاتی ہے؛ نوٹس تب شروع ہوں گے جب یہ نیچے کے مراحل کی رعایت سے ملے۔' },
+  fl: { title: 'اس پلاٹ کے مراحل', s1: 'فروخت', s2: 'ایگریمنٹ چیک', s3: 'پیمنٹ کلیئر', s4: 'رجسٹری', s5: 'قبضہ', s6: 'سائٹ مرحلہ', s7: 'نوٹسز',
+    done: 'مکمل', todo: 'باقی', approval: 'منظوری سے', not_needed: 'ضرورت نہیں', blocked: 'انتظار', stage_n: 'مرحلہ {n} از 5', stage0: 'کچھ نہیں بنا',
+    letters_n: '{n} خط', no_disc: 'رعایت نہیں', kept_apart: 'نوٹس نہیں', rc_open: 'ایگریمنٹ چیک باقی', rc_hold: 'ہولڈ',
+    pos_title: 'قبضہ دے دیا', pos_help: 'جس تاریخ کو خریدار کو پلاٹ کا قبضہ دیا گیا۔', pos_unpaid: 'پیمنٹ ابھی کلیئر نہیں: لکھیں کس نے قبضے کی اجازت دی اور کیوں۔', pos_allowed: 'اجازت دینے والا (مثلاً ڈائریکٹر)', pos_remark: 'ریمارکس', pos_done: 'قبضہ {d} کو دیا، {by}', pos_change: 'قبضے کی تاریخ بدلیں',
+    site_title: 'سائٹ مرحلہ (مکان کا چیک)', site_help: 'سائٹ وزٹ پر مکان کس مرحلے تک پہنچا۔ اس سے نوٹسز میں مرحلے بھی مکمل ہو جاتے ہیں۔', site_0: '0 – کچھ نہیں بنا',
+    pay_wait: 'ایگریمنٹ چیک OK ہونے کے بعد پیمنٹ کلیئر کھلے گا (نوٹسز ← مطابقت)۔',
+    r_owner_booking: 'مالک کی بکنگ (سیل کی درست انٹری نہیں)', r_investor: 'انویسٹر پلاٹ', r_no_discount: 'ایگریمنٹ میں تعمیراتی رعایت نہیں', r_cancelled: 'سیل منسوخ / واپس لیا', r_old_tick: 'پرانا "خط نہ بھیجیں" ٹک', r_other: 'دیگر', reason: 'وجہ' },
   rl: { btn: 'کون کیا کرے', title: 'کون کیا کرے – اسٹاف کی ذمہ داریاں', intro: 'ہر بٹن ایک رول کا ہے۔ جس کے پاس وہ رول نہیں، اس کے لیے بٹن کام نہیں کرتا، اور ہر ٹک پر محفوظ ہوتا ہے کہ کس نے اور کب کیا۔ یہ چارٹ سیٹنگز ← پرمیشنز سے بنتا ہے، اس لیے پرمیشن بدلنے پر خود بدل جاتا ہے۔', flow1: '1. پلاٹ کی فروخت سے فرد تک', flowA: 'راستہ A: کلائنٹ خود رجسٹری کرواتا ہے', flowB: 'راستہ B: کمپنی رجسٹری کرواتی ہے', cap1: 'ہر خانہ ایک بٹن ہے جو صرف اسی لین والا رول دبا سکتا ہے۔ پچھلا قدم مکمل ہونے کے بعد ہی اگلا بٹن کھلتا ہے۔', capB: 'ڈائریکٹر ای میل پر منظوری دیتا ہے؛ پھر ای میل بھیجنے والا Check & Verify کرتا ہے۔', director: 'ڈائریکٹر (ای میل)', approve: 'منظوری|ای میل پر', also: 'اور', nobody: 'صرف ایڈمن', cards: 'ہر رول کیا کر سکتا ہے', checks: 'ایپ میں پہلے سے لگے چیک', talk: 'اسٹاف کو ایسے سمجھائیں', cant: 'اس کے علاوہ کچھ نہیں کر سکتا۔', viewer_only: 'صرف دیکھ سکتا ہے، کوئی بٹن نہیں دبا سکتا۔', admin_all: 'سب کچھ: یوزرز، پرمیشنز، سیٹنگز، منسوخی، تبدیلی۔', dir_d: 'ایپ یوزر نہیں۔ فرد اور اخراجات کی ای میل پر منظوری یا انکار۔', edit: 'پرمیشن بدلیں',
     s_sell: 'پلاٹ فروخت|ڈیٹا انٹری', s_payment_clear: 'پیمنٹ کلیئر', s_fard_demand: 'فرد ڈیمانڈ', s_send_approval: 'فرد منظوری|ای میل', s_verify_approval: 'چیک اور تصدیق', s_fard_jari: 'انتقال +|فرد جاری', s_fard_received: 'فرد وصول', s_hand_over_fard: 'فرد حوالے', s_client_registry: 'کلائنٹ رجسٹری|درج', s_expense: 'اخراجات شیٹ|+ ای میل', s_expense_paid: 'اخراجات ادا', s_registry_done: 'رجسٹری مکمل', s_record_in_office: 'دفتر میں درج', s_hand_over: 'رجسٹری|حوالے',
     c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
@@ -390,14 +404,14 @@ ur: {
     category: { residential: 'رہائشی', commercial: 'کمرشل' },
     parcelType: { road: 'سڑک', park: 'پارک', masjid: 'مسجد', green_belt: 'گرین بیلٹ', graveyard: 'قبرستان', public_building: 'پبلک بلڈنگ', solid_waste: 'سالڈ ویسٹ', water_course: 'کھال', other: 'دیگر' },
     registryMode: { client_self: 'کلائنٹ خود (فرد کلائنٹ کو)', company_managed: 'کمپنی رجسٹری کروائے' },
-    event: { sold: 'فروخت', payment_cleared: 'پیمنٹ کلیئر', transferred: 'منتقلی', cancelled: 'سیل منسوخ', repurchased: 'کمپنی نے واپس لیا', registry_started: 'رجسٹری ڈیمانڈ', registered: 'رجسٹری مکمل', construction_changed: 'تعمیر اپڈیٹ', note: 'نوٹ' },
+    event: { possession: 'قبضہ دیا', site_stage: 'سائٹ مرحلہ', sold: 'فروخت', payment_cleared: 'پیمنٹ کلیئر', transferred: 'منتقلی', cancelled: 'سیل منسوخ', repurchased: 'کمپنی نے واپس لیا', registry_started: 'رجسٹری ڈیمانڈ', registered: 'رجسٹری مکمل', construction_changed: 'تعمیر اپڈیٹ', note: 'نوٹ' },
     caseStatus: { demand: 'ڈیمانڈ', fard_approval_pending: 'فرد منظوری – ڈائریکٹر کے پاس', fard_approval_review: 'فرد منظوری – چیک اور تصدیق', fard_approved: 'فرد منظور – انتقال منتخب کریں', fard_jari_issued: 'فرد جاری کا پیغام', fard_received: 'فرد وصول', fard_handed_over: 'فرد کلائنٹ کے حوالے', client_registry_recorded: 'کلائنٹ کی رجسٹری درج', expense_approval_pending: 'اخراجات منظوری – ڈائریکٹر کے پاس', expense_approval_review: 'اخراجات منظوری – چیک اور تصدیق', expense_approved: 'اخراجات منظور', expense_paid: 'اخراجات ادا', registry_done: 'رجسٹری ہو گئی', registry_recorded: 'رجسٹری دفتر میں درج', handed_over: 'رجسٹری حوالے', cancelled: 'منسوخ' },
     approvalType: { fard: 'فرد منظوری', registry_expense: 'رجسٹری اخراجات منظوری', seller_expense: 'فروخت کنندہ اخراجات منظوری' },
     approvalStatus: { sent: 'ڈائریکٹر کے پاس', director_approved: 'ڈائریکٹر نے منظور کیا – تصدیق کریں', director_rejected: 'ڈائریکٹر نے نامنظور کیا – تصدیق کریں', needs_review: 'جائزہ درکار', verified: 'تصدیق شدہ', closed: 'بند (نامنظور)', expired: 'مدت ختم' },
     payer: { buyer: 'خریدار', seller: 'فروخت کنندہ' },
     result: { approved: 'منظور', rejected: 'نامنظور', unclear: 'غیر واضح', unknown_sender: 'نامعلوم بھیجنے والا', unmatched: 'میچ نہیں ہوا', not_authenticated: 'تصدیق نہیں ہوئی', already_decided: 'پہلے ہی جواب دیا جا چکا', duplicate: 'دوہری' },
   },
-  err: { resale_unsold: 'صرف وہی پلاٹ مالک کی طرف سے فروخت پر لگ سکتا ہے جو ہم بیچ چکے ہوں۔', backup_no_email: 'بیک اپ کے لیے کم از کم ایک ای میل لکھیں۔', case_open: 'پلاٹ {plot} کی رجسٹری فائل پہلے سے جاری ہے۔', area_more_than_pending: 'رقبہ باقی رقبے ({pending} مرلہ) سے زیادہ ہے۔', nothing_pending: 'پلاٹ {plot} کا رجسٹری کے لیے کوئی رقبہ باقی نہیں۔', plot_other_customer: 'سسٹم میں پلاٹ {plot} کسی اور کسٹمر کو فروخت شدہ ہے۔', area_required: 'رقبہ درج کریں (کنال / مرلہ / مربع فٹ)۔', pending_amount: 'باقی پیمنٹ کی رقم درج کریں۔', in_use: 'یہ ریکارڈ کہیں اور استعمال ہو رہا ہے (انتقال / فرد جاری)، اس لیے حذف نہیں ہو سکتا۔', area_below_issued: 'رقبہ جاری شدہ رقبے ({issued} مرلہ) سے کم نہیں ہو سکتا۔', required: '{field} ضروری ہے۔', date: '{field}: درست تاریخ درج کریں۔', login: 'ای میل یا پاس ورڈ غلط ہے۔', session: 'دوبارہ لاگ اِن کریں۔',
+  err: { agreement_not_ok: 'پلاٹ {plot}: سیل ایگریمنٹ ابھی چیک نہیں ہوا (نوٹسز ← مطابقت)۔ ایڈمن کے OK کرنے کے بعد پیمنٹ کلیئر ہو گی۔', resale_unsold: 'صرف وہی پلاٹ مالک کی طرف سے فروخت پر لگ سکتا ہے جو ہم بیچ چکے ہوں۔', backup_no_email: 'بیک اپ کے لیے کم از کم ایک ای میل لکھیں۔', case_open: 'پلاٹ {plot} کی رجسٹری فائل پہلے سے جاری ہے۔', area_more_than_pending: 'رقبہ باقی رقبے ({pending} مرلہ) سے زیادہ ہے۔', nothing_pending: 'پلاٹ {plot} کا رجسٹری کے لیے کوئی رقبہ باقی نہیں۔', plot_other_customer: 'سسٹم میں پلاٹ {plot} کسی اور کسٹمر کو فروخت شدہ ہے۔', area_required: 'رقبہ درج کریں (کنال / مرلہ / مربع فٹ)۔', pending_amount: 'باقی پیمنٹ کی رقم درج کریں۔', in_use: 'یہ ریکارڈ کہیں اور استعمال ہو رہا ہے (انتقال / فرد جاری)، اس لیے حذف نہیں ہو سکتا۔', area_below_issued: 'رقبہ جاری شدہ رقبے ({issued} مرلہ) سے کم نہیں ہو سکتا۔', required: '{field} ضروری ہے۔', date: '{field}: درست تاریخ درج کریں۔', login: 'ای میل یا پاس ورڈ غلط ہے۔', session: 'دوبارہ لاگ اِن کریں۔',
     not_allowed: 'آپ کے رول کو اس کی اجازت نہیں۔', not_found: 'ریکارڈ نہیں ملا۔', busy: 'سسٹم مصروف ہے، دوبارہ کوشش کریں۔', server: 'خرابی: {msg}',
     plot_status: 'پلاٹ {plot} اس وقت "{status}" ہے، یہ ممکن نہیں۔', same_customer: 'پلاٹ پہلے ہی اسی کسٹمر کے پاس ہے۔',
     payment_not_cleared: 'پلاٹ {plot} کی پیمنٹ ابھی کلیئر نہیں ہوئی۔', maliyat: 'رجسٹری مالیت ضروری ہے۔', plot_size_missing: 'پہلے پلاٹ {plot} کا سائز درج کریں۔',
@@ -1965,6 +1979,32 @@ function soldMenu(id) {
     ${['sold', 'payment_cleared'].includes(r.sale_status) && allow('transfer') ? `<button class="inp w-full" onclick="closeModal();go('#/plot/${id}')">${t('g.transfer_open')}</button>` : ''}</div>`);
 }
 
+/** Payment clear waits for the agreement check on sales from pay_gate_from on ('' = all, 'off' = never). Same rule as the server. */
+function payGated(p, f) {
+  if (!f || f.rc_ok || f.rc_state === 'separate' || f.pay_gate_from === 'off') return false;
+  return !f.pay_gate_from || String(p.sold_on || '').slice(0, 10) >= f.pay_gate_from;
+}
+function cnStageName(n) { const st = (S.cnStages || []).find(x => num(x.no) === n); const nm = CN_STAGE_NAMES[n - 1] || ['', ''];
+  return st ? (S.lang === 'ur' ? st.name_ur || st.name : st.name) : (S.lang === 'ur' ? nm[1] : nm[0]); }
+/** The 7 steps of a plot, sale to notices (user, 14 Dec 2026): ✓ done, ⚠ done with an approval, ○ still to do. */
+function plotFlowBar(d) {
+  const p = d.plot, f = d.flow, s = p.sale_status;
+  if (!f) return '';
+  const ar = d.areas || {}, st = num(p.site_stage);
+  const cell = (n, state, sub) => { const col = { done: '#16a34a', approval: '#d97706', todo: '#94a3b8', blocked: '#dc2626', na: '#64748b' }[state];
+    const icon = { done: '✓', approval: '⚠', todo: '○', blocked: '⏳', na: '–' }[state];
+    return `<div class="rounded border-2 p-2 text-center" style="border-color:${col}"><div class="font-semibold text-sm"><span style="color:${col}">${icon}</span> ${n}. ${t('fl.s' + n)}</div><div class="text-xs text-slate-500">${sub || ''}</div></div>`; };
+  const rc = f.rc_state === 'separate' ? ['done', t('fl.kept_apart')] : f.rc_ok ? ['done', f.rc_state === 'approved' ? t('rc.st_approved') : t('fl.done')] : f.rc_state === 'hold' ? ['blocked', t('fl.rc_hold')] : ['todo', t('fl.rc_open')];
+  const paid = s !== 'sold' && !isTrue(p.payment_pending);
+  const pay = paid ? ['done', p.payment_cleared_at ? dmy(String(p.payment_cleared_at).slice(0, 10)) : t('fl.done')] : isTrue(p.payment_pending) ? ['approval', t('g.pending')] : payGated(p, f) ? ['blocked', t('fl.blocked')] : ['todo', t('fl.todo')];
+  const reg = s === 'registered' ? ['done', L('plotStatus', s)] : s === 'registry_in_process' || d.active_case ? ['todo', L('plotStatus', 'registry_in_process')] : ['todo', t('fl.todo')];
+  const pos = p.possession_on ? [p.possession_allowed_by ? 'approval' : 'done', dmy(p.possession_on)] : ['todo', t('fl.todo')];
+  const site = p.site_stage !== undefined && p.site_stage !== '' ? [st >= 5 ? 'done' : 'todo', st ? t('fl.stage_n', { n: st }) : t('fl.stage0')] : ['todo', t('fl.todo')];
+  const nt = f.rc_state === 'separate' ? ['na', t('fl.kept_apart')] : !f.disc ? ['na', t('fl.no_disc')] : !f.rc_ok ? ['blocked', t('fl.blocked')] : [f.sent ? 'done' : 'todo', t('fl.letters_n', { n: f.letters })];
+  const all = [['done', dmy(p.sold_on)], rc, pay, reg, pos, site, nt];
+  return `<section class="card mb-4"><h2 class="font-semibold mb-2">${t('fl.title')}</h2>
+    <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">${all.map((x, i) => cell(i + 1, x[0], x[1])).join('')}</div></section>`;
+}
 function dateInp(name, v) { return `<input type="date" name="${name || 'date'}" value="${v || today()}" required class="inp">`; }
 function customerSelect(list) {
   return `<div class="cust-pick"><div class="flex gap-2 mb-1"><input type="search" placeholder="${t('g.search_customer')}" class="inp flex-1" oninput="filterCustIn(this)">
@@ -1980,7 +2020,8 @@ VIEWS.plot = d => {
   {
     if (s === 'available' && allow('sell')) actions += box(t('p.sell'), customerSelect(d.customers) + dateInp() + `<input name="reference" placeholder="${t('p.file_no')}" class="inp w-full">` + cnSaleFields(), 'sell');
     if (isTrue(p.payment_pending) && allow('payment_clear')) actions += `<div class="rounded border border-amber-400 bg-amber-50 p-2 text-sm text-amber-800">⚠ ${t('g.pending_plot')}</div>` + box(t('p.payment_clear'), `<p class="text-slate-500">${t('p.payment_clear_help')}</p>${dateInp()}<label class="flex gap-2"><input type="checkbox" required> ${t('p.payment_tick')}</label>`, 'clearPayment', null, t('are_you_sure'), 'bg-orange-600');
-    if (s === 'sold' && allow('payment_clear')) actions += box(t('p.payment_clear'), `<p class="text-slate-500">${t('p.payment_clear_help')}</p>${dateInp()}<label class="flex gap-2"><input type="checkbox" required> ${t('p.payment_tick')}</label>`, 'clearPayment', null, t('are_you_sure'), 'bg-orange-600');
+    if (s === 'sold' && allow('payment_clear') && payGated(p, d.flow)) actions += `<div class="border rounded p-3 border-amber-400 bg-amber-50 text-amber-800"><div class="font-medium">${t('p.payment_clear')}</div>⏳ ${t('fl.pay_wait')}</div>`;
+    else if (s === 'sold' && allow('payment_clear')) actions += box(t('p.payment_clear'), `<p class="text-slate-500">${t('p.payment_clear_help')}</p>${dateInp()}<label class="flex gap-2"><input type="checkbox" required> ${t('p.payment_tick')}</label>`, 'clearPayment', null, t('are_you_sure'), 'bg-orange-600');
     if (s === 'sold' || s === 'payment_cleared') {
       if (allow('transfer')) actions += box(t('p.transfer'), customerSelect(d.customers) + dateInp() + `<input name="reference" placeholder="${t('p.file_no')}" class="inp w-full">`, 'transfer', null, null, 'bg-slate-800');
       if (allow('cancel_sale')) actions += box(t('p.cancel'), dateInp() + `<textarea name="notes" placeholder="${t('notes')}" class="inp w-full"></textarea>`, 'cancelSale', null, t('are_you_sure'), 'bg-red-600');
@@ -1995,8 +2036,22 @@ VIEWS.plot = d => {
       <div class="font-medium">${t('r.new_demand')}</div>${segEnum('mode', 'registryMode')}${dateInp('demand_date')}
       <input name="maliyat" type="text" inputmode="numeric" required placeholder="${t('r.maliyat')}" class="inp w-full num money">
       <label class="block">${t('r.reg_area')} <input name="area_marla" type="number" step="0.01" min="0.01" value="${mm(ar.pending || ar.total) || p.size_marla || ''}" class="inp w-28 num"></label>${s === 'sold' ? pendingFields() : ''}<button class="btn bg-purple-700">${t('r.create')}</button></form>`;
-    if (allow('construction')) actions += `<form class="border rounded p-3 space-y-2" onsubmit="return submitForm(event,'construction',{plot_id:'${p.id}'})">
-      <div class="font-medium">${t('p.construction')}</div>${segEnum('status', 'construction', p.construction_status)}${dateInp()}<button class="btn bg-slate-600">${t('save')}</button></form>`;
+    const sold = ['sold', 'payment_cleared', 'registry_in_process', 'registered'].includes(s);
+    if (sold && allow('possession')) {
+      const unpaid = s === 'sold' || isTrue(p.payment_pending);
+      actions += `<form class="border rounded p-3 space-y-2" onsubmit="return submitForm(event,'possession',{plot_id:'${p.id}'})">
+      <div class="font-medium">🔑 ${p.possession_on ? t('fl.pos_change') : t('fl.pos_title')}</div>
+      ${p.possession_on ? `<div class="text-emerald-700">${t('fl.pos_done', { d: dmy(p.possession_on), by: esc(p.possession_by || '') })}${p.possession_allowed_by ? ` · ⚠ ${esc(p.possession_allowed_by)}` : ''}</div>` : `<p class="text-slate-500">${t('fl.pos_help')}</p>`}
+      ${dateInp('date', p.possession_on)}
+      ${unpaid ? `<div class="rounded border border-amber-400 bg-amber-50 p-2 text-amber-800">⚠ ${t('fl.pos_unpaid')}</div>
+        <input name="allowed_by" required list="pos-auth" placeholder="${t('fl.pos_allowed')}" class="inp w-full"><datalist id="pos-auth"><option value="Director"><option value="MD"></datalist>
+        <textarea name="notes" required placeholder="${t('fl.pos_remark')}" class="inp w-full"></textarea>` : `<input name="notes" placeholder="${t('notes')}" class="inp w-full">`}
+      <button class="btn bg-p">${t('save')}</button></form>`;
+    }
+    if (sold && allow('construction')) actions += `<form class="border rounded p-3 space-y-2" onsubmit="return submitForm(event,'siteStage',{plot_id:'${p.id}'})">
+      <div class="font-medium">🏗 ${t('fl.site_title')}</div><p class="text-slate-500">${t('fl.site_help')}</p>
+      <select name="stage" class="inp w-full" required>${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${String(p.site_stage ?? '') !== '' && num(p.site_stage) === n ? 'selected' : ''}>${n === 0 ? t('fl.site_0') : n + ' – ' + cnStageName(n)}</option>`).join('')}</select>
+      ${dateInp()}<input name="notes" placeholder="${t('notes')}" class="inp w-full"><button class="btn bg-slate-600">${t('save')}</button></form>`;
   }
   if (allow('edit_plot')) actions += `<form class="border rounded p-3 space-y-2" onsubmit="return submitForm(event,'savePlot',{id:'${p.id}'})">
       <div class="font-medium">${t('p.edit')}</div>
@@ -2009,6 +2064,7 @@ VIEWS.plot = d => {
 
   return `<div class="flex flex-wrap items-center gap-3 mb-4"><h1 class="text-xl font-semibold">${t('plot')} <span class="num">${esc(p.plot_no)}</span></h1>
       <span class="chip text-white" style="background:${COLORS[s]}">${L('plotStatus', s)}</span><span class="chip bg-slate-200">${L('construction', p.construction_status)}</span></div>
+  ${plotFlowBar(d)}
   <div class="grid md:grid-cols-3 gap-6">
     <section class="card text-sm space-y-1"><h2 class="font-semibold mb-2">${t('p.details')}</h2>
       <div>${t('p.street')}: <span class="num">${esc(d.street) || '—'}</span></div>
@@ -2517,7 +2573,7 @@ function rcView(d) {
       <td style="max-width:260px"><div class="flex flex-wrap gap-1">${x.issues.map(i => `<span class="chip" style="background:#fee2e2;color:#991b1b">${t('rc.i_' + i)}</span>`).join('') || '<span class="text-slate-400">—</span>'}</div>
         ${x.agr_note ? `<div class="text-xs text-slate-600 mt-1">${esc(x.agr_note)}</div>` : ''}</td>
       <td>${rcChip(x.state)}</td>
-      <td style="max-width:240px" class="text-xs">${x.status ? `<div>${esc(x.remark)}</div><div class="text-slate-500">${esc(x.authority)} · ${esc(x.decided_by)} · ${dmy(String(x.decided_at).slice(0, 10))}</div>` : '—'}</td>
+      <td style="max-width:240px" class="text-xs">${x.status ? `${x.reason ? `<div class="font-semibold">${t('fl.r_' + x.reason)}</div>` : ''}<div>${esc(x.remark)}</div><div class="text-slate-500">${esc(x.authority)} · ${esc(x.decided_by)} · ${dmy(String(x.decided_at).slice(0, 10))}</div>` : '—'}</td>
       <td class="whitespace-nowrap">${x.agr_url ? `<a class="inp text-xs" href="${esc(x.agr_url)}" target="_blank" rel="noopener">📄 ${t('rc.pdf')}</a> ` : ''}<button class="inp text-xs" onclick="rcEdit('${esc(x.plot_no)}')">✎ ${t('rc.edit')}</button></td></tr>`; }).join('') || `<tr><td colspan="10" class="text-slate-500">${t('rc.none')}</td></tr>`}</table></div>`;
 }
 function rcFilter(k) { rcF().filter = k; rcF().sel = []; render(); }
@@ -2548,6 +2604,7 @@ function rcDecideBox(status) {
   modal(t('rc.d_title', { n: nos.length }), `<form class="space-y-2 text-sm" onsubmit="return rcDecide(event)">
     <div class="font-semibold">${status === 'ok' ? '✔ ' + t('rc.d_ok') : status === 'hold' ? '⏸ ' + t('rc.d_hold') : status === 'separate' ? '⊘ ' + t('rc.d_separate') : '↺ ' + t('rc.d_reopen')}</div>
     <div class="num text-slate-600">${esc(nos.join(', '))}</div><input type="hidden" name="status" value="${status}">
+    ${status === 'separate' ? `<label class="block">${t('fl.reason')}<select name="reason" class="inp w-full" required>${['owner_booking', 'investor', 'no_discount', 'cancelled', 'other'].map(k => `<option value="${k}">${t('fl.r_' + k)}</option>`).join('')}</select></label>` : ''}
     ${status ? `<label class="block">${t('rc.authority')}<input name="authority" class="inp w-full" list="rc-auth" placeholder="${t('rc.authority_ph')}" required>
       <datalist id="rc-auth"><option value="Director"><option value="MD"><option value="Admin"></datalist></label>` : ''}
     <label class="block">${t('rc.remark')}<textarea name="remark" class="inp w-full" rows="3" ${status ? 'required' : ''}></textarea></label>
@@ -2754,7 +2811,6 @@ function cnEdit(id) {
         <input name="disc_${x.no}" class="inp num money" value="${r['disc_' + x.no] ? fmt(r['disc_' + x.no]) : ''}" placeholder="0">
         <input name="done_${x.no}" type="date" class="inp" value="${esc(r['done_' + x.no] || '')}"></div>`).join('')}</div>
     <input type="hidden" name="possession_applied" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="possession_applied" value="TRUE" ${isTrue(r.possession_applied) ? 'checked' : ''}> ${t('cn.applied')}</label>
-    <input type="hidden" name="excluded" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="excluded" value="TRUE" ${isTrue(r.excluded) ? 'checked' : ''}> ${t('cn.excluded')}</label>
     <label>${t('cn.notes')}<input name="notes" class="inp w-full" value="${esc(r.notes || '')}"></label>
     <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
 }

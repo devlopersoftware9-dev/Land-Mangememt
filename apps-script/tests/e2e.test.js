@@ -104,6 +104,8 @@ const fd = api(null, 'login', { email: 'desk@x.com', password: 'password123' }).
   api(fd, 'sell', { plot_id: pb.id, customer_id: cx, date: '2026-01-05' });
   ok(!apiErr(fd, 'clearPayment', { plot_id: pb.id, date: '2026-01-06' }).ok, 'front desk cannot clear payment');
   const cs = api(admin, 'plotAction', { op: 'cancelSale', plot_ids: [pb.id], date: '2026-01-07' });
+  { const k = api(admin, 'rcList', { project_id: api(admin, 'bootstrap', {}).projects[0].id }).find(x => x.plot_no === '21.30');
+    ok(k && k.state === 'separate' && k.reason === 'cancelled', 'cancelled sale: kept apart in reconciliation, no letter: ' + JSON.stringify(k && [k.state, k.reason])); }
   ok(api(admin, 'plots', { project_id: api(admin, 'bootstrap', {}).projects[0].id }).rows.find(p => p.id === pb.id).sale_status === 'available', 'test sale undone: ' + JSON.stringify(cs).slice(0, 120));
 }
 // the rest of this test runs the whole flow with one accounts login, so give accounts the front-desk steps too
@@ -476,6 +478,7 @@ let cnData;
   ok(r.added + r.updated === 2 && r.letters === 3 && !r.errors.length, 'imported: ' + JSON.stringify(r));
   r = api(admin, 'cnImport', { project_id: pid, rows });
   ok(r.added === 0 && r.updated === 2 && r.letters === 0, 'import again updates, no double letters');
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: ['21.30'], status: '', remark: 'imported again' });
   let L = api(fd, 'cnList', { project_id: pid });
   let a = L.rows.find(x => x.plot_no === '21.30'), b = L.rows.find(x => x.plot_no === '22.05');
   ok(a.plot_id && a.disc_2 === '30000' && a.notices.length === 3, 'row linked to plot 21.30, disc kept as text: ' + JSON.stringify(a).slice(0,300));
@@ -503,7 +506,7 @@ let cnData;
   api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'hold', remark: 'pending by director', authority: 'Director' });
   ok(api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === '22.05').state === 'hold', 'hold');
   // owner booking: kept apart, stays listed, never a notice, not counted as to clear (user, 14 Dec 2026)
-  api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'separate', remark: 'booked for owner', authority: 'Director' });
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'separate', reason: 'owner_booking', remark: 'booked for owner', authority: 'Director' });
   { const rs = api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === '22.05'); ok(rs && rs.state === 'separate' && !rs.ok, 'kept apart, still listed');
     const Ls = api(fd, 'cnList', { project_id: pid }), bs = Ls.rows.find(x => x.plot_no === '22.05');
     ok(ux.cnState(bs, 2, Object.assign({}, Ls, { today: '2026-12-12' })).state === 'separate', 'notices row shows kept apart');
@@ -583,6 +586,55 @@ let cnData;
   cnData = api(admin, 'cnList', { project_id: pid });
 }
 
+// ---------------- new flow, sale to notices (user, 14 Dec 2026)
+let flowPlot;
+{
+  { const m = {}; ctx.PERMISSIONS.forEach(d => m[d.key] = d.roles.slice()); api(admin, 'savePermissions', { map: m }); }   // back to the default roles
+  const P = () => api(admin, 'plots', { project_id: pid }).rows;
+  const pl = P().find(x => x.sale_status === 'available' && !['21.30', '22.05'].includes(x.plot_no));
+  flowPlot = pl.id;
+  const buyer = api(fd, 'saveCustomer', { name: 'Flow Buyer', cnic: '33100-1111222-3' });
+  api(fd, 'sell', { plot_id: pl.id, customer_id: buyer, date: '2026-12-20', cn_disc_1: '50000', cn_disc_2: '50000', cn_disc_3: '50000', cn_disc_4: '50000', cn_disc_5: '50000', rc_disc: '200000', rc_url: 'drive/f' });
+  let e = apiErr(acc, 'clearPayment', { plot_id: pl.id, date: '2026-12-21' });
+  ok(!e.ok && e.code === 'err.agreement_not_ok', 'new sale: payment clear waits for the agreement check: ' + e.code);
+  let v = api(admin, 'plot', { id: pl.id });
+  ok(v.flow && !v.flow.rc_ok && v.flow.rc_state === 'open', 'plot page knows the agreement check is pending');
+  // possession before payment: needs who allowed it and a remark
+  e = apiErr(fd, 'possession', { plot_id: pl.id, date: '2026-12-22' });
+  ok(!e.ok && e.code === 'err.required', 'possession without payment needs approval: ' + e.code);
+  ok(!apiErr(lm, 'possession', { plot_id: pl.id, date: '2026-12-22', allowed_by: 'Director', notes: 'x' }).ok, 'land management cannot give possession');
+  api(fd, 'possession', { plot_id: pl.id, date: '2026-12-22', allowed_by: 'Director', notes: 'balance by Jan' });
+  v = api(admin, 'plot', { id: pl.id });
+  ok(v.plot.possession_on === '2026-12-22' && v.plot.possession_allowed_by === 'Director' && v.events.some(x => x.event === 'possession'), 'possession saved with approval');
+  // agreement 2,00,000 vs stages 2,50,000: admin OK, then payment clears
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: [pl.plot_no], status: 'ok', remark: 'stage 5 extra allowed', authority: 'Director' });
+  api(acc, 'clearPayment', { plot_id: pl.id, date: '2026-12-23' });
+  ok(api(admin, 'plot', { id: pl.id }).plot.sale_status === 'payment_cleared', 'payment cleared after the agreement check');
+  // site stage: one place, fills the notices stage dates and the construction status
+  api(fd, 'siteStage', { plot_id: pl.id, stage: 2, date: '2026-12-24' });
+  let L = api(fd, 'cnList', { project_id: pid }), r = L.rows.find(x => x.plot_no === pl.plot_no);
+  v = api(admin, 'plot', { id: pl.id });
+  ok(r.done_1 === '2026-12-24' && r.done_2 === '2026-12-24' && !r.done_3 && v.plot.construction_status === 'started' && String(v.plot.site_stage) === '2', 'site stage 2 marks stages 1-2 done: ' + [r.done_1, r.done_2, r.done_3, v.plot.construction_status, v.plot.site_stage]);
+  api(fd, 'cnDone', { stage: 3, ids: [r.id], date: '2026-12-30' });
+  ok(String(api(admin, 'plot', { id: pl.id }).plot.site_stage) === '3', 'stage done in Notices moves the plot site stage');
+  api(fd, 'siteStage', { plot_id: pl.id, stage: 1, date: '2026-12-31' });
+  r = api(fd, 'cnList', { project_id: pid }).rows.find(x => x.plot_no === pl.plot_no);
+  ok(r.done_1 === '2026-12-24' && !r.done_2 && !r.done_3, 'lower site stage clears later stages, keeps first date');
+  // transfer: notices follow the new owner
+  const nb2 = api(fd, 'saveCustomer', { name: 'Second Owner', cnic: '33100-1111222-4' });
+  api(fd, 'transfer', { plot_id: pl.id, customer_id: nb2, date: '2027-01-02' });
+  r = api(fd, 'cnList', { project_id: pid }).rows.find(x => x.plot_no === pl.plot_no);
+  ok(r.owner_name === 'Second Owner', 'transfer updates the Notices owner: ' + r.owner_name);
+  // kept apart needs a reason; reopening clears the old tick
+  ok(!apiErr(admin, 'rcDecide', { project_id: pid, plot_nos: [pl.plot_no], status: 'separate', remark: 'x', authority: 'Director' }).ok, 'kept apart needs a reason');
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: [pl.plot_no], status: '', remark: '' });
+  api(fd, 'cnSave', { id: r.id, project_id: pid, excluded: 'TRUE' });
+  let k = api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === pl.plot_no);
+  ok(k.state === 'separate' && k.reason === 'old_tick', 'old "do not send" tick shows as kept apart: ' + JSON.stringify([k.state, k.reason, k.status, api(fd, 'cnList', { project_id: pid }).rows.find(x => x.plot_no === pl.plot_no).excluded]));
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: [pl.plot_no], status: '', remark: '' });
+  ok(api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === pl.plot_no).state !== 'separate', 'reopen clears the old tick');
+}
+
 // ---------------- render every screen with real data (EN + UR)
 {
   const ui = { document: { documentElement: {}, getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [], addEventListener() {} },
@@ -604,6 +656,9 @@ let cnData;
       catch (e) { ok(false, `render ${lang} ${name}: ${e.message}`); }
     }
   }
+  for (const lang of ['en', 'ur']) { ui.S.lang = lang;
+    try { const html = ui.VIEWS.plot(api(admin, 'plot', { id: flowPlot })); ok(/fl\.|undefined/.test(html.replace(/=== undefined|!== undefined/g, '')) === false && (lang === 'ur' || /Possession \(qabza\)/.test(html)) && /Site stage|سائٹ مرحلہ/.test(html), 'plot page shows the 7 steps ' + lang); }
+    catch (e) { ok(false, 'plot flow render ' + lang + ': ' + e.stack); } }
   // dashboard boxes render in every format A-H (both languages)
   for (const lang of ['en', 'ur']) for (const f of ['A','B','C','D','E','F','G','H']) {
     ui.S.lang = lang; ui.S.theme = { tileFmt: f };

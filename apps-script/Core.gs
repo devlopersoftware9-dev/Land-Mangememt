@@ -40,6 +40,7 @@ var PERMISSIONS = [
   { key: 'repurchase', group: 'plots', roles: ['accounts'] },
   { key: 'transfer', group: 'plots', roles: ['front_desk'] },
   { key: 'construction', group: 'plots', roles: ['front_desk'] },
+  { key: 'possession', group: 'plots', roles: ['front_desk'] },
   { key: 'edit_plot', group: 'plots', roles: [] },
   { key: 'notices', group: 'plots', roles: ['front_desk'] },
   { key: 'customers', group: 'plots', roles: ['front_desk', 'accounts'] },
@@ -235,6 +236,8 @@ var API = {
   cancelSale: { write: true, fn: function (u, p) { Auth.need(u, 'cancel_sale'); return Plots.cancelSale(u, p); } },
   repurchase: { write: true, fn: function (u, p) { Auth.need(u, 'repurchase'); return Plots.repurchase(u, p); } },
   construction: { write: true, fn: function (u, p) { Auth.need(u, 'construction'); return Plots.construction(u, p); } },
+  siteStage: { write: true, fn: function (u, p) { Auth.need(u, 'construction'); return Plots.siteStage(u, p); } },
+  possession: { write: true, fn: function (u, p) { Auth.need(u, 'possession'); return Plots.possession(u, p); } },
   savePlot: { write: true, fn: function (u, p) { Auth.need(u, 'edit_plot'); return Plots.savePlot(u, p); } },
   saveCustomer: { write: true, fn: function (u, p) { Auth.need(u, 'customers'); return Plots.saveCustomer(u, p); } },
 

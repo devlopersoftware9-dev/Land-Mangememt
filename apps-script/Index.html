@@ -2471,7 +2471,7 @@ function cnState(r, s, d) {
   else state = 'waiting';
   return { state, disc, total, ls, st, due: { need_notice: 'notice', need_reminder: 'reminder', need_termination: 'termination' }[state] || '' };
 }
-const cnChip = s => `<span class="chip" style="background:${CN_COL[s]}1a;color:${CN_COL[s]};border:1px solid ${CN_COL[s]}55">${t('cn.st_' + s)}</span>`;
+const cnChip = s => `<span class="chip" style="white-space:nowrap;background:${CN_COL[s]}1a;color:${CN_COL[s]};border:1px solid ${CN_COL[s]}55">${t('cn.st_' + s)}</span>`;
 const cnLetterIcon = n => n.status === 'received' ? '✅' : n.status === 'sent' ? '📤' : '⏳';
 const cnRow = id => (S.data.rows || []).find(r => String(r.id) === String(id));
 

@@ -199,6 +199,12 @@ en: {
     prefix: 'Letter no. prefix', paper: 'Paper', lh_blank: 'Letterhead pad (blank top)', lh_print: 'Plain paper (print heading)', stages: 'Stages (English, Urdu, months after possession, deadline)', months: 'Months',
     stages_help: 'The deadline is what the letters say. Change it here if the brochure dates change.', tpl_notice: 'Notice text', tpl_reminder: 'Reminder text', tpl_termination: 'Discount withdrawn text', tpl_next_line: 'Next stage line (inside the withdrawn letter)', reset: 'Reset to default', placeholders: 'Fill-ins',
     import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
+  cx: { remove: 'Remove from Notices', help: 'Plot {p} ({o}) is taken off the Notices list, with its {n} letter(s) and its reconciliation row. Only for a plot that is not sold in Plots (e.g. a returned sale). The audit log keeps a copy.', removed: 'Removed from Notices ({n} letters).' },
+  mr: { marla: 'Marla', title: 'Master report – every plot, its discount and its letters', help: 'One line per plot in Notices: owner, agreement date, discount per marla of all 5 stages (from the house tracker), and for the stage you pick the notice, the reminder and the withdrawal letter – made, sent or received – with remarks.', stage: 'Letters of', all: 'All stages', not_made: 'not made', made: 'made, not sent', sent: 'sent {d}', recv: 'received {d}', no_scan: 'no receiving scan', remarks: 'Remarks', csv: 'Download (Excel)', count: '{n} plots', no: 'No.' },
+  ms: { btn: 'Master summary', title: 'Master summary – who gets a notice and why not', intro: 'One page for the whole notice work: how many plots are sold, how many are in Notices, how many get a letter in each stage, and for every plot that gets no letter, the reason. Click any number to open that list.',
+    sold: 'Sold plots (in Plots)', in_cn: 'In Notices list', with_disc: 'Have construction discount', no_disc: 'No construction discount', kept: 'Kept apart (owner booking)', rc_ok: 'Reconciled (clear + approved)', rc_open: 'Reconciliation to clear', rc_hold: 'On hold',
+    matrix: 'Stage by stage', g_send: 'Letter to send now', g_wait: 'Letter already sent / stage over', g_none: 'No letter – why', total: 'Total', state: 'Where the plot stands',
+    why: 'Plots with no letter due in Stage {s} – reason', reason: 'Reason', r_separate: 'Kept apart by admin', r_excluded: '"Do not send letters" ticked', r_nodisc: 'No discount for this stage', r_recon: 'Blocked until Reconciliation is clear', r_done: 'Stage done on {d}', r_lost: 'Discount already withdrawn', r_waiting: 'Notice and reminder sent, deadline not passed', print: 'Print', back: 'Back to notices' },
   rc: { btn: 'Reconciliation', title: 'Reconciliation – sale agreements vs Notices', intro: 'Every sold plot is checked against its sale agreement before any notice can go: sold in Plots, in the Notices list, the agreement construction discount equals the 5 stage discounts, same marla, owner and agreement date, PDF linked. A plot with a difference stays blocked until an admin approves it with a remark and who allowed it, or puts it on hold. If the data changes after that, it is blocked again. This list is worked out fresh every time it opens.',
     open_n: '{n} to clear', back: 'Back to notices', refresh: 'Refresh', seed: 'Load agreement check (13 Dec)', seed_q: 'Load the agreement details read on 13 Dec 2026 for the plots not in this list yet?', seeded: '{n} plots loaded', add_sold: 'Add missing sold plots to Notices',
     f_all: 'All', f_open: 'To clear', f_changed: 'Changed after OK', f_hold: 'On hold', f_approved: 'Approved', f_clear: 'Clear', f_separate: 'Kept apart (owner booking)',
@@ -221,7 +227,7 @@ en: {
     c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
     t1: 'Your role, your lane: show each person their coloured lane – only those boxes are theirs.', t2: 'Your own login: never use someone else\'s login, because every tick saves the login\'s name.', t3: 'A mistake? Do not fix it yourself – tell the Admin.', t4: 'Front Desk enters the sale; only Accounts clears the payment; then Front Desk raises the demand.' },
   nav: { notices: 'Notices', map: 'Map', dashboard: 'Dashboard', plots: 'Plots', registry: 'Registry', approvals: 'Approvals', customers: 'Customers', land: 'Land', settings: 'Settings' },
-  dash: { to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
+  dash: { sold_total: 'Total sold', sold_help: 'Every plot sold so far, whoever holds it now. Both lists below add up to this number.', who: 'Who holds them', step: 'Which step', customers: 'Customers (sold directly)', via: 'Sold through an investor', inv_stock: 'With investor {by} (can be resold)', step_sold: 'Sale only (payment not cleared)', check: 'Check', to_verify: 'Director replied – Check & Verify', waiting: '{n} waiting for director', files: 'Open registry files', area: 'Area', construction: 'Construction' },
   area: { no_purchase: 'Land purchase is not entered yet (Land → Add land purchase), so total and unallocated cannot be shown.', total: 'Total land purchased', non: 'Non-saleable', sale: 'Saleable (plots)', unalloc: 'Not yet allocated', kanal: 'Kanal', marla: 'Marla', sqft: 'Sq ft' },
   p: { search: 'Plot no, customer, CNIC', street: 'Street', size: 'Size', category: 'Category', status: 'Status', customer: 'Customer',
     construction: 'Construction', facing: 'East / West', east: 'East', west: 'West', corner: 'Corner', park_facing: 'Park facing', details: 'Details', actions: 'Actions', sold_on: 'Sold on',
@@ -284,7 +290,7 @@ en: {
     result: { approved: 'Approved', rejected: 'Rejected', unclear: 'Unclear', unknown_sender: 'Unknown sender', unmatched: 'Not matched', not_authenticated: 'Not verified', already_decided: 'Already answered', duplicate: 'Duplicate' },
   },
   err: { agreement_not_ok: 'Plot {plot}: the sale agreement is not checked yet (Notices → Reconciliation). Payment can be cleared after the Admin marks it OK.', resale_unsold: 'Only a plot we have sold can be put up for sale on the owner\'s behalf.', backup_no_email: 'Write at least one e-mail for the backup.', case_open: 'Plot {plot} already has an open registry file.', area_more_than_pending: 'Area is more than the pending area ({pending} Marla).', nothing_pending: 'Plot {plot} has no pending area left for registry.', plot_other_customer: 'Plot {plot} is sold to another customer in the system.', area_required: 'Enter the area (kanal / marla / sq ft).', pending_amount: 'Enter the pending payment amount.', in_use: 'This record is used elsewhere (intiqal / fard jari), so it cannot be deleted.', area_below_issued: 'Area cannot be less than the area already issued ({issued} marla).', required: '{field} is required.', date: '{field}: enter a valid date.', login: 'Email or password is wrong.', session: 'Please log in again.',
-    not_allowed: 'Your role is not allowed to do this.', not_found: 'Record not found.', busy: 'System is busy, try again.', server: 'Error: {msg}',
+    cn_sold: 'This plot is sold in Plots. Cancel the sale first.', not_allowed: 'Your role is not allowed to do this.', not_found: 'Record not found.', busy: 'System is busy, try again.', server: 'Error: {msg}',
     plot_status: 'Plot {plot} is "{status}", so this is not possible.', same_customer: 'Plot is already with this customer.',
     payment_not_cleared: 'Payment of plot {plot} is not cleared yet.', maliyat: 'Registry maliyat is required.', plot_size_missing: 'Enter the size of plot {plot} first.',
     case_status: 'File {ref} is at "{status}"; this step is not possible now.', wrong_mode: 'This step is not for this registry type.',
@@ -329,6 +335,12 @@ ur: {
     prefix: 'خط نمبر کا شروع', paper: 'کاغذ', lh_blank: 'لیٹر ہیڈ پیڈ (اوپر خالی)', lh_print: 'سادہ کاغذ (عنوان پرنٹ)', stages: 'مراحل (انگریزی، اردو، قبضہ سے ماہ، آخری تاریخ)', months: 'ماہ',
     stages_help: 'خط میں یہی آخری تاریخ لکھی جائے گی۔ بروشر کی تاریخ بدلے تو یہاں بدلیں۔', tpl_notice: 'نوٹس کی عبارت', tpl_reminder: 'یاد دہانی کی عبارت', tpl_termination: 'رعایت ختم کی عبارت', tpl_next_line: 'اگلے مرحلے کی سطر (رعایت ختم والے خط میں)', reset: 'اصل عبارت', placeholders: 'خود بھرنے والے',
     import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
+  cx: { remove: 'نوٹسز سے ہٹائیں', help: 'پلاٹ {p} ({o}) نوٹسز کی فہرست سے ہٹ جائے گا، اس کے {n} خط اور مطابقت کی قطار سمیت۔ صرف اس پلاٹ کے لیے جو پلاٹس میں فروخت شدہ نہیں (مثلاً واپس ہوئی سیل)۔ آڈٹ لاگ میں نقل رہتی ہے۔', removed: 'نوٹسز سے ہٹا دیا ({n} خط)۔' },
+  mr: { marla: 'مرلہ', title: 'ماسٹر رپورٹ – ہر پلاٹ، اس کی رعایت اور اس کے خط', help: 'نوٹسز کے ہر پلاٹ کی ایک قطار: مالک، معاہدے کی تاریخ، پانچوں مراحل کی فی مرلہ رعایت (ہاؤس ٹریکر سے)، اور چنے گئے مرحلے کا نوٹس، یاد دہانی اور رعایت ختم کا خط – بنا، بھیجا یا وصول ہوا – ریمارکس کے ساتھ۔', stage: 'خطوط برائے', all: 'تمام مراحل', not_made: 'نہیں بنا', made: 'بنا، بھیجا نہیں', sent: 'بھیجا {d}', recv: 'وصول {d}', no_scan: 'وصولی اسکین نہیں', remarks: 'ریمارکس', csv: 'ڈاؤن لوڈ (ایکسل)', count: '{n} پلاٹ', no: 'نمبر' },
+  ms: { btn: 'ماسٹر خلاصہ', title: 'ماسٹر خلاصہ – کس کو نوٹس جائے گا اور کس کو کیوں نہیں', intro: 'پورے نوٹس کام کا ایک صفحہ: کتنے پلاٹ فروخت ہوئے، کتنے نوٹسز میں ہیں، ہر مرحلے میں کتنوں کو خط جانا ہے، اور جن کو خط نہیں جا رہا ان کی وجہ۔ کسی بھی نمبر پر کلک کریں تو وہ فہرست کھل جائے گی۔',
+    sold: 'فروخت شدہ پلاٹ (پلاٹس میں)', in_cn: 'نوٹسز کی فہرست میں', with_disc: 'تعمیراتی رعایت والے', no_disc: 'تعمیراتی رعایت نہیں', kept: 'الگ (مالک کی بکنگ)', rc_ok: 'مطابقت مکمل (کلیئر + منظور)', rc_open: 'مطابقت میں کلیئر کرنے ہیں', rc_hold: 'ہولڈ',
+    matrix: 'مرحلہ وار', g_send: 'ابھی خط بھیجنا ہے', g_wait: 'خط جا چکا / مرحلہ ختم', g_none: 'خط نہیں – وجہ', total: 'کل', state: 'پلاٹ کی حالت',
+    why: 'مرحلہ {s} میں جن پلاٹس کو خط نہیں جا رہا – وجہ', reason: 'وجہ', r_separate: 'ایڈمن نے الگ کیا', r_excluded: '"خط نہ بھیجیں" ٹک ہے', r_nodisc: 'اس مرحلے کی رعایت نہیں', r_recon: 'مطابقت کلیئر ہونے تک رکا ہوا', r_done: 'مرحلہ مکمل {d}', r_lost: 'رعایت پہلے ہی ختم', r_waiting: 'نوٹس اور یاد دہانی جا چکی، تاریخ باقی', print: 'پرنٹ', back: 'نوٹسز پر واپس' },
   rc: { btn: 'مطابقت', title: 'مطابقت – سیل ایگریمنٹ اور نوٹسز', intro: 'ہر فروخت شدہ پلاٹ کو نوٹس سے پہلے اس کے ایگریمنٹ سے ملایا جاتا ہے۔ جس پلاٹ میں فرق ہو، وہ تب تک رکا رہتا ہے جب تک ایڈمن ریمارکس اور منظوری دینے والے کے نام کے ساتھ OK نہ کرے یا ہولڈ نہ کرے۔ بعد میں ڈیٹا بدلے تو پلاٹ پھر رک جاتا ہے۔',
     open_n: '{n} کلیئر کرنے ہیں', back: 'نوٹسز پر واپس', refresh: 'ریفریش', seed: 'ایگریمنٹ چیک لوڈ کریں (13 دسمبر)', seed_q: '13 دسمبر 2026 کو پڑھے گئے ایگریمنٹس کی تفصیل لوڈ کریں؟', seeded: '{n} پلاٹ لوڈ ہوئے', add_sold: 'نوٹسز میں رہ جانے والے فروخت شدہ پلاٹ شامل کریں',
     f_all: 'سب', f_open: 'کلیئر کرنے ہیں', f_changed: 'OK کے بعد بدلا', f_hold: 'ہولڈ', f_approved: 'منظور', f_clear: 'کلیئر', f_separate: 'الگ (مالک کی بکنگ)',
@@ -349,7 +361,7 @@ ur: {
     c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
     t1: 'آپ کا رول، آپ کی لین: ہر بندے کو اس کی رنگین لین دکھائیں – صرف وہی خانے اس کے ہیں۔', t2: 'اپنا لاگ ان: کسی اور کے لاگ ان سے کام نہ کریں، کیونکہ ہر ٹک پر لاگ ان والے کا نام محفوظ ہوتا ہے۔', t3: 'غلطی ہو جائے؟ خود ٹھیک نہ کریں – ایڈمن کو بتائیں۔', t4: 'فرنٹ ڈیسک سیل کی انٹری کرتا ہے؛ پیمنٹ کلیئر صرف اکاؤنٹس کرتا ہے؛ پھر فرنٹ ڈیسک ڈیمانڈ لگاتا ہے۔' },
   nav: { notices: 'نوٹسز', map: 'نقشہ', dashboard: 'ڈیش بورڈ', plots: 'پلاٹس', registry: 'رجسٹری', approvals: 'منظوریاں', customers: 'کسٹمرز', land: 'زمین', settings: 'سیٹنگز' },
-  dash: { to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
+  dash: { sold_total: 'کل فروخت شدہ', sold_help: 'اب تک بکنے والے سارے پلاٹ، چاہے اب کسی کے پاس ہوں۔ نیچے دونوں فہرستوں کا جوڑ یہی ہے۔', who: 'کس کے پاس', step: 'کس مرحلے پر', customers: 'کسٹمرز (براہ راست فروخت)', via: 'انویسٹر کے ذریعے فروخت', inv_stock: 'انویسٹر {by} کے پاس (دوبارہ بک سکتا ہے)', step_sold: 'صرف فروخت (پیمنٹ کلیئر نہیں)', check: 'جانچ', to_verify: 'ڈائریکٹر کا جواب آ گیا – چیک اور تصدیق کریں', waiting: '{n} ڈائریکٹر کے جواب کے منتظر', files: 'جاری رجسٹری فائلیں', area: 'رقبہ', construction: 'تعمیر' },
   area: { no_purchase: 'زمین کی خریداری ابھی درج نہیں ہوئی (زمین ← خریداری درج کریں)، اس لیے کل اور باقی رقبہ نہیں دکھایا جا سکتا۔', total: 'کل خریدی گئی زمین', non: 'ناقابلِ فروخت', sale: 'قابلِ فروخت (پلاٹس)', unalloc: 'ابھی تقسیم نہیں ہوئی', kanal: 'کنال', marla: 'مرلہ', sqft: 'مربع فٹ' },
   p: { search: 'پلاٹ نمبر، کسٹمر، شناختی کارڈ', street: 'گلی', size: 'سائز', category: 'قسم', status: 'اسٹیٹس', customer: 'کسٹمر',
     construction: 'تعمیر', facing: 'رخ (مشرق / مغرب)', east: 'مشرق', west: 'مغرب', corner: 'کارنر', park_facing: 'پارک فیسنگ', details: 'تفصیل', actions: 'کارروائی', sold_on: 'فروخت کی تاریخ',
@@ -412,7 +424,7 @@ ur: {
     result: { approved: 'منظور', rejected: 'نامنظور', unclear: 'غیر واضح', unknown_sender: 'نامعلوم بھیجنے والا', unmatched: 'میچ نہیں ہوا', not_authenticated: 'تصدیق نہیں ہوئی', already_decided: 'پہلے ہی جواب دیا جا چکا', duplicate: 'دوہری' },
   },
   err: { agreement_not_ok: 'پلاٹ {plot}: سیل ایگریمنٹ ابھی چیک نہیں ہوا (نوٹسز ← مطابقت)۔ ایڈمن کے OK کرنے کے بعد پیمنٹ کلیئر ہو گی۔', resale_unsold: 'صرف وہی پلاٹ مالک کی طرف سے فروخت پر لگ سکتا ہے جو ہم بیچ چکے ہوں۔', backup_no_email: 'بیک اپ کے لیے کم از کم ایک ای میل لکھیں۔', case_open: 'پلاٹ {plot} کی رجسٹری فائل پہلے سے جاری ہے۔', area_more_than_pending: 'رقبہ باقی رقبے ({pending} مرلہ) سے زیادہ ہے۔', nothing_pending: 'پلاٹ {plot} کا رجسٹری کے لیے کوئی رقبہ باقی نہیں۔', plot_other_customer: 'سسٹم میں پلاٹ {plot} کسی اور کسٹمر کو فروخت شدہ ہے۔', area_required: 'رقبہ درج کریں (کنال / مرلہ / مربع فٹ)۔', pending_amount: 'باقی پیمنٹ کی رقم درج کریں۔', in_use: 'یہ ریکارڈ کہیں اور استعمال ہو رہا ہے (انتقال / فرد جاری)، اس لیے حذف نہیں ہو سکتا۔', area_below_issued: 'رقبہ جاری شدہ رقبے ({issued} مرلہ) سے کم نہیں ہو سکتا۔', required: '{field} ضروری ہے۔', date: '{field}: درست تاریخ درج کریں۔', login: 'ای میل یا پاس ورڈ غلط ہے۔', session: 'دوبارہ لاگ اِن کریں۔',
-    not_allowed: 'آپ کے رول کو اس کی اجازت نہیں۔', not_found: 'ریکارڈ نہیں ملا۔', busy: 'سسٹم مصروف ہے، دوبارہ کوشش کریں۔', server: 'خرابی: {msg}',
+    cn_sold: 'یہ پلاٹ پلاٹس میں فروخت شدہ ہے۔ پہلے سیل منسوخ کریں۔', not_allowed: 'آپ کے رول کو اس کی اجازت نہیں۔', not_found: 'ریکارڈ نہیں ملا۔', busy: 'سسٹم مصروف ہے، دوبارہ کوشش کریں۔', server: 'خرابی: {msg}',
     plot_status: 'پلاٹ {plot} اس وقت "{status}" ہے، یہ ممکن نہیں۔', same_customer: 'پلاٹ پہلے ہی اسی کسٹمر کے پاس ہے۔',
     payment_not_cleared: 'پلاٹ {plot} کی پیمنٹ ابھی کلیئر نہیں ہوئی۔', maliyat: 'رجسٹری مالیت ضروری ہے۔', plot_size_missing: 'پہلے پلاٹ {plot} کا سائز درج کریں۔',
     case_status: 'فائل {ref} اس وقت "{status}" پر ہے، یہ مرحلہ ابھی ممکن نہیں۔', wrong_mode: 'یہ مرحلہ اس قسم کی رجسٹری کے لیے نہیں۔',
@@ -539,6 +551,7 @@ const ICONS = {
   land: '<path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2"/>',
   map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   notices: '<path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  database: '<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/>',
   settings: '<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3l2-1-2-4-2 1-2-1-1-2h-4L10 5 8 6 6 5 4 9l2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="currentColor">${ICONS[k] || ''}</svg>`;
@@ -548,6 +561,7 @@ function header() {
   const links = [['#/', 'dashboard'], ['#/plots', 'plots'], ['#/registry', 'registry'], ['#/approvals', 'approvals'], ['#/customers', 'customers'], ['#/land', 'land']];
   if (allow('map')) links.splice(2, 0, ['#/map', 'map']);
   if (allow('notices')) links.push(['#/notices', 'notices']);
+  if (can('admin')) links.push(['#/database', 'database']);
   if (can('admin')) links.push(['#/settings', 'settings']);
   const cur = S.route.split('/')[1] || '';
   const active = h => { const k = h.split('/')[1] || ''; return k === cur || (k === 'plots' && cur === 'plot') || (k === 'registry' && cur === 'case') || (k === 'approvals' && cur === 'approval') || (k === 'customers' && cur === 'customer'); };
@@ -710,7 +724,7 @@ function go(route) {
 const ROUTES = [
   [/^#\/?$/, 'dashboard'], [/^#\/plots$/, 'plots'], [/^#\/plot\/(\d+)$/, 'plot'], [/^#\/registry$/, 'registry'], [/^#\/case\/(\d+)$/, 'case'],
   [/^#\/approvals$/, 'approvals'], [/^#\/approval\/(\d+)$/, 'approval'], [/^#\/customers$/, 'customers'], [/^#\/customer\/(\d+)$/, 'customer'],
-  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'], [/^#\/notices$/, 'notices'],
+  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'], [/^#\/notices$/, 'notices'], [/^#\/database$/, 'database'],
 ];
 
 // ---- Quick check: plot no or CNIC / name / phone -> full status of the plot(s)
@@ -854,6 +868,7 @@ async function load(keepScroll) {
     map: async () => mapInvPrep(await call('mapView', { project_id: pid })),
     roles: () => call('roleMap'),
     notices: () => call('cnList', { project_id: pid }),
+    database: () => call('dbTables'),
     settings: () => Promise.all([call('rates'), call('getSettings'), call('users'), call('getPermissions')]),
   };
   try {
@@ -1576,6 +1591,22 @@ function donutLegend(d, st, cnt, tot) {
       `${lbl(s)} <b class="num rounded-full px-2.5 text-white" style="background:${C(s)}">${cnt(s)}</b>`)).join(''));
   }
 }
+function soldBox(d) {
+  const x = d.sold; if (!x) return '';
+  const row = (lb, n, extra) => `<div class="flex justify-between border-b py-1 text-sm${extra ? ' cursor-pointer hover:bg-slate-50' : ''}" ${extra || ''}><span>${lb}</span><b class="num">${n}</b></div>`;
+  const who = [row(t('dash.customers'), x.customers), row(t('dash.via'), x.via)].concat(x.stock.map(i => row(t('dash.inv_stock', { by: esc(i.by) }) + ` <span class="text-slate-400">· ${fmt(i.marla)} M</span>`, i.n))).join('');
+  const steps = ['sold', 'payment_cleared', 'registry_in_process', 'registered'].map(s => row(s === 'sold' ? t('dash.step_sold') : L('plotStatus', s), x.steps[s] || 0, tileGo(s))).join('');
+  const sum = a => a.reduce((p, n) => p + n, 0), whoN = x.customers + x.via + sum(x.stock.map(i => i.n)), stepN = sum(Object.keys(x.steps).map(k => x.steps[k]));
+  const ok = n => n === x.total ? `<span class="text-emerald-700">✓ ${n}</span>` : `<span class="text-red-700">✗ ${n}</span>`;
+  return `<section class="card mb-6" style="border-left:4px solid ${COLORS.sold}">
+    <div class="flex flex-wrap items-baseline gap-3"><h2 class="font-semibold">${t('dash.sold_total')}</h2><span class="text-3xl font-semibold num">${x.total}</span><span class="text-slate-500 num">· ${fmt(x.marla)} M</span></div>
+    <p class="text-xs text-slate-500 mb-2">${t('dash.sold_help')}</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div><h3 class="text-sm font-semibold text-slate-600 mb-1">${t('dash.who')}</h3>${who}<div class="flex justify-between py-1 text-xs text-slate-500"><span>${t('dash.check')}</span>${ok(whoN)}</div></div>
+      <div><h3 class="text-sm font-semibold text-slate-600 mb-1">${t('dash.step')}</h3>${steps}<div class="flex justify-between py-1 text-xs text-slate-500"><span>${t('dash.check')}</span>${ok(stepN)}</div></div>
+    </div></section>`;
+}
+
 function dashTiles(d) {
   const st = S.enums.plotStatus || [], cnt = s => d.byStatus[s] || 0, tot = st.reduce((a, s) => a + cnt(s), 0) || 1;
   const ms = d.marla_sqft || 270, marla = s => fmt(Math.round(((d.areaByStatus || {})[s] || 0) / ms * 100) / 100);
@@ -1612,6 +1643,7 @@ function dashTiles(d) {
 VIEWS.dashboard = d => {
   const ms = d.marla_sqft;
   return `<div class="flex flex-wrap items-center gap-3 mb-4"><h1 class="text-xl font-semibold">${t('nav.dashboard')}</h1>${qcBox()}</div>
+  ${soldBox(d)}
   ${dashTiles(d)}
   <section class="card mb-6"><h2 class="font-semibold mb-2">${t('land.intiqals')} ${projTag()}</h2>
     ${intiqalTable(d.intiqals, ms)}</section>
@@ -2475,9 +2507,102 @@ const cnChip = s => `<span class="chip" style="white-space:nowrap;background:${C
 const cnLetterIcon = n => n.status === 'received' ? '✅' : n.status === 'sent' ? '📤' : '⏳';
 const cnRow = id => (S.data.rows || []).find(r => String(r.id) === String(id));
 
+// ===================================================================== master summary of the notice work (user, 14 Dec 2026)
+/** Master report (user, 14 Dec 2026): plot, owner, date, stage-wise discounts, and every notice / reminder / withdrawal letter with its receiving and remarks. */
+const mrF = () => (S.mrF = S.mrF || { stage: 0 });
+function mrKinds(r, st) {
+  const ls = (r.notices || []).filter(n => !st || String(n.stage) === String(st));
+  return ['notice', 'reminder', 'termination'].map(k => ls.filter(n => n.kind === k).sort((a, b) => String(a.letter_date).localeCompare(String(b.letter_date))));
+}
+function mrLetterTxt(n, plain) {
+  const st = n.status === 'received' ? t('mr.recv', { d: dmy(n.received_on) || '' }) : n.status === 'sent' ? t('mr.sent', { d: dmy(n.sent_on) || '' }) : t('mr.made');
+  const head = (plain ? '' : cnLetterIcon(n) + ' ') + [n.letter_no, dmy(n.letter_date)].filter(Boolean).join(' · ') + (mrF().stage ? '' : ` (${t('cn.stage')} ${n.stage})`);
+  return { head, st, scan: n.scan_url || '' };
+}
+function mrRemarks(r, rcx) {
+  const out = [];
+  if (r.rc_state === 'separate') out.push(t('ms.r_separate') + (rcx.remark ? ': ' + rcx.remark : '') + (rcx.authority ? ` (${rcx.authority})` : ''));
+  else if (rcx.remark) out.push(rcx.remark + (rcx.authority ? ` (${rcx.authority})` : ''));
+  if (r.notes) out.push(r.notes);
+  (r.notices || []).forEach(n => { if (n.notes) out.push(`${t('cn.k_' + n.kind)} ${n.stage}: ${n.notes}`); });
+  return out;
+}
+function mrSection(d, byNo) {
+  const f = mrF(), stg = d.config.stages, rows = d.rows.slice().sort((a, b) => String(a.plot_no).localeCompare(String(b.plot_no), 'en', { numeric: true }));
+  const kinds = ['notice', 'reminder', 'termination'];
+  const cell = arr => arr.length ? arr.map(n => { const x = mrLetterTxt(n); return `<div style="white-space:nowrap">${esc(x.head)}</div><div class="text-xs ${n.status === 'received' ? 'text-emerald-700' : n.status === 'sent' ? 'text-amber-700' : 'text-slate-500'}">${esc(x.st)}${x.scan ? ` · <a class="link" target="_blank" href="${esc(x.scan)}">${t('cn.scan_open')}</a>` : n.status === 'received' ? '' : ''}</div>`; }).join('<hr class="my-1">') : `<span class="text-slate-300">${t('mr.not_made')}</span>`;
+  const body = rows.map((r, i) => { const rcx = byNo[String(r.plot_no)] || {}, k = mrKinds(r, f.stage), st = f.stage ? cnState(r, f.stage, d).state : '';
+    return `<tr style="vertical-align:top"><td class="num text-slate-400">${i + 1}</td><td class="num font-medium">${r.plot_id ? `<a class="link" onclick="go('#/plot/${r.plot_id}')">${esc(r.plot_no)}</a>` : esc(r.plot_no)}</td>
+      <td>${esc(r.owner_name || '—')}</td><td class="num" style="white-space:nowrap">${dmy(r.agreement_date) || '—'}</td><td class="num">${esc(r.marla || '')}</td>
+      ${stg.map(x => `<td class="num text-end${String(x.no) === String(f.stage) ? ' font-semibold' : ''}">${num(r['disc_' + x.no]) ? fmt(num(r['disc_' + x.no])) : '<span class="text-slate-300">0</span>'}</td>`).join('')}
+      ${kinds.map((_, j) => `<td class="text-sm">${cell(k[j])}</td>`).join('')}
+      ${f.stage ? `<td>${cnChip(st)}</td>` : ''}<td class="text-xs" style="min-width:16ch">${mrRemarks(r, rcx).map(esc).join('<br>')}</td></tr>`; }).join('');
+  return `<div class="flex flex-wrap items-center gap-2 mb-1 mt-2"><h2 class="font-semibold">📋 ${t('mr.title')}</h2><span class="text-sm text-slate-500">${t('mr.count', { n: rows.length })}</span>
+      <div class="ms-auto flex flex-wrap items-center gap-1 no-print"><span class="text-sm text-slate-500">${t('mr.stage')}:</span><button class="fchip ${!f.stage ? 'on' : ''}" onclick="mrF().stage=0;render()">${t('mr.all')}</button>${stg.map(x => `<button class="fchip ${String(x.no) === String(f.stage) ? 'on' : ''}" onclick="mrF().stage=${x.no};render()">${x.no}</button>`).join('')}
+      <button class="inp" onclick="mrCsv()">⬇ ${t('mr.csv')}</button></div></div>
+    <p class="text-xs text-slate-500 mb-2" style="max-width:110ch">${t('mr.help')}</p>
+    <div class="card p-0 scroll-table mb-6"><table class="t text-sm"><tr><th>${t('mr.no')}</th><th>${t('plot')}</th><th>${t('cn.owner')}</th><th>${t('cn.agreement')}</th><th>${t('mr.marla')}</th>
+      ${stg.map(x => `<th class="text-end" title="${esc(x.name)}">${t('cn.stage')} ${x.no}<div class="text-xs font-normal">${t('cn.disc_marla')}</div></th>`).join('')}
+      ${kinds.map(k => `<th>${t('cn.k_' + k)}</th>`).join('')}${f.stage ? `<th>${t('cn.status')}</th>` : ''}<th>${t('mr.remarks')}</th></tr>${body}</table></div>`;
+}
+function mrCsv() {
+  const d = S.data, f = mrF(), stg = d.config.stages, byNo = {}; (d.recon || []).forEach(x => { byNo[x.plot_no] = x; });
+  const rows = d.rows.slice().sort((a, b) => String(a.plot_no).localeCompare(String(b.plot_no), 'en', { numeric: true }));
+  const q = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+  const head = [t('plot'), t('cn.owner'), t('cn.agreement'), t('mr.marla')].concat(stg.map(x => `${t('cn.stage')} ${x.no} ${t('cn.disc_marla')}`), ['notice', 'reminder', 'termination'].map(k => t('cn.k_' + k)), f.stage ? [t('cn.status')] : [], [t('mr.remarks')]);
+  const lines = rows.map(r => { const k = mrKinds(r, f.stage);
+    return [r.plot_no, r.owner_name, dmy(r.agreement_date), r.marla].concat(stg.map(x => num(r['disc_' + x.no])),
+      k.map(arr => arr.map(n => { const x = mrLetterTxt(n, true); return x.head + ' – ' + x.st + (x.scan ? ' ' + x.scan : ''); }).join(' | ')),
+      f.stage ? [t('cn.st_' + cnState(r, f.stage, d).state)] : [], [mrRemarks(r, byNo[String(r.plot_no)] || {}).join(' | ')]); });
+  const csv = '\ufeff' + [head].concat(lines).map(l => l.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'master-report' + (f.stage ? '-stage-' + f.stage : '') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+function msView(d) {
+  const cfg = d.config, s = cnStage(d), rc = d.recon || [], byNo = {}; rc.forEach(x => { byNo[x.plot_no] = x; });
+  const live = d.rows.filter(r => r.rc_state !== 'separate'), anyDisc = r => [1, 2, 3, 4, 5].some(i => num(r['disc_' + i]) > 0);
+  const open = (st, f) => `cnF().mode='';cnF().stage=${st};cnF().filter='${f}';cnF().q='';cnF().sel=[];render()`;
+  const rcOpen = f => `cnF().mode='recon';rcF().filter='${f}';rcF().q='';render()`;
+  const card = (lb, n, col, on) => `<button type="button" class="card text-start" style="padding:10px 12px;border-inline-start:4px solid ${col}" ${on ? `onclick="${on}"` : ''}><div class="text-xs text-slate-500">${lb}</div><div class="text-2xl font-semibold num" style="color:${col}">${n}</div></button>`;
+  const sold = rc.filter(x => !x.issues.includes('not_sold') && !x.issues.includes('no_plot')).length;
+  const groups = [['g_send', ['need_notice', 'need_reminder', 'need_termination']], ['g_wait', ['waiting', 'done', 'lost']], ['g_none', ['recon', 'na', 'separate']]];
+  const per = cfg.stages.map(x => { const c = {}; d.rows.forEach(r => { const k = cnState(r, x.no, d).state; c[k] = (c[k] || 0) + 1; }); return c; });
+  const cell = (st, k, n) => n ? `<a class="link num" onclick="${open(st, k)}">${n}</a>` : '<span class="text-slate-300">0</span>';
+  const why = d.rows.map(r => Object.assign({ r }, cnState(r, s, d))).filter(x => !x.due).sort((a, b) => String(a.state).localeCompare(b.state) || String(a.r.plot_no).localeCompare(String(b.r.plot_no)));
+  const reason = x => { const r = x.r, rcx = byNo[String(r.plot_no)] || {};
+    if (x.state === 'separate') return t('ms.r_separate') + (rcx.remark ? ': ' + esc(rcx.remark) : '') + (rcx.authority ? ` <span class="text-slate-500">(${esc(rcx.authority)})</span>` : '');
+    if (x.state === 'na') return isTrue(r.excluded) ? t('ms.r_excluded') : t('ms.r_nodisc');
+    if (x.state === 'recon') return t('ms.r_recon') + ((rcx.issues || []).length ? ': ' + rcx.issues.map(i => t('rc.i_' + i)).join(', ') : '');
+    if (x.state === 'done') return t('ms.r_done', { d: dmy(r['done_' + s]) });
+    if (x.state === 'lost') return t('ms.r_lost');
+    if (x.state === 'waiting') return t('ms.r_waiting');
+    return '';
+  };
+  return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📊 ${t('ms.title')}</h1>${projTag()}
+    <div class="ms-auto flex flex-wrap gap-2 text-sm no-print"><button class="inp" onclick="cnF().mode='';render()">← ${t('ms.back')}</button><button class="inp" onclick="load(true)">↻ ${t('rc.refresh')}</button><button class="inp" onclick="window.print()">🖨 ${t('ms.print')}</button></div></div>
+  <p class="text-sm text-slate-500 mb-3" style="max-width:90ch">${t('ms.intro')}</p>
+  <div class="grid gap-2 mb-4" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    ${card(t('ms.sold'), sold, '#0f766e', rcOpen('all'))}${card(t('ms.in_cn'), d.rows.length, '#334155', open(s, 'all'))}
+    ${card(t('ms.with_disc'), live.filter(r => !isTrue(r.excluded) && anyDisc(r)).length, '#2563eb')}${card(t('ms.no_disc'), live.filter(r => isTrue(r.excluded) || !anyDisc(r)).length, '#94a3b8')}
+    ${card(t('ms.kept'), d.rows.length - live.length, '#64748b', open(s, 'separate'))}
+    ${card(t('ms.rc_ok'), rc.filter(x => x.ok && x.state !== 'separate').length, '#16a34a', rcOpen('clear'))}
+    ${card(t('ms.rc_open'), rc.filter(x => !x.ok && x.state !== 'hold' && x.state !== 'separate').length, '#dc2626', rcOpen('open'))}
+    ${card(t('ms.rc_hold'), rc.filter(x => x.state === 'hold').length, '#7c3aed', rcOpen('hold'))}</div>
+  ${mrSection(d, byNo)}
+  <h2 class="font-semibold mb-2">${t('ms.matrix')}</h2>
+  <div class="card p-0 scroll-table mb-5"><table class="t text-sm"><tr><th>${t('ms.state')}</th>${cfg.stages.map(x => `<th class="text-center">${t('cn.stage')} ${x.no}<div class="text-xs font-normal">${esc(x.name)}</div><div class="text-xs font-normal num">⏰ ${dmy(x.deadline)}</div></th>`).join('')}</tr>
+    ${groups.map(([g, ks]) => `<tr><td colspan="${cfg.stages.length + 1}" class="font-semibold" style="background:#f1f5f9">${t('ms.' + g)}</td></tr>` + ks.map(k => `<tr><td>${cnChip(k)}</td>${cfg.stages.map((x, i) => `<td class="text-center">${cell(x.no, k, per[i][k] || 0)}</td>`).join('')}</tr>`).join('') + (g === 'g_send' ? `<tr><td class="font-semibold">${t('cn.f_due')}</td>${cfg.stages.map((x, i) => `<td class="text-center font-semibold">${cell(x.no, 'due', ks.reduce((a, k) => a + (per[i][k] || 0), 0))}</td>`).join('')}</tr>` : '')).join('')}
+    <tr><td class="font-semibold">${t('ms.total')}</td>${cfg.stages.map(() => `<td class="text-center num font-semibold">${d.rows.length}</td>`).join('')}</tr></table></div>
+  <div class="flex flex-wrap items-center gap-2 mb-2"><h2 class="font-semibold">${t('ms.why', { s })}</h2><div class="flex flex-wrap gap-1 no-print">${cfg.stages.map(x => `<button class="fchip ${x.no === s ? 'on' : ''}" onclick="cnF().stage=${x.no};render()">${x.no}</button>`).join('')}</div></div>
+  <div class="card p-0 scroll-table mb-6"><table class="t text-sm"><tr><th>${t('plot')}</th><th>${t('cn.owner')}</th><th>${t('cn.status')}</th><th>${t('ms.reason')}</th></tr>
+    ${why.map(x => `<tr style="vertical-align:top"><td class="num font-medium">${x.r.plot_id ? `<a class="link" onclick="go('#/plot/${x.r.plot_id}')">${esc(x.r.plot_no)}</a>` : esc(x.r.plot_no)}</td><td>${esc(x.r.owner_name || '—')}</td><td>${cnChip(x.state)}</td><td style="max-width:420px">${reason(x)}</td></tr>`).join('') || `<tr><td colspan="4" class="text-slate-500">${t('nothing')}</td></tr>`}</table></div>`;
+}
+
 VIEWS.notices = d => {
   S.cnPoss = d.config.possession; S.cnStages = d.config.stages;
   if (cnF().mode === 'recon') return rcView(d);
+  if (cnF().mode === 'summary') return msView(d);
   const f = cnF(), s = cnStage(d), cfg = d.config, st = cfg.stages[s - 1] || {};
   const all = d.rows.map(r => Object.assign({ r }, cnState(r, s, d)));
   const q = f.q.trim().toLowerCase();
@@ -2495,6 +2620,7 @@ VIEWS.notices = d => {
   return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📨 ${t('cn.title')}</h1>${projTag()}
     <div class="ms-auto flex flex-wrap gap-2 text-sm">
       ${rcButton(d)}
+      <button class="inp" onclick="cnF().mode='summary';render()">📊 ${t('ms.btn')}</button>
       <button class="inp" onclick="cnEdit()">＋ ${t('cn.add_plot')}</button>
       <button class="inp" onclick="cnAddSold()">＋ ${t('cn.add_sold')}</button>
       ${can('admin') ? `<button class="inp" onclick="cnImportBox()">⬆ ${t('cn.import')}</button><button class="inp" onclick="cnConfig()">⚙ ${t('cn.config')}</button>` : ''}</div></div>
@@ -2817,7 +2943,20 @@ function cnEdit(id) {
         <input name="done_${x.no}" type="date" class="inp" value="${esc(r['done_' + x.no] || '')}"></div>`).join('')}</div>
     <input type="hidden" name="possession_applied" value="FALSE"><label class="flex gap-2 items-center"><input type="checkbox" name="possession_applied" value="TRUE" ${isTrue(r.possession_applied) ? 'checked' : ''}> ${t('cn.applied')}</label>
     <label>${t('cn.notes')}<input name="notes" class="inp w-full" value="${esc(r.notes || '')}"></label>
-    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+    <div class="flex justify-between gap-2">${id && can('admin') ? `<button type="button" class="inp" style="color:#b91c1c;border-color:#fca5a5" onclick="cnRemoveBox('${id}')">🗑 ${t('cx.remove')}</button>` : '<span></span>'}<button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+/** Admin: take a plot off the Notices list when it is not sold (e.g. a returned sale). Server refuses a plot sold in Plots. */
+function cnRemoveBox(id) {
+  const r = cnRow(id); if (!r) return;
+  modal(`🗑 ${t('cx.remove')} · ${esc(r.plot_no)}`, `<form class="space-y-2 text-sm" onsubmit="return cnRemovePlot(event,'${id}')">
+    <div>${t('cx.help', { p: esc(r.plot_no), o: esc(r.owner_name || '—'), n: (r.notices || []).length })}</div>
+    <label class="block">${t('rc.remark')}<textarea name="reason" class="inp w-full" rows="2" required></textarea></label>
+    <div class="flex justify-end"><button type="submit" class="btn" style="background:#dc2626;color:#fff">🗑 ${t('cx.remove')}</button></div></form>`);
+}
+async function cnRemovePlot(ev, id) {
+  ev.preventDefault();
+  try { const x = await call('cnRemovePlot', { id, reason: formData(ev.target).reason }); closeModal(); toast(t('cx.removed', { n: x.letters })); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
 }
 async function cnAddSold() {
   try { const n = await call('cnAddSold', { project_id: S.projectId }); toast(t('cn.added_n', { n })); await load(true); } catch (e) { toast(e.message, true); }
@@ -3302,6 +3441,122 @@ function afterRender() {
     form.addEventListener('change', refresh);
     refresh();
   });
+}
+
+// ===================================================================== database (admin): every table, where it is kept, old sheet copies
+Object.assign(I18N.en.nav, { database: 'Database' });
+Object.assign(I18N.ur.nav, { database: 'ڈیٹا بیس' });
+Object.assign(I18N.en.err, { db_src_access: 'The app could not open the old sheet "{sheet}". Share it with the app\'s Google account (view only), then try again.', db_src_empty: 'The old sheet has no rows to copy.' });
+Object.assign(I18N.ur.err, { db_src_access: 'ایپ پرانی شیٹ "{sheet}" نہیں کھول سکی۔ اسے ایپ والے گوگل اکاؤنٹ سے شیئر کریں (صرف دیکھنے کی اجازت)، پھر دوبارہ کوشش کریں۔', db_src_empty: 'پرانی شیٹ میں کاپی کرنے کو کوئی لائن نہیں۔' });
+I18N.en.db = {
+  title: 'Database', intro: 'Every table the app keeps, with its rows. Click a table to see its data. Only the Admin sees this page.',
+  where: 'Where is the data saved?', where_1: 'All data is saved in one Google Sheet: {sheet}.', where_2: 'Each table below is one tab of that sheet, with the same name. Row 1 has the column names, column A the row id.',
+  where_3: 'When anyone saves something in the app (a sale, transfer, payment clear, notice…), the row is written to its tab at once. There is no other copy of the data.',
+  where_4: 'History tabs (PlotEvents, Ownerships, Audit, Approvals, InboundEmails) are locked against hand edits. Settings → Full backup downloads every table in one Excel file.',
+  open_sheet: 'Open the Google Sheet', open_tab: 'Open tab', rows: '{n} rows', cols: '{n} columns', missing: 'tab not made yet', pick: 'Click a table above to see its rows.',
+  search: 'Search in this table…', shown: '{n} of {t} rows', newest: 'only the newest {n} rows are shown here', more: 'Show more', csv: 'Download CSV', close: 'Close', loading: 'Loading {t}…',
+  g_sale: 'Plots and sales', g_sale_d: 'First filled from the sale sheet "RG2 Plot Details" (Master-Data(R2)). Since then every sale, transfer, payment clear and cancel made in the app is saved here.',
+  g_house: 'Construction discount and notices', g_house_d: 'First filled from "House_Construction_Tracker" (12 Dec 2026). Now the plot sale form, the Notices tab and the Reconciliation tab save here.',
+  g_registry: 'Fard and registry', g_registry_d: 'Fard demands, registry files, director approvals and registry expenses. Entered only in the app.',
+  g_land: 'Land', g_land_d: 'Land bought by the company, its intiqals, and roads / parks / masjid.',
+  g_system: 'Users and system', g_system_d: 'Users, settings, alerts and the audit log (who did what and when).',
+  g_other: 'Other tables', g_other_d: '',
+  g_src: 'Copies of the old sheets', g_src_d: 'Plain copies of the two old Google Sheets, as they are, so the data the app started from can be seen and checked here. The app does not read or change these copies.',
+  src_sale: 'Sale data (RG2 Plot Details → Master-Data(R2))', src_house: 'House Construction Tracker',
+  src_from: 'Original sheet', src_copied: 'Copied {at} by {by}', src_never: 'Not copied yet', src_refresh: 'Copy again from the old sheet', src_working: 'Copying… please wait', src_done: '{n} rows copied',
+  t: { Plots: 'Plots', Customers: 'Customers', Ownerships: 'Owner history', PlotEvents: 'Plot history (sale, transfer, cancel…)', Streets: 'Streets', Projects: 'Schemes', MapShapes: 'Map shapes',
+    ConstructionDiscounts: 'Construction discount per plot', Notices: 'Notice letters', Reconcile: 'Agreement check (reconciliation)',
+    RegistryCases: 'Registry files', CaseIntiqals: 'Intiqals used in fards', Approvals: 'Director approvals', InboundEmails: 'Director e-mail replies', Expenses: 'Registry expenses', ExpenseLines: 'Expense lines', Rates: 'Expense rates',
+    LandPurchases: 'Land purchases', Intiqals: 'Intiqals', Parcels: 'Roads, parks, masjid', TmaTransfers: 'TMA transfers', Users: 'Users', Settings: 'Settings', Notifications: 'Alerts', Audit: 'Audit log' },
+};
+I18N.ur.db = {
+  title: 'ڈیٹا بیس', intro: 'ایپ کے تمام ٹیبل اور ان کا ڈیٹا۔ کسی ٹیبل پر کلک کریں تو اس کی لائنیں نظر آئیں گی۔ یہ صفحہ صرف ایڈمن دیکھ سکتا ہے۔',
+  where: 'ڈیٹا کہاں محفوظ ہوتا ہے؟', where_1: 'سارا ڈیٹا ایک گوگل شیٹ میں محفوظ ہے: {sheet}۔', where_2: 'نیچے ہر ٹیبل اسی شیٹ کا ایک ٹیب ہے، اسی نام سے۔ پہلی لائن میں کالم کے نام، کالم A میں لائن کا نمبر (id)۔',
+  where_3: 'جب کوئی ایپ میں کچھ محفوظ کرتا ہے (سیل، ٹرانسفر، پیمنٹ کلیئر، نوٹس…) تو وہ لائن اسی وقت اپنے ٹیب میں لکھی جاتی ہے۔ ڈیٹا کی کوئی اور کاپی نہیں۔',
+  where_4: 'ہسٹری والے ٹیب (PlotEvents، Ownerships، Audit، Approvals، InboundEmails) ہاتھ سے تبدیل نہیں ہو سکتے۔ سیٹنگز ← مکمل بیک اپ سے تمام ٹیبل ایک ایکسل فائل میں ڈاؤن لوڈ ہوتے ہیں۔',
+  open_sheet: 'گوگل شیٹ کھولیں', open_tab: 'ٹیب کھولیں', rows: '{n} لائنیں', cols: '{n} کالم', missing: 'ٹیب ابھی نہیں بنا', pick: 'اوپر کسی ٹیبل پر کلک کریں تاکہ اس کی لائنیں نظر آئیں۔',
+  search: 'اس ٹیبل میں تلاش…', shown: '{t} میں سے {n} لائنیں', newest: 'یہاں صرف آخری {n} لائنیں دکھائی گئی ہیں', more: 'مزید دکھائیں', csv: 'CSV ڈاؤن لوڈ', close: 'بند کریں', loading: '{t} لوڈ ہو رہا ہے…',
+  g_sale: 'پلاٹ اور سیل', g_sale_d: 'پہلی بار سیل شیٹ "RG2 Plot Details" (Master-Data(R2)) سے بھرا گیا۔ اب ایپ میں ہر سیل، ٹرانسفر، پیمنٹ کلیئر اور کینسل یہیں محفوظ ہوتی ہے۔',
+  g_house: 'تعمیراتی رعایت اور نوٹسز', g_house_d: 'پہلی بار "House_Construction_Tracker" سے بھرا گیا (12 دسمبر 2026)۔ اب پلاٹ سیل فارم، نوٹسز ٹیب اور مطابقت ٹیب یہیں محفوظ کرتے ہیں۔',
+  g_registry: 'فرد اور رجسٹری', g_registry_d: 'فرد ڈیمانڈ، رجسٹری فائلیں، ڈائریکٹر کی منظوریاں اور رجسٹری اخراجات۔ صرف ایپ میں درج ہوتے ہیں۔',
+  g_land: 'زمین', g_land_d: 'کمپنی کی خریدی ہوئی زمین، اس کے انتقالات، اور سڑکیں / پارک / مسجد۔',
+  g_system: 'یوزرز اور سسٹم', g_system_d: 'یوزرز، سیٹنگز، اطلاعات اور آڈٹ لاگ (کس نے کب کیا کیا)۔',
+  g_other: 'دیگر ٹیبل', g_other_d: '',
+  g_src: 'پرانی شیٹوں کی کاپی', g_src_d: 'دونوں پرانی گوگل شیٹوں کی جوں کی توں کاپی، تاکہ جس ڈیٹا سے ایپ شروع ہوئی وہ یہاں دیکھا اور چیک کیا جا سکے۔ ایپ ان کاپیوں کو نہ پڑھتی ہے نہ بدلتی ہے۔',
+  src_sale: 'سیل ڈیٹا (RG2 Plot Details ← Master-Data(R2))', src_house: 'ہاؤس کنسٹرکشن ٹریکر',
+  src_from: 'اصل شیٹ', src_copied: '{at} کو {by} نے کاپی کی', src_never: 'ابھی کاپی نہیں ہوئی', src_refresh: 'پرانی شیٹ سے دوبارہ کاپی کریں', src_working: 'کاپی ہو رہی ہے… انتظار کریں', src_done: '{n} لائنیں کاپی ہو گئیں',
+  t: { Plots: 'پلاٹس', Customers: 'کسٹمرز', Ownerships: 'ملکیت کی تاریخ', PlotEvents: 'پلاٹ ہسٹری (سیل، ٹرانسفر، کینسل…)', Streets: 'گلیاں', Projects: 'اسکیمیں', MapShapes: 'نقشے کی اشکال',
+    ConstructionDiscounts: 'ہر پلاٹ کی تعمیراتی رعایت', Notices: 'نوٹس خطوط', Reconcile: 'ایگریمنٹ مطابقت', RegistryCases: 'رجسٹری فائلیں', CaseIntiqals: 'فرد میں استعمال ہونے والے انتقال', Approvals: 'ڈائریکٹر منظوریاں',
+    InboundEmails: 'ڈائریکٹر کے ای میل جواب', Expenses: 'رجسٹری اخراجات', ExpenseLines: 'اخراجات کی تفصیل', Rates: 'اخراجات کے ریٹ', LandPurchases: 'زمین کی خریداری', Intiqals: 'انتقالات', Parcels: 'سڑکیں، پارک، مسجد',
+    TmaTransfers: 'ٹی ایم اے ٹرانسفر', Users: 'یوزرز', Settings: 'سیٹنگز', Notifications: 'اطلاعات', Audit: 'آڈٹ لاگ' },
+};
+const DB = { sel: '', data: null, q: '', limit: 300 };
+const dbLabel = n => { const s = t('db.t.' + n); return s === 'db.t.' + n ? n : s; };
+const dbTabUrl = (d, gid) => d.sheet && d.sheet.url ? d.sheet.url.split('#')[0] + (gid !== '' && gid !== undefined ? '#gid=' + gid : '') : '';
+function dbBox(d, x, label, extra) {
+  const on = DB.sel === x.name;
+  return `<div class="card" style="padding:.7rem .85rem;cursor:pointer;${on ? 'outline:2px solid var(--p);' : ''}" onclick="dbOpen('${esc(x.name)}')">
+    <div class="font-semibold text-sm">${esc(label)}</div><div class="text-xs text-slate-500 num" dir="ltr">${esc(x.name)}</div>
+    <div class="text-sm mt-1">${x.exists ? `<b class="num">${fmt(x.rows)}</b> ${t('db.rows', { n: '' }).trim()} · <span class="num">${fmt(x.columns || x.cols)}</span> ${t('db.cols', { n: '' }).trim()}` : `<span class="text-slate-400">${t('db.missing')}</span>`}</div>
+    ${extra || ''}${x.exists && dbTabUrl(d, x.gid) ? `<a class="link text-xs" href="${esc(dbTabUrl(d, x.gid))}" target="_blank" onclick="event.stopPropagation()">↗ ${t('db.open_tab')}</a>` : ''}</div>`;
+}
+VIEWS.database = d => {
+  const grid = 'class="grid gap-2 mb-2" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"';
+  const src = (d.sources || []).map(x => dbBox(d, x, t('db.src_' + x.key), `<div class="text-xs text-slate-500 mt-1">${x.copied_at ? t('db.src_copied', { at: esc(dmy(x.copied_at)), by: esc(x.copied_by || '—') }) : t('db.src_never')}</div>
+      <div class="text-xs mt-1"><a class="link" href="${esc(x.from_url)}" target="_blank" onclick="event.stopPropagation()">↗ ${t('db.src_from')}: ${esc(x.from_tab)}</a></div>
+      <button class="inp text-xs mt-2" onclick="event.stopPropagation();dbRefresh('${x.key}')">⟳ ${t('db.src_refresh')}</button>`)).join('');
+  return `<h1 class="text-xl font-semibold mb-1">🗄 ${t('db.title')}</h1><p class="text-sm text-slate-500 mb-3" style="max-width:85ch">${t('db.intro')}</p>
+  <section class="card mb-4" style="border-inline-start:4px solid var(--p)"><h2 class="font-semibold mb-1">${t('db.where')}</h2>
+    <ul class="list-disc ps-5 text-sm space-y-1" style="max-width:110ch"><li>${t('db.where_1', { sheet: `<b>${esc((d.sheet || {}).name || '')}</b>` })} ${d.sheet && d.sheet.url ? `<a class="link" href="${esc(d.sheet.url)}" target="_blank">↗ ${t('db.open_sheet')}</a>` : ''}</li>
+    <li>${t('db.where_2')}</li><li>${t('db.where_3')}</li><li>${t('db.where_4')}</li></ul></section>
+  ${(d.groups || []).map(g => `<h2 class="font-semibold mt-3">${t('db.g_' + g.key)}</h2>${t('db.g_' + g.key + '_d') ? `<p class="text-xs text-slate-500 mb-2" style="max-width:110ch">${t('db.g_' + g.key + '_d')}</p>` : ''}
+    <div ${grid}>${g.tables.map(x => dbBox(d, x, dbLabel(x.name))).join('')}</div>`).join('')}
+  <h2 class="font-semibold mt-3">${t('db.g_src')}</h2><p class="text-xs text-slate-500 mb-2" style="max-width:110ch">${t('db.g_src_d')}</p><div ${grid}>${src}</div>
+  <div id="db-table" class="mt-4">${dbTableHtml()}</div>`;
+};
+function dbRows() {
+  const q = DB.q.trim().toLowerCase(), rows = (DB.data && DB.data.rows) || [];
+  return q ? rows.filter(r => r.some(c => String(c).toLowerCase().includes(q))) : rows;
+}
+function dbBodyHtml() {
+  const rows = dbRows(), d = DB.data;
+  const body = rows.slice(0, DB.limit).map((r, i) => `<tr style="vertical-align:top"><td class="num text-slate-400">${i + 1}</td>${r.map(c => `<td style="white-space:pre-wrap;max-width:40ch">${esc(c)}</td>`).join('')}</tr>`).join('');
+  return { body, info: t('db.shown', { n: fmt(Math.min(rows.length, DB.limit)), t: fmt(rows.length) }) + (d.total > d.shown ? ' · ' + t('db.newest', { n: fmt(d.shown) }) : ''), more: rows.length > DB.limit };
+}
+function dbTableHtml() {
+  if (!DB.sel) return `<p class="text-sm text-slate-500">${t('db.pick')}</p>`;
+  if (!DB.data) return `<p class="text-sm text-slate-500">${t('db.loading', { t: esc(dbLabel(DB.sel)) })}</p>`;
+  const b = dbBodyHtml(), src = /^SRC_/.test(DB.sel);
+  return `<div class="flex flex-wrap items-center gap-2 mb-2"><h2 class="font-semibold">${esc(src ? t('db.src_' + (DB.sel === 'SRC_House_Construction_Tracker' ? 'house' : 'sale')) : dbLabel(DB.sel))} <span class="text-xs font-normal text-slate-500" dir="ltr">${esc(DB.sel)}</span></h2>
+    <input class="inp text-sm" style="min-width:16rem" placeholder="${t('db.search')}" value="${esc(DB.q)}" oninput="DB.q=this.value;DB.limit=300;dbRefreshBody()">
+    <span id="db-info" class="text-sm text-slate-500">${b.info}</span>
+    <div class="ms-auto flex gap-2"><button class="inp text-sm" onclick="dbCsv()">⬇ ${t('db.csv')}</button><button class="inp text-sm" onclick="DB.sel='';DB.data=null;render()">✕ ${t('db.close')}</button></div></div>
+    <div class="card p-0 scroll-table"><table class="t text-sm" dir="ltr"><thead><tr><th>#</th>${DB.data.head.map(h => `<th style="white-space:nowrap">${esc(h)}</th>`).join('')}</tr></thead><tbody id="db-body">${b.body}</tbody></table></div>
+    <div id="db-more">${b.more ? `<button class="inp text-sm mt-2" onclick="DB.limit+=500;dbRefreshBody()">${t('db.more')}</button>` : ''}</div>`;
+}
+function dbRefreshBody() {
+  const b = dbBodyHtml(), el = id => document.getElementById(id);
+  if (!el('db-body')) return render();
+  el('db-body').innerHTML = b.body; el('db-info').textContent = b.info;
+  el('db-more').innerHTML = b.more ? `<button class="inp text-sm mt-2" onclick="DB.limit+=500;dbRefreshBody()">${t('db.more')}</button>` : '';
+}
+async function dbOpen(name) {
+  DB.sel = name; DB.data = null; DB.q = ''; DB.limit = 300; render();
+  try { const r = await call('dbRows', { table: name }); if (DB.sel === name) { DB.data = r; render(); } }
+  catch (e) { toast(e.message, true); DB.sel = ''; render(); }
+  const el = document.getElementById('db-table'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function dbRefresh(key) {
+  toast(t('db.src_working'));
+  try { const r = await call('dbRefreshSource', { key }); toast(t('db.src_done', { n: fmt(r.rows) })); S.data = await call('dbTables'); if (DB.sel === r.tab) return dbOpen(r.tab); render(); }
+  catch (e) { toast(e.message, true); }
+}
+function dbCsv() {
+  const d = DB.data; if (!d) return;
+  const q = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+  const csv = '\ufeff' + [d.head].concat(dbRows()).map(l => l.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = DB.sel + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 
 // ===================================================================== start

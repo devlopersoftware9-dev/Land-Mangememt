@@ -11,6 +11,7 @@ class Range {
   setValue(v) { this.sh.set(this.r, this.c, v); return this; }
   getValue() { const row = this.sh.rows[this.r - 1] || []; return row[this.c - 1] === undefined ? '' : row[this.c - 1]; }
   getValues() { const out = []; for (let i = 0; i < this.nr; i++) { const row = this.sh.rows[this.r - 1 + i] || []; out.push(Array.from({ length: this.nc }, (_, j) => row[this.c - 1 + j] === undefined ? '' : row[this.c - 1 + j])); } return out; }
+  getDisplayValues() { return this.getValues().map(r => r.map(String)); }
   setNumberFormat() { return this; } setFontWeight() { return this; } setBackground() { return this; } setFontColor() { return this; }
 }
 class Sheet {
@@ -22,12 +23,13 @@ class Sheet {
   appendRow(v) { this.rows.push(v.slice()); }
   deleteRow(r) { this.rows.splice(r - 1, 1); }
   getMaxColumns() { return 50; } getMaxRows() { return 1000; } setFrozenRows() {} clearContents() { this.rows = []; }
+  clear() { this.rows = []; } getSheetId() { return this.name.length; } getLastColumn() { return Math.max(0, ...this.rows.map(r => r.length)); } insertColumnsAfter() {} insertRowsAfter() {}
 }
 const sheets = {};
 const ss = {
   getSheetByName: n => sheets[n] || null,
   insertSheet: n => (sheets[n] = new Sheet(n)),
-  getSheets: () => Object.values(sheets), setSpreadsheetTimeZone() {},
+  getSheets: () => Object.values(sheets), setSpreadsheetTimeZone() {}, getName: () => 'Land Management RG2', getUrl: () => 'https://docs.google.com/spreadsheets/d/APP/edit',
 };
 const sent = [];
 const cache = {};
@@ -59,7 +61,7 @@ const ctx = {
   HtmlService: {},
 };
 vm.createContext(ctx);
-for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'MapData.gs', 'SiteMap.gs', 'Notices.gs']) {
+for (const f of ['Core.gs', 'Db.gs', 'Auth.gs', 'Expense.gs', 'Parser.gs', 'Plots.gs', 'Registry.gs', 'Approval.gs', 'Views.gs', 'Setup.gs', 'Import.gs', 'AutoBackup.gs', 'MapContext.gs', 'MapData.gs', 'SiteMap.gs', 'Notices.gs', 'DbView.gs']) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 }
 
@@ -698,6 +700,27 @@ let flowPlot;
     }
   }
   ok(true, 'case view renders for every step');
+
+  // ---- Database page (admin only): tables, rows without secrets, old sheet copies
+  {
+    const dt = api(admin, 'dbTables', {});
+    ok(dt.sheet.name === 'Land Management RG2' && dt.groups[0].key === 'sale' && dt.groups[0].tables[0].name === 'Plots' && dt.groups[0].tables[0].rows > 0, 'db: tables grouped with row counts');
+    const listed = [].concat(...dt.groups.map(g => g.tables.map(x => x.name)));
+    ok(vm.runInContext('Object.keys(SCHEMA)', ctx).every(n => listed.includes(n)), 'db: every table is listed');
+    const us = api(admin, 'dbRows', { table: 'Users' });
+    ok(!us.head.includes('password_hash') && !us.head.includes('salt') && us.rows.length >= 1, 'db: user passwords never shown');
+    let refused = false; try { api(lm, 'dbTables', {}); } catch (e) { refused = true; } ok(refused, 'db: only admin');
+    const vals = [['', '', '1st Stage Start House', ''], ['Plot No', 'Marla', '1stStage', '1stStageDeadline'], ['21.45', '6.86', 'Start House', '20-Aug-2026'], ['23.05', '5', 'Start House', '20-Aug-2026'], ['', '', '', '']];
+    const sv = api(admin, 'dbSaveSource', { key: 'house', values: vals });
+    ok(sv.rows === 2 && sv.cols === 4, 'db: house tracker copy saved, empty rows dropped');
+    const sr = api(admin, 'dbRows', { table: 'SRC_House_Construction_Tracker' });
+    ok(sr.head[2] === '1st Stage Start House › 1stStage' && sr.head[3] === '1st Stage Start House › 1stStageDeadline' && sr.head[0] === 'Plot No' && sr.rows[0][0] === '21.45', 'db: two header rows joined into one heading');
+    const dt2 = api(admin, 'dbTables', {});
+    ok(dt2.sources.find(x => x.key === 'house').rows === 2 && dt2.sources.find(x => x.key === 'house').copied_at, 'db: copy shows rows and when it was made');
+    for (const lang of ['en', 'ur']) { ui.S.lang = lang;
+      try { let html = ui.VIEWS.database(dt2); ok(!/undefined|NaN|db\.|\[object Object\]/.test(html.replace(/=== undefined|!== undefined/g, '')) && /Notice|نوٹس/.test(html), 'db page renders ' + lang); }
+      catch (e) { ok(false, 'db page ' + lang + ': ' + e.stack); } }
+  }
 }
 
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASSED');

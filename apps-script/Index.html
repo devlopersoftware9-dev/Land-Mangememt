@@ -551,6 +551,7 @@ const ICONS = {
   land: '<path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2"/>',
   map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   notices: '<path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  database: '<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/>',
   settings: '<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3l2-1-2-4-2 1-2-1-1-2h-4L10 5 8 6 6 5 4 9l2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="currentColor">${ICONS[k] || ''}</svg>`;
@@ -560,6 +561,7 @@ function header() {
   const links = [['#/', 'dashboard'], ['#/plots', 'plots'], ['#/registry', 'registry'], ['#/approvals', 'approvals'], ['#/customers', 'customers'], ['#/land', 'land']];
   if (allow('map')) links.splice(2, 0, ['#/map', 'map']);
   if (allow('notices')) links.push(['#/notices', 'notices']);
+  if (can('admin')) links.push(['#/database', 'database']);
   if (can('admin')) links.push(['#/settings', 'settings']);
   const cur = S.route.split('/')[1] || '';
   const active = h => { const k = h.split('/')[1] || ''; return k === cur || (k === 'plots' && cur === 'plot') || (k === 'registry' && cur === 'case') || (k === 'approvals' && cur === 'approval') || (k === 'customers' && cur === 'customer'); };
@@ -722,7 +724,7 @@ function go(route) {
 const ROUTES = [
   [/^#\/?$/, 'dashboard'], [/^#\/plots$/, 'plots'], [/^#\/plot\/(\d+)$/, 'plot'], [/^#\/registry$/, 'registry'], [/^#\/case\/(\d+)$/, 'case'],
   [/^#\/approvals$/, 'approvals'], [/^#\/approval\/(\d+)$/, 'approval'], [/^#\/customers$/, 'customers'], [/^#\/customer\/(\d+)$/, 'customer'],
-  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'], [/^#\/notices$/, 'notices'],
+  [/^#\/land$/, 'land'], [/^#\/settings$/, 'settings'], [/^#\/map$/, 'map'], [/^#\/roles$/, 'roles'], [/^#\/notices$/, 'notices'], [/^#\/database$/, 'database'],
 ];
 
 // ---- Quick check: plot no or CNIC / name / phone -> full status of the plot(s)
@@ -866,6 +868,7 @@ async function load(keepScroll) {
     map: async () => mapInvPrep(await call('mapView', { project_id: pid })),
     roles: () => call('roleMap'),
     notices: () => call('cnList', { project_id: pid }),
+    database: () => call('dbTables'),
     settings: () => Promise.all([call('rates'), call('getSettings'), call('users'), call('getPermissions')]),
   };
   try {
@@ -3438,6 +3441,122 @@ function afterRender() {
     form.addEventListener('change', refresh);
     refresh();
   });
+}
+
+// ===================================================================== database (admin): every table, where it is kept, old sheet copies
+Object.assign(I18N.en.nav, { database: 'Database' });
+Object.assign(I18N.ur.nav, { database: 'ڈیٹا بیس' });
+Object.assign(I18N.en.err, { db_src_access: 'The app could not open the old sheet "{sheet}". Share it with the app\'s Google account (view only), then try again.', db_src_empty: 'The old sheet has no rows to copy.' });
+Object.assign(I18N.ur.err, { db_src_access: 'ایپ پرانی شیٹ "{sheet}" نہیں کھول سکی۔ اسے ایپ والے گوگل اکاؤنٹ سے شیئر کریں (صرف دیکھنے کی اجازت)، پھر دوبارہ کوشش کریں۔', db_src_empty: 'پرانی شیٹ میں کاپی کرنے کو کوئی لائن نہیں۔' });
+I18N.en.db = {
+  title: 'Database', intro: 'Every table the app keeps, with its rows. Click a table to see its data. Only the Admin sees this page.',
+  where: 'Where is the data saved?', where_1: 'All data is saved in one Google Sheet: {sheet}.', where_2: 'Each table below is one tab of that sheet, with the same name. Row 1 has the column names, column A the row id.',
+  where_3: 'When anyone saves something in the app (a sale, transfer, payment clear, notice…), the row is written to its tab at once. There is no other copy of the data.',
+  where_4: 'History tabs (PlotEvents, Ownerships, Audit, Approvals, InboundEmails) are locked against hand edits. Settings → Full backup downloads every table in one Excel file.',
+  open_sheet: 'Open the Google Sheet', open_tab: 'Open tab', rows: '{n} rows', cols: '{n} columns', missing: 'tab not made yet', pick: 'Click a table above to see its rows.',
+  search: 'Search in this table…', shown: '{n} of {t} rows', newest: 'only the newest {n} rows are shown here', more: 'Show more', csv: 'Download CSV', close: 'Close', loading: 'Loading {t}…',
+  g_sale: 'Plots and sales', g_sale_d: 'First filled from the sale sheet "RG2 Plot Details" (Master-Data(R2)). Since then every sale, transfer, payment clear and cancel made in the app is saved here.',
+  g_house: 'Construction discount and notices', g_house_d: 'First filled from "House_Construction_Tracker" (12 Dec 2026). Now the plot sale form, the Notices tab and the Reconciliation tab save here.',
+  g_registry: 'Fard and registry', g_registry_d: 'Fard demands, registry files, director approvals and registry expenses. Entered only in the app.',
+  g_land: 'Land', g_land_d: 'Land bought by the company, its intiqals, and roads / parks / masjid.',
+  g_system: 'Users and system', g_system_d: 'Users, settings, alerts and the audit log (who did what and when).',
+  g_other: 'Other tables', g_other_d: '',
+  g_src: 'Copies of the old sheets', g_src_d: 'Plain copies of the two old Google Sheets, as they are, so the data the app started from can be seen and checked here. The app does not read or change these copies.',
+  src_sale: 'Sale data (RG2 Plot Details → Master-Data(R2))', src_house: 'House Construction Tracker',
+  src_from: 'Original sheet', src_copied: 'Copied {at} by {by}', src_never: 'Not copied yet', src_refresh: 'Copy again from the old sheet', src_working: 'Copying… please wait', src_done: '{n} rows copied',
+  t: { Plots: 'Plots', Customers: 'Customers', Ownerships: 'Owner history', PlotEvents: 'Plot history (sale, transfer, cancel…)', Streets: 'Streets', Projects: 'Schemes', MapShapes: 'Map shapes',
+    ConstructionDiscounts: 'Construction discount per plot', Notices: 'Notice letters', Reconcile: 'Agreement check (reconciliation)',
+    RegistryCases: 'Registry files', CaseIntiqals: 'Intiqals used in fards', Approvals: 'Director approvals', InboundEmails: 'Director e-mail replies', Expenses: 'Registry expenses', ExpenseLines: 'Expense lines', Rates: 'Expense rates',
+    LandPurchases: 'Land purchases', Intiqals: 'Intiqals', Parcels: 'Roads, parks, masjid', TmaTransfers: 'TMA transfers', Users: 'Users', Settings: 'Settings', Notifications: 'Alerts', Audit: 'Audit log' },
+};
+I18N.ur.db = {
+  title: 'ڈیٹا بیس', intro: 'ایپ کے تمام ٹیبل اور ان کا ڈیٹا۔ کسی ٹیبل پر کلک کریں تو اس کی لائنیں نظر آئیں گی۔ یہ صفحہ صرف ایڈمن دیکھ سکتا ہے۔',
+  where: 'ڈیٹا کہاں محفوظ ہوتا ہے؟', where_1: 'سارا ڈیٹا ایک گوگل شیٹ میں محفوظ ہے: {sheet}۔', where_2: 'نیچے ہر ٹیبل اسی شیٹ کا ایک ٹیب ہے، اسی نام سے۔ پہلی لائن میں کالم کے نام، کالم A میں لائن کا نمبر (id)۔',
+  where_3: 'جب کوئی ایپ میں کچھ محفوظ کرتا ہے (سیل، ٹرانسفر، پیمنٹ کلیئر، نوٹس…) تو وہ لائن اسی وقت اپنے ٹیب میں لکھی جاتی ہے۔ ڈیٹا کی کوئی اور کاپی نہیں۔',
+  where_4: 'ہسٹری والے ٹیب (PlotEvents، Ownerships، Audit، Approvals، InboundEmails) ہاتھ سے تبدیل نہیں ہو سکتے۔ سیٹنگز ← مکمل بیک اپ سے تمام ٹیبل ایک ایکسل فائل میں ڈاؤن لوڈ ہوتے ہیں۔',
+  open_sheet: 'گوگل شیٹ کھولیں', open_tab: 'ٹیب کھولیں', rows: '{n} لائنیں', cols: '{n} کالم', missing: 'ٹیب ابھی نہیں بنا', pick: 'اوپر کسی ٹیبل پر کلک کریں تاکہ اس کی لائنیں نظر آئیں۔',
+  search: 'اس ٹیبل میں تلاش…', shown: '{t} میں سے {n} لائنیں', newest: 'یہاں صرف آخری {n} لائنیں دکھائی گئی ہیں', more: 'مزید دکھائیں', csv: 'CSV ڈاؤن لوڈ', close: 'بند کریں', loading: '{t} لوڈ ہو رہا ہے…',
+  g_sale: 'پلاٹ اور سیل', g_sale_d: 'پہلی بار سیل شیٹ "RG2 Plot Details" (Master-Data(R2)) سے بھرا گیا۔ اب ایپ میں ہر سیل، ٹرانسفر، پیمنٹ کلیئر اور کینسل یہیں محفوظ ہوتی ہے۔',
+  g_house: 'تعمیراتی رعایت اور نوٹسز', g_house_d: 'پہلی بار "House_Construction_Tracker" سے بھرا گیا (12 دسمبر 2026)۔ اب پلاٹ سیل فارم، نوٹسز ٹیب اور مطابقت ٹیب یہیں محفوظ کرتے ہیں۔',
+  g_registry: 'فرد اور رجسٹری', g_registry_d: 'فرد ڈیمانڈ، رجسٹری فائلیں، ڈائریکٹر کی منظوریاں اور رجسٹری اخراجات۔ صرف ایپ میں درج ہوتے ہیں۔',
+  g_land: 'زمین', g_land_d: 'کمپنی کی خریدی ہوئی زمین، اس کے انتقالات، اور سڑکیں / پارک / مسجد۔',
+  g_system: 'یوزرز اور سسٹم', g_system_d: 'یوزرز، سیٹنگز، اطلاعات اور آڈٹ لاگ (کس نے کب کیا کیا)۔',
+  g_other: 'دیگر ٹیبل', g_other_d: '',
+  g_src: 'پرانی شیٹوں کی کاپی', g_src_d: 'دونوں پرانی گوگل شیٹوں کی جوں کی توں کاپی، تاکہ جس ڈیٹا سے ایپ شروع ہوئی وہ یہاں دیکھا اور چیک کیا جا سکے۔ ایپ ان کاپیوں کو نہ پڑھتی ہے نہ بدلتی ہے۔',
+  src_sale: 'سیل ڈیٹا (RG2 Plot Details ← Master-Data(R2))', src_house: 'ہاؤس کنسٹرکشن ٹریکر',
+  src_from: 'اصل شیٹ', src_copied: '{at} کو {by} نے کاپی کی', src_never: 'ابھی کاپی نہیں ہوئی', src_refresh: 'پرانی شیٹ سے دوبارہ کاپی کریں', src_working: 'کاپی ہو رہی ہے… انتظار کریں', src_done: '{n} لائنیں کاپی ہو گئیں',
+  t: { Plots: 'پلاٹس', Customers: 'کسٹمرز', Ownerships: 'ملکیت کی تاریخ', PlotEvents: 'پلاٹ ہسٹری (سیل، ٹرانسفر، کینسل…)', Streets: 'گلیاں', Projects: 'اسکیمیں', MapShapes: 'نقشے کی اشکال',
+    ConstructionDiscounts: 'ہر پلاٹ کی تعمیراتی رعایت', Notices: 'نوٹس خطوط', Reconcile: 'ایگریمنٹ مطابقت', RegistryCases: 'رجسٹری فائلیں', CaseIntiqals: 'فرد میں استعمال ہونے والے انتقال', Approvals: 'ڈائریکٹر منظوریاں',
+    InboundEmails: 'ڈائریکٹر کے ای میل جواب', Expenses: 'رجسٹری اخراجات', ExpenseLines: 'اخراجات کی تفصیل', Rates: 'اخراجات کے ریٹ', LandPurchases: 'زمین کی خریداری', Intiqals: 'انتقالات', Parcels: 'سڑکیں، پارک، مسجد',
+    TmaTransfers: 'ٹی ایم اے ٹرانسفر', Users: 'یوزرز', Settings: 'سیٹنگز', Notifications: 'اطلاعات', Audit: 'آڈٹ لاگ' },
+};
+const DB = { sel: '', data: null, q: '', limit: 300 };
+const dbLabel = n => { const s = t('db.t.' + n); return s === 'db.t.' + n ? n : s; };
+const dbTabUrl = (d, gid) => d.sheet && d.sheet.url ? d.sheet.url.split('#')[0] + (gid !== '' && gid !== undefined ? '#gid=' + gid : '') : '';
+function dbBox(d, x, label, extra) {
+  const on = DB.sel === x.name;
+  return `<div class="card" style="padding:.7rem .85rem;cursor:pointer;${on ? 'outline:2px solid var(--p);' : ''}" onclick="dbOpen('${esc(x.name)}')">
+    <div class="font-semibold text-sm">${esc(label)}</div><div class="text-xs text-slate-500 num" dir="ltr">${esc(x.name)}</div>
+    <div class="text-sm mt-1">${x.exists ? `<b class="num">${fmt(x.rows)}</b> ${t('db.rows', { n: '' }).trim()} · <span class="num">${fmt(x.columns || x.cols)}</span> ${t('db.cols', { n: '' }).trim()}` : `<span class="text-slate-400">${t('db.missing')}</span>`}</div>
+    ${extra || ''}${x.exists && dbTabUrl(d, x.gid) ? `<a class="link text-xs" href="${esc(dbTabUrl(d, x.gid))}" target="_blank" onclick="event.stopPropagation()">↗ ${t('db.open_tab')}</a>` : ''}</div>`;
+}
+VIEWS.database = d => {
+  const grid = 'class="grid gap-2 mb-2" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"';
+  const src = (d.sources || []).map(x => dbBox(d, x, t('db.src_' + x.key), `<div class="text-xs text-slate-500 mt-1">${x.copied_at ? t('db.src_copied', { at: esc(dmy(x.copied_at)), by: esc(x.copied_by || '—') }) : t('db.src_never')}</div>
+      <div class="text-xs mt-1"><a class="link" href="${esc(x.from_url)}" target="_blank" onclick="event.stopPropagation()">↗ ${t('db.src_from')}: ${esc(x.from_tab)}</a></div>
+      <button class="inp text-xs mt-2" onclick="event.stopPropagation();dbRefresh('${x.key}')">⟳ ${t('db.src_refresh')}</button>`)).join('');
+  return `<h1 class="text-xl font-semibold mb-1">🗄 ${t('db.title')}</h1><p class="text-sm text-slate-500 mb-3" style="max-width:85ch">${t('db.intro')}</p>
+  <section class="card mb-4" style="border-inline-start:4px solid var(--p)"><h2 class="font-semibold mb-1">${t('db.where')}</h2>
+    <ul class="list-disc ps-5 text-sm space-y-1" style="max-width:110ch"><li>${t('db.where_1', { sheet: `<b>${esc((d.sheet || {}).name || '')}</b>` })} ${d.sheet && d.sheet.url ? `<a class="link" href="${esc(d.sheet.url)}" target="_blank">↗ ${t('db.open_sheet')}</a>` : ''}</li>
+    <li>${t('db.where_2')}</li><li>${t('db.where_3')}</li><li>${t('db.where_4')}</li></ul></section>
+  ${(d.groups || []).map(g => `<h2 class="font-semibold mt-3">${t('db.g_' + g.key)}</h2>${t('db.g_' + g.key + '_d') ? `<p class="text-xs text-slate-500 mb-2" style="max-width:110ch">${t('db.g_' + g.key + '_d')}</p>` : ''}
+    <div ${grid}>${g.tables.map(x => dbBox(d, x, dbLabel(x.name))).join('')}</div>`).join('')}
+  <h2 class="font-semibold mt-3">${t('db.g_src')}</h2><p class="text-xs text-slate-500 mb-2" style="max-width:110ch">${t('db.g_src_d')}</p><div ${grid}>${src}</div>
+  <div id="db-table" class="mt-4">${dbTableHtml()}</div>`;
+};
+function dbRows() {
+  const q = DB.q.trim().toLowerCase(), rows = (DB.data && DB.data.rows) || [];
+  return q ? rows.filter(r => r.some(c => String(c).toLowerCase().includes(q))) : rows;
+}
+function dbBodyHtml() {
+  const rows = dbRows(), d = DB.data;
+  const body = rows.slice(0, DB.limit).map((r, i) => `<tr style="vertical-align:top"><td class="num text-slate-400">${i + 1}</td>${r.map(c => `<td style="white-space:pre-wrap;max-width:40ch">${esc(c)}</td>`).join('')}</tr>`).join('');
+  return { body, info: t('db.shown', { n: fmt(Math.min(rows.length, DB.limit)), t: fmt(rows.length) }) + (d.total > d.shown ? ' · ' + t('db.newest', { n: fmt(d.shown) }) : ''), more: rows.length > DB.limit };
+}
+function dbTableHtml() {
+  if (!DB.sel) return `<p class="text-sm text-slate-500">${t('db.pick')}</p>`;
+  if (!DB.data) return `<p class="text-sm text-slate-500">${t('db.loading', { t: esc(dbLabel(DB.sel)) })}</p>`;
+  const b = dbBodyHtml(), src = /^SRC_/.test(DB.sel);
+  return `<div class="flex flex-wrap items-center gap-2 mb-2"><h2 class="font-semibold">${esc(src ? t('db.src_' + (DB.sel === 'SRC_House_Construction_Tracker' ? 'house' : 'sale')) : dbLabel(DB.sel))} <span class="text-xs font-normal text-slate-500" dir="ltr">${esc(DB.sel)}</span></h2>
+    <input class="inp text-sm" style="min-width:16rem" placeholder="${t('db.search')}" value="${esc(DB.q)}" oninput="DB.q=this.value;DB.limit=300;dbRefreshBody()">
+    <span id="db-info" class="text-sm text-slate-500">${b.info}</span>
+    <div class="ms-auto flex gap-2"><button class="inp text-sm" onclick="dbCsv()">⬇ ${t('db.csv')}</button><button class="inp text-sm" onclick="DB.sel='';DB.data=null;render()">✕ ${t('db.close')}</button></div></div>
+    <div class="card p-0 scroll-table"><table class="t text-sm" dir="ltr"><thead><tr><th>#</th>${DB.data.head.map(h => `<th style="white-space:nowrap">${esc(h)}</th>`).join('')}</tr></thead><tbody id="db-body">${b.body}</tbody></table></div>
+    <div id="db-more">${b.more ? `<button class="inp text-sm mt-2" onclick="DB.limit+=500;dbRefreshBody()">${t('db.more')}</button>` : ''}</div>`;
+}
+function dbRefreshBody() {
+  const b = dbBodyHtml(), el = id => document.getElementById(id);
+  if (!el('db-body')) return render();
+  el('db-body').innerHTML = b.body; el('db-info').textContent = b.info;
+  el('db-more').innerHTML = b.more ? `<button class="inp text-sm mt-2" onclick="DB.limit+=500;dbRefreshBody()">${t('db.more')}</button>` : '';
+}
+async function dbOpen(name) {
+  DB.sel = name; DB.data = null; DB.q = ''; DB.limit = 300; render();
+  try { const r = await call('dbRows', { table: name }); if (DB.sel === name) { DB.data = r; render(); } }
+  catch (e) { toast(e.message, true); DB.sel = ''; render(); }
+  const el = document.getElementById('db-table'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function dbRefresh(key) {
+  toast(t('db.src_working'));
+  try { const r = await call('dbRefreshSource', { key }); toast(t('db.src_done', { n: fmt(r.rows) })); S.data = await call('dbTables'); if (DB.sel === r.tab) return dbOpen(r.tab); render(); }
+  catch (e) { toast(e.message, true); }
+}
+function dbCsv() {
+  const d = DB.data; if (!d) return;
+  const q = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+  const csv = '\ufeff' + [d.head].concat(dbRows()).map(l => l.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = DB.sel + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 
 // ===================================================================== start

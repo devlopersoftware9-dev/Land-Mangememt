@@ -188,7 +188,7 @@ en: {
     add_plot: 'Plot', add_sold: 'All sold plots', import: 'Import old tracker', config: 'Stages & letter text', stage: 'Stage', deadline: 'Deadline', months_after: '{m} months after possession {d}', due_n: '{n} letters due',
     lost_total: 'Discount lost / to be withdrawn', search: 'Plot no or owner', selected: '{n} selected', make: 'Make letter', mark: 'Sent / received', print: 'Print', labels: 'Address labels', envelope: 'Envelope', env_title: 'Print address on envelopes', env_size: 'Envelope size', env_custom: 'Custom', env_w: 'Width (mm)', env_h: 'Height (mm)', env_x: 'Address from left (mm)', env_y: 'Address from top (mm)', env_bw: 'Address box width (mm)', env_font: 'Text size', env_save: 'Save settings', env_print: 'Print {n} envelopes', env_test: 'Test print (1)', env_help: 'In the print window pick the same paper size as the envelope (or Custom), Margins: None, and turn off Headers and footers. Do a test print on plain paper first, then move the address box with the numbers above.', env_to: 'To', env_house: 'House / plot no', env_phone: 'Phone', mark_done: 'Stage done',
     tick_help: 'Tick plots to make or mark letters.', owner: 'Owner', disc_marla: 'Discount / marla', disc_total: 'Total discount', status: 'Status', letters: 'Letters', empty: 'No plots yet – use “Import old tracker” or “All sold plots”.',
-    st_done: 'Stage done', st_na: 'No discount', st_lost: 'Discount withdrawn', st_need_notice: 'Notice due', st_need_reminder: 'Reminder due', st_need_termination: 'Deadline passed – withdraw', st_waiting: 'Waiting for deadline',
+    st_recon: 'Reconcile first', f_recon: 'Reconcile first', st_done: 'Stage done', st_na: 'No discount', st_lost: 'Discount withdrawn', st_need_notice: 'Notice due', st_need_reminder: 'Reminder due', st_need_termination: 'Deadline passed – withdraw', st_waiting: 'Waiting for deadline',
     f_all: 'All', f_due: 'Letter due', f_need_notice: 'Notice due', f_need_reminder: 'Reminder due', f_need_termination: 'Withdrawal due', f_unsent: 'Made, not sent', f_not_received: 'Sent, not received', f_waiting: 'Waiting', f_lost: 'Withdrawn', f_done: 'Done', f_na: 'No discount',
     history: 'History', hist_title: 'Plot history – construction discount', hist_kept: 'Discount still open', hist_lost: 'Discount withdrawn', hist_done_amt: 'Discount earned', hist_none: 'No letter yet', hist_print: 'Print history', hist_open: 'Open letter', hist_printed: 'Printed on', phone: 'Phone', hist_stages: 'Stages', address: 'Address', sale_block: 'Construction discount (for Notices)', sale_help: 'Discount per marla for each stage. Leave 0 / empty if this plot gets no discount for that stage. You can change it later in Notices.', sale_addr_help: 'Postal address for the letters', hist_sale: 'Sale details', hist_disc: 'Construction discount', hist_buyer: 'Buyer', hist_via: 'Sold through', hist_by: 'Entered by', hist_paid: 'Payment cleared', hist_imported: 'Old data (imported)', hist_no_plot: 'This plot is not in the Plots list, so sale details are not shown.', hist_agree: 'Agreement date', hist_poss: 'Possession date', hist_done_on: 'Completed on', hist_sent_on: 'Sent on', hist_recv_on: 'Received on',
     k_notice: 'Notice', k_reminder: 'Reminder', k_termination: 'Discount withdrawn', kind: 'Letter', letter_no: 'Letter no', letter_date: 'Letter date', again: 'Make again even if this letter was already made', for_n: 'For {n} plots',
@@ -199,6 +199,15 @@ en: {
     prefix: 'Letter no. prefix', paper: 'Paper', lh_blank: 'Letterhead pad (blank top)', lh_print: 'Plain paper (print heading)', stages: 'Stages (English, Urdu, months after possession, deadline)', months: 'Months',
     stages_help: 'The deadline is what the letters say. Change it here if the brochure dates change.', tpl_notice: 'Notice text', tpl_reminder: 'Reminder text', tpl_termination: 'Discount withdrawn text', tpl_next_line: 'Next stage line (inside the withdrawn letter)', reset: 'Reset to default', placeholders: 'Fill-ins',
     import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
+  rc: { btn: 'Reconciliation', title: 'Reconciliation – sale agreements vs Notices', intro: 'Every sold plot is checked against its sale agreement before any notice can go: sold in Plots, in the Notices list, the agreement construction discount equals the 5 stage discounts, same marla, owner and agreement date, PDF linked. A plot with a difference stays blocked until an admin approves it with a remark and who allowed it, or puts it on hold. If the data changes after that, it is blocked again. This list is worked out fresh every time it opens.',
+    open_n: '{n} to clear', back: 'Back to notices', refresh: 'Refresh', seed: 'Load agreement check (13 Dec)', seed_q: 'Load the agreement details read on 13 Dec 2026 for the plots not in this list yet?', seeded: '{n} plots loaded', add_sold: 'Add missing sold plots to Notices',
+    f_all: 'All', f_open: 'To clear', f_changed: 'Changed after OK', f_hold: 'On hold', f_approved: 'Approved', f_clear: 'Clear',
+    st_open: 'To clear', st_changed: 'Changed after OK', st_hold: 'On hold', st_approved: 'Approved', st_clear: 'Clear',
+    i_not_sold: 'Not sold in Plots', i_no_plot: 'Plot not in Plots', i_no_notice: 'Not in Notices', i_no_agr: 'Agreement discount not entered', i_no_pdf: 'No agreement PDF', i_disc_diff: 'Discount differs', i_stage_diff: 'Stage split differs', i_marla_diff: 'Marla differs', i_owner_diff: 'Owner differs', i_date_diff: 'Agreement date differs',
+    owner: 'Owner (Notices / Plots / agreement)', agr: 'Agreement', notices: 'Notices', disc: 'Construction discount /M', date: 'Agreement date', issues: 'Differences', state: 'Status', decision: 'Remark · allowed by', pdf: 'PDF', edit: 'Agreement details', ok: 'OK', hold: 'Hold', reopen: 'Reopen',
+    f_url: 'Agreement PDF link', f_date: 'Agreement date', f_buyer: 'Buyer in agreement', f_marla: 'Marla in agreement', f_disc: 'Construction discount /M in agreement (total)', f_disc_help: 'Leave empty if the agreement does not say. Write 0 if it says no construction discount.', f_stages: 'Stage split /M (5 numbers, e.g. 80000/40000/40000/40000/100000)', f_note: 'Note',
+    d_title: 'Decision for {n} plot(s)', d_ok: 'OK – notices may go', d_hold: 'Hold – no notice until further order', d_reopen: 'Reopen (take back the decision)', authority: 'Allowed by (authority)', authority_ph: 'e.g. Director, MD', remark: 'Remark', d_help: 'Only an admin can decide. The remark and the authority are kept with your name and the time.',
+    blocked: 'Not reconciled, no letter made: {list}', sale_help: 'The agreement link and its construction discount go to Reconciliation; notices start only when they match the stage discounts below.', tick_help: 'Tick plots to approve or hold them.', none: 'Nothing here.' },
   rl: { btn: 'Who does what', title: 'Who does what – staff responsibilities', intro: 'Each button belongs to a role. A person without that role cannot use the button, and every tick saves who did it and when. This chart is drawn from Settings → Permissions, so it changes when the permissions change.', flow1: '1. From plot sale to fard', flowA: 'Path A: client does the registry', flowB: 'Path B: company does the registry', cap1: 'Each box is a button only the role in that lane can press. The next button opens only after the previous step is done.', capB: 'The director approves by e-mail; the person who sent the e-mail then presses Check & Verify.', director: 'Director (e-mail)', approve: 'Approve|by e-mail', also: 'also', nobody: 'Admin only', cards: 'What each role can do', checks: 'Checks already in the app', talk: 'How to explain it to staff', cant: 'Cannot do anything else.', viewer_only: 'Only sees, cannot press any button.', admin_all: 'Everything: users, permissions, settings, cancel, edit.', dir_d: 'Not an app user. Approves or rejects the fard and expense e-mails.', edit: 'Change permissions',
     s_sell: 'Plot sale|data entry', s_payment_clear: 'Payment Clear', s_fard_demand: 'Fard demand', s_send_approval: 'Fard approval|e-mail', s_verify_approval: 'Check & Verify', s_fard_jari: 'Intiqal +|Fard Jari', s_fard_received: 'Fard received', s_hand_over_fard: 'Hand over fard', s_client_registry: 'Client registry|record', s_expense: 'Expense sheet|+ e-mail', s_expense_paid: 'Expense Paid', s_registry_done: 'Registry done', s_record_in_office: 'Record in office', s_hand_over: 'Hand over|registry',
     c1: 'Only the right role|The server checks the role on every button; another role is refused.', c2: 'Steps in order|Each step works only after the step before it (e.g. Fard received only after Fard Jari).', c3: 'No demand before payment|Fard demand is refused until Accounts ticks Payment Clear.', c4: 'Two-way approval|Director approves by e-mail, then the sender verifies; only then the file moves.', c5: 'Intiqal balance|A fard cannot take more land than is left in the intiqal.', c6: 'Every tick recorded|The audit log keeps who did what and when.', c7: 'Resale only on sold plots|"Sell for owner" works only on a plot we have sold.', c8: 'Privacy|Only allowed roles see phone, CNIC and amounts.',
@@ -301,7 +310,7 @@ ur: {
     add_plot: 'پلاٹ', add_sold: 'تمام فروخت شدہ پلاٹ', import: 'پرانا ٹریکر امپورٹ', config: 'مراحل اور خط کی عبارت', stage: 'مرحلہ', deadline: 'آخری تاریخ', months_after: 'قبضہ {d} سے {m} ماہ', due_n: '{n} خط باقی',
     lost_total: 'ختم ہونے والی رعایت', search: 'پلاٹ نمبر یا مالک', selected: '{n} منتخب', make: 'خط بنائیں', mark: 'بھیجا / وصول', print: 'پرنٹ', labels: 'پتے کے لیبل', envelope: 'لفافہ', env_title: 'لفافوں پر پتہ پرنٹ کریں', env_size: 'لفافے کا سائز', env_custom: 'اپنا سائز', env_w: 'چوڑائی (ملی میٹر)', env_h: 'اونچائی (ملی میٹر)', env_x: 'پتہ بائیں سے (ملی میٹر)', env_y: 'پتہ اوپر سے (ملی میٹر)', env_bw: 'پتے کے خانے کی چوڑائی (ملی میٹر)', env_font: 'لکھائی کا سائز', env_save: 'سیٹنگ محفوظ کریں', env_print: '{n} لفافے پرنٹ کریں', env_test: 'ٹیسٹ پرنٹ (1)', env_help: 'پرنٹ ونڈو میں وہی کاغذ کا سائز چنیں جو لفافے کا ہے (یا Custom)، Margins: None، اور Headers and footers بند کریں۔ پہلے سادہ کاغذ پر ٹیسٹ پرنٹ کریں، پھر اوپر والے نمبروں سے پتے کی جگہ ٹھیک کریں۔', env_to: 'بخدمت', env_house: 'مکان / پلاٹ نمبر', env_phone: 'فون', mark_done: 'مرحلہ مکمل',
     tick_help: 'خط بنانے یا مارک کرنے کے لیے پلاٹ ٹک کریں۔', owner: 'مالک', disc_marla: 'رعایت فی مرلہ', disc_total: 'کل رعایت', status: 'حالت', letters: 'خطوط', empty: 'ابھی کوئی پلاٹ نہیں – “پرانا ٹریکر امپورٹ” یا “تمام فروخت شدہ پلاٹ” دبائیں۔',
-    st_done: 'مرحلہ مکمل', st_na: 'رعایت نہیں', st_lost: 'رعایت ختم', st_need_notice: 'نوٹس باقی', st_need_reminder: 'یاد دہانی باقی', st_need_termination: 'تاریخ گزر گئی – رعایت ختم کریں', st_waiting: 'تاریخ کا انتظار',
+    st_recon: 'پہلے مطابقت', f_recon: 'پہلے مطابقت', st_done: 'مرحلہ مکمل', st_na: 'رعایت نہیں', st_lost: 'رعایت ختم', st_need_notice: 'نوٹس باقی', st_need_reminder: 'یاد دہانی باقی', st_need_termination: 'تاریخ گزر گئی – رعایت ختم کریں', st_waiting: 'تاریخ کا انتظار',
     f_all: 'سب', f_due: 'خط باقی', f_need_notice: 'نوٹس باقی', f_need_reminder: 'یاد دہانی باقی', f_need_termination: 'رعایت ختم کرنا باقی', f_unsent: 'بنا مگر بھیجا نہیں', f_not_received: 'بھیجا، وصول نہیں', f_waiting: 'انتظار', f_lost: 'رعایت ختم', f_done: 'مکمل', f_na: 'رعایت نہیں',
     history: 'ہسٹری', hist_title: 'پلاٹ کی ہسٹری – تعمیراتی رعایت', hist_kept: 'باقی رعایت', hist_lost: 'ختم شدہ رعایت', hist_done_amt: 'حاصل شدہ رعایت', hist_none: 'ابھی کوئی خط نہیں', hist_print: 'ہسٹری پرنٹ کریں', hist_open: 'خط کھولیں', hist_printed: 'پرنٹ کی تاریخ', phone: 'فون', hist_stages: 'مراحل', address: 'پتہ', sale_block: 'تعمیراتی رعایت (نوٹسز کے لیے)', sale_help: 'ہر مرحلے کی فی مرلہ رعایت لکھیں۔ جس مرحلے کی رعایت نہیں، اسے خالی چھوڑ دیں۔ بعد میں نوٹسز میں بدل سکتے ہیں۔', sale_addr_help: 'خطوط بھیجنے کا پتہ', hist_sale: 'فروخت کی تفصیل', hist_disc: 'تعمیراتی رعایت', hist_buyer: 'خریدار', hist_via: 'کس کے ذریعے بکا', hist_by: 'کس نے درج کیا', hist_paid: 'ادائیگی کلیئر', hist_imported: 'پرانا ڈیٹا (امپورٹ)', hist_no_plot: 'یہ پلاٹ پلاٹس کی لسٹ میں نہیں، اس لیے فروخت کی تفصیل نہیں دکھائی جا سکتی۔', hist_agree: 'ایگریمنٹ کی تاریخ', hist_poss: 'قبضہ کی تاریخ', hist_done_on: 'مکمل ہونے کی تاریخ', hist_sent_on: 'بھیجنے کی تاریخ', hist_recv_on: 'وصولی کی تاریخ',
     k_notice: 'نوٹس', k_reminder: 'یاد دہانی', k_termination: 'رعایت ختم', kind: 'خط', letter_no: 'خط نمبر', letter_date: 'خط کی تاریخ', again: 'دوبارہ بنائیں چاہے یہ خط پہلے بن چکا ہو', for_n: '{n} پلاٹس کے لیے',
@@ -312,6 +321,13 @@ ur: {
     prefix: 'خط نمبر کا شروع', paper: 'کاغذ', lh_blank: 'لیٹر ہیڈ پیڈ (اوپر خالی)', lh_print: 'سادہ کاغذ (عنوان پرنٹ)', stages: 'مراحل (انگریزی، اردو، قبضہ سے ماہ، آخری تاریخ)', months: 'ماہ',
     stages_help: 'خط میں یہی آخری تاریخ لکھی جائے گی۔ بروشر کی تاریخ بدلے تو یہاں بدلیں۔', tpl_notice: 'نوٹس کی عبارت', tpl_reminder: 'یاد دہانی کی عبارت', tpl_termination: 'رعایت ختم کی عبارت', tpl_next_line: 'اگلے مرحلے کی سطر (رعایت ختم والے خط میں)', reset: 'اصل عبارت', placeholders: 'خود بھرنے والے',
     import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
+  rc: { btn: 'مطابقت', title: 'مطابقت – سیل ایگریمنٹ اور نوٹسز', intro: 'ہر فروخت شدہ پلاٹ کو نوٹس سے پہلے اس کے ایگریمنٹ سے ملایا جاتا ہے۔ جس پلاٹ میں فرق ہو، وہ تب تک رکا رہتا ہے جب تک ایڈمن ریمارکس اور منظوری دینے والے کے نام کے ساتھ OK نہ کرے یا ہولڈ نہ کرے۔ بعد میں ڈیٹا بدلے تو پلاٹ پھر رک جاتا ہے۔',
+    open_n: '{n} کلیئر کرنے ہیں', back: 'نوٹسز پر واپس', refresh: 'ریفریش', seed: 'ایگریمنٹ چیک لوڈ کریں (13 دسمبر)', seed_q: '13 دسمبر 2026 کو پڑھے گئے ایگریمنٹس کی تفصیل لوڈ کریں؟', seeded: '{n} پلاٹ لوڈ ہوئے', add_sold: 'نوٹسز میں رہ جانے والے فروخت شدہ پلاٹ شامل کریں',
+    f_all: 'سب', f_open: 'کلیئر کرنے ہیں', f_changed: 'OK کے بعد بدلا', f_hold: 'ہولڈ', f_approved: 'منظور', f_clear: 'کلیئر',
+    st_open: 'کلیئر کرنے ہیں', st_changed: 'OK کے بعد بدلا', st_hold: 'ہولڈ', st_approved: 'منظور', st_clear: 'کلیئر',
+    i_not_sold: 'پلاٹس میں فروخت شدہ نہیں', i_no_plot: 'پلاٹس میں نہیں', i_no_notice: 'نوٹسز میں نہیں', i_no_agr: 'ایگریمنٹ کی رعایت درج نہیں', i_no_pdf: 'ایگریمنٹ PDF نہیں', i_disc_diff: 'رعایت مختلف', i_stage_diff: 'مراحل کی تقسیم مختلف', i_marla_diff: 'مرلے مختلف', i_owner_diff: 'مالک مختلف', i_date_diff: 'ایگریمنٹ کی تاریخ مختلف',
+    owner: 'مالک (نوٹسز / پلاٹس / ایگریمنٹ)', agr: 'ایگریمنٹ', notices: 'نوٹسز', disc: 'تعمیراتی رعایت فی مرلہ', date: 'ایگریمنٹ کی تاریخ', issues: 'فرق', state: 'اسٹیٹس', decision: 'ریمارکس · منظوری', pdf: 'PDF', edit: 'ایگریمنٹ کی تفصیل', ok: 'OK', hold: 'ہولڈ', reopen: 'دوبارہ کھولیں',
+    d_title: '{n} پلاٹ کا فیصلہ', d_ok: 'OK – نوٹس جا سکتا ہے', d_hold: 'ہولڈ – اگلے حکم تک نوٹس نہیں', d_reopen: 'فیصلہ واپس لیں', authority: 'منظوری دینے والا', authority_ph: 'مثلاً ڈائریکٹر، MD', remark: 'ریمارکس', blocked: 'مطابقت نہیں، خط نہیں بنا: {list}', sale_help: 'ایگریمنٹ کا لنک اور اس کی رعایت مطابقت میں جاتی ہے؛ نوٹس تب شروع ہوں گے جب یہ نیچے کے مراحل کی رعایت سے ملے۔' },
   rl: { btn: 'کون کیا کرے', title: 'کون کیا کرے – اسٹاف کی ذمہ داریاں', intro: 'ہر بٹن ایک رول کا ہے۔ جس کے پاس وہ رول نہیں، اس کے لیے بٹن کام نہیں کرتا، اور ہر ٹک پر محفوظ ہوتا ہے کہ کس نے اور کب کیا۔ یہ چارٹ سیٹنگز ← پرمیشنز سے بنتا ہے، اس لیے پرمیشن بدلنے پر خود بدل جاتا ہے۔', flow1: '1. پلاٹ کی فروخت سے فرد تک', flowA: 'راستہ A: کلائنٹ خود رجسٹری کرواتا ہے', flowB: 'راستہ B: کمپنی رجسٹری کرواتی ہے', cap1: 'ہر خانہ ایک بٹن ہے جو صرف اسی لین والا رول دبا سکتا ہے۔ پچھلا قدم مکمل ہونے کے بعد ہی اگلا بٹن کھلتا ہے۔', capB: 'ڈائریکٹر ای میل پر منظوری دیتا ہے؛ پھر ای میل بھیجنے والا Check & Verify کرتا ہے۔', director: 'ڈائریکٹر (ای میل)', approve: 'منظوری|ای میل پر', also: 'اور', nobody: 'صرف ایڈمن', cards: 'ہر رول کیا کر سکتا ہے', checks: 'ایپ میں پہلے سے لگے چیک', talk: 'اسٹاف کو ایسے سمجھائیں', cant: 'اس کے علاوہ کچھ نہیں کر سکتا۔', viewer_only: 'صرف دیکھ سکتا ہے، کوئی بٹن نہیں دبا سکتا۔', admin_all: 'سب کچھ: یوزرز، پرمیشنز، سیٹنگز، منسوخی، تبدیلی۔', dir_d: 'ایپ یوزر نہیں۔ فرد اور اخراجات کی ای میل پر منظوری یا انکار۔', edit: 'پرمیشن بدلیں',
     s_sell: 'پلاٹ فروخت|ڈیٹا انٹری', s_payment_clear: 'پیمنٹ کلیئر', s_fard_demand: 'فرد ڈیمانڈ', s_send_approval: 'فرد منظوری|ای میل', s_verify_approval: 'چیک اور تصدیق', s_fard_jari: 'انتقال +|فرد جاری', s_fard_received: 'فرد وصول', s_hand_over_fard: 'فرد حوالے', s_client_registry: 'کلائنٹ رجسٹری|درج', s_expense: 'اخراجات شیٹ|+ ای میل', s_expense_paid: 'اخراجات ادا', s_registry_done: 'رجسٹری مکمل', s_record_in_office: 'دفتر میں درج', s_hand_over: 'رجسٹری|حوالے',
     c1: 'صرف درست رول|ہر بٹن پر سرور رول چیک کرتا ہے؛ دوسرا رول منع ہو جاتا ہے۔', c2: 'قدم ترتیب سے|ہر قدم پچھلے قدم کے بعد ہی چلتا ہے (مثلاً فرد وصول صرف فرد جاری کے بعد)۔', c3: 'پیمنٹ سے پہلے ڈیمانڈ نہیں|جب تک اکاؤنٹس پیمنٹ کلیئر نہ کرے، فرد ڈیمانڈ نہیں ہوتی۔', c4: 'دو طرفہ منظوری|ڈائریکٹر ای میل پر منظور کرے، پھر بھیجنے والا تصدیق کرے، تب فائل چلتی ہے۔', c5: 'انتقال کا بیلنس|انتقال میں جتنی زمین باقی ہے اس سے زیادہ فرد نہیں نکلتی۔', c6: 'ہر ٹک کا ریکارڈ|آڈٹ میں محفوظ ہوتا ہے کس نے کب کیا کیا۔', c7: 'ری سیل صرف بکے پلاٹ پر|"مالک کی طرف سے فروخت" صرف بکے ہوئے پلاٹ پر لگتا ہے۔', c8: 'پرائیویسی|فون، شناختی کارڈ اور رقم صرف اجازت والے رول دیکھتے ہیں۔',
@@ -1775,6 +1791,9 @@ function cnSaleFields() {
     <div class="space-y-2 mt-2"><label class="block">${t('c.address')}<input name="cn_address" class="inp w-full" placeholder="${t('cn.sale_addr_help')}"></label>
     <div class="grid grid-cols-2 gap-2"><label>${t('cn.agreement')}<input name="cn_agreement" type="date" class="inp w-full"></label>
       <label>${t('cn.possession')}<input name="cn_possession" type="date" class="inp w-full" value="${esc(S.cnPoss || '2026-06-20')}"></label></div>
+    <div class="grid grid-cols-2 gap-2"><label>${t('rc.f_url')}<input name="rc_url" type="url" class="inp w-full num" placeholder="drive.google.com/file/d/…"></label>
+      <label>${t('rc.f_disc')}<input name="rc_disc" class="inp w-full num money"></label></div>
+    <div class="text-xs text-slate-500">${t('rc.sale_help')}</div>
     <div class="text-xs text-slate-500">${t('cn.sale_help')}</div>
     ${st.map(x => `<div class="grid gap-2 items-center" style="grid-template-columns:1fr 130px"><span>${x.no}. ${esc(S.lang === 'ur' ? x.name_ur || x.name : x.name)}</span>
       <input name="cn_disc_${x.no}" class="inp num money" placeholder="${t('cn.disc_marla')}"></div>`).join('')}</div></details>`;
@@ -2362,7 +2381,7 @@ VIEWS.roles = d => {
 
 // ===================================================================== construction discount notices
 const CN_KINDS = ['notice', 'reminder', 'termination'];
-const CN_COL = { done: '#16a34a', na: '#94a3b8', lost: '#dc2626', need_notice: '#2563eb', need_reminder: '#d97706', need_termination: '#b91c1c', waiting: '#0f766e' };
+const CN_COL = { recon: '#7c3aed', done: '#16a34a', na: '#94a3b8', lost: '#dc2626', need_notice: '#2563eb', need_reminder: '#d97706', need_termination: '#b91c1c', waiting: '#0f766e' };
 const CN_UR_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
 const cnUrDate = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${+d} ${CN_UR_MONTHS[+m - 1]} ${y}`; };
 const cnF = () => (S.cnf = S.cnf || { stage: 0, filter: 'all', q: '', sel: [] });
@@ -2380,6 +2399,7 @@ function cnState(r, s, d) {
   let state;
   if (r['done_' + s]) state = 'done';
   else if (isTrue(r.excluded) || !disc) state = 'na';
+  else if (r.rc_ok === false) state = 'recon';   // not reconciled with the sale agreement: no letter (user, 14 Dec 2026)
   else if (has('termination')) state = 'lost';
   else if (late) state = 'need_termination';
   else if (!has('notice')) state = 'need_notice';
@@ -2393,6 +2413,7 @@ const cnRow = id => (S.data.rows || []).find(r => String(r.id) === String(id));
 
 VIEWS.notices = d => {
   S.cnPoss = d.config.possession; S.cnStages = d.config.stages;
+  if (cnF().mode === 'recon') return rcView(d);
   const f = cnF(), s = cnStage(d), cfg = d.config, st = cfg.stages[s - 1] || {};
   const all = d.rows.map(r => Object.assign({ r }, cnState(r, s, d)));
   const q = f.q.trim().toLowerCase();
@@ -2409,6 +2430,7 @@ VIEWS.notices = d => {
   const lost = all.filter(x => x.state === 'lost' || x.state === 'need_termination').reduce((a, x) => a + x.total, 0);
   return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">📨 ${t('cn.title')}</h1>${projTag()}
     <div class="ms-auto flex flex-wrap gap-2 text-sm">
+      ${rcButton(d)}
       <button class="inp" onclick="cnEdit()">＋ ${t('cn.add_plot')}</button>
       <button class="inp" onclick="cnAddSold()">＋ ${t('cn.add_sold')}</button>
       ${can('admin') ? `<button class="inp" onclick="cnImportBox()">⬆ ${t('cn.import')}</button><button class="inp" onclick="cnConfig()">⚙ ${t('cn.config')}</button>` : ''}</div></div>
@@ -2420,7 +2442,7 @@ VIEWS.notices = d => {
       ${due ? `<div class="text-xs" style="color:#b45309">${t('cn.due_n', { n: due })}</div>` : ''}</button>`; }).join('')}</div>
   <div class="card mb-3 text-sm"><b>${t('cn.stage')} ${s}: ${esc(st.name)} · <span dir="rtl">${esc(st.name_ur)}</span></b> — ${t('cn.deadline')} <b class="num">${dmy(st.deadline)}</b> (${t('cn.months_after', { m: st.months, d: dmy(cfg.possession) })})
     ${lost ? ` · ${t('cn.lost_total')}: <b class="num">Rs ${fmt(lost)}</b>` : ''}</div>
-  ${chips(['all', 'due', 'need_notice', 'need_reminder', 'need_termination', 'unsent', 'not_received', 'waiting', 'lost', 'done', 'na'].map(k => [k, t('cn.f_' + k), cnt(k), CN_COL[k]]), f.filter, 'cnFilter')}
+  ${chips(['all', 'due', 'recon', 'need_notice', 'need_reminder', 'need_termination', 'unsent', 'not_received', 'waiting', 'lost', 'done', 'na'].map(k => [k, t('cn.f_' + k), cnt(k), CN_COL[k]]), f.filter, 'cnFilter')}
   <div class="flex flex-wrap gap-2 items-center mb-2 text-sm">
     <input class="inp" id="cn-q" placeholder="${t('cn.search')}" value="${esc(f.q)}" onchange="cnF().q=this.value;render()">
     ${sel.length ? `<span class="font-semibold">${t('cn.selected', { n: sel.length })}</span>
@@ -2444,6 +2466,97 @@ VIEWS.notices = d => {
       <td><div class="flex flex-wrap gap-1">${x.ls.map(n => `<button type="button" class="fchip" style="padding:2px 8px" onclick="cnLetter('${n.id}')" title="${esc(n.letter_no)} · ${dmy(n.letter_date)}">${cnLetterIcon(n)} ${t('cn.k_' + n.kind)}</button>`).join('') || '<span class="text-slate-400 text-xs">—</span>'}</div></td>
       <td class="whitespace-nowrap"><button class="inp text-xs" onclick="cnHistoryBox('${r.id}')" title="${t('cn.history')}">📜 ${t('cn.history')}</button>${x.due ? ` <button class="inp text-xs" onclick="cnF().sel=['${r.id}'];cnMakeBox('${x.due}')">📝 ${t('cn.k_' + x.due)}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="9" class="text-slate-500">${d.rows.length ? t('nothing') : t('cn.empty')}</td></tr>`}</table></div>`;
 };
+
+// ===================================================================== reconciliation: sale agreement vs Notices (user, 14 Dec 2026)
+const RC_COL = { open: '#dc2626', changed: '#ea580c', hold: '#7c3aed', approved: '#0f766e', clear: '#16a34a' };
+const rcF = () => (S.rcf = S.rcf || { filter: 'open', q: '', sel: [] });
+const rcChip = s => `<span class="chip" style="background:${RC_COL[s]}1a;color:${RC_COL[s]};border:1px solid ${RC_COL[s]}55">${t('rc.st_' + s)}</span>`;
+function rcButton(d) {
+  const n = (d.recon || []).filter(x => !x.ok).length;
+  return `<button class="inp" style="${n ? 'border-color:#dc2626;color:#b91c1c' : ''}" onclick="cnF().mode='recon';render()">🧾 ${t('rc.btn')}${n ? ` · ${t('rc.open_n', { n })}` : ''}</button>`;
+}
+function rcView(d) {
+  const f = rcF(), all = d.recon || [], q = f.q.trim().toLowerCase(), admin = can('admin');
+  const pass = x => (!q || x.plot_no.includes(q) || [x.owner, x.customer, x.agr_buyer].join(' ').toLowerCase().includes(q))
+    && (f.filter === 'all' || (f.filter === 'open' ? !x.ok && x.state !== 'hold' : x.state === f.filter));
+  const rows = all.filter(pass), sel = f.sel.filter(no => rows.some(x => x.plot_no === no));
+  const cnt = k => all.filter(x => k === 'all' ? true : k === 'open' ? !x.ok && x.state !== 'hold' : x.state === k).length;
+  const missing = all.filter(x => x.issues.includes('no_notice')).length, noAgr = !all.some(x => x.rec_id && x.agr_disc !== '');
+  const money = v => v === '' || v === undefined ? '<span class="text-slate-400">—</span>' : fmt(v);
+  const two = (a, b, diff) => `<div class="${diff ? 'text-red-600 font-semibold' : ''}">${a}</div><div class="text-xs ${diff ? 'text-red-600' : 'text-slate-500'}">${b}</div>`;
+  return `<div class="flex flex-wrap items-center gap-2 mb-1"><h1 class="text-xl font-semibold">🧾 ${t('rc.title')}</h1>${projTag()}
+    <div class="ms-auto flex flex-wrap gap-2 text-sm">
+      <button class="inp" onclick="cnF().mode='';render()">← ${t('rc.back')}</button>
+      <button class="inp" onclick="load(true)">↻ ${t('rc.refresh')}</button>
+      ${missing ? `<button class="inp" onclick="cnAddSold()">＋ ${t('rc.add_sold')} (${missing})</button>` : ''}
+      ${admin && noAgr ? `<button class="btn bg-p" onclick="rcSeed()">⬇ ${t('rc.seed')}</button>` : ''}</div></div>
+  <p class="text-sm text-slate-500 mb-3" style="max-width:90ch">${t('rc.intro')}</p>
+  ${chips(['open', 'changed', 'hold', 'approved', 'clear', 'all'].map(k => [k, t('rc.f_' + k), cnt(k), k === 'all' ? '' : RC_COL[k]]), f.filter, 'rcFilter')}
+  <div class="flex flex-wrap gap-2 items-center mb-2 text-sm">
+    <input class="inp" placeholder="${t('cn.search')}" value="${esc(f.q)}" onchange="rcF().q=this.value;render()">
+    ${sel.length && admin ? `<span class="font-semibold">${t('cn.selected', { n: sel.length })}</span>
+      <button class="btn bg-p" onclick="rcDecideBox('ok')">✔ ${t('rc.ok')}</button>
+      <button class="inp" onclick="rcDecideBox('hold')">⏸ ${t('rc.hold')}</button>
+      <button class="inp" onclick="rcDecideBox('')">↺ ${t('rc.reopen')}</button>
+      <button class="inp" onclick="rcF().sel=[];render()">✕</button>` : admin ? `<span class="text-slate-500">${t('rc.tick_help')}</span>` : ''}</div>
+  <div class="card p-0 scroll-table mb-6"><table class="t text-sm"><tr>
+    ${admin ? `<th><input type="checkbox" ${sel.length && sel.length === rows.length ? 'checked' : ''} onchange="rcF().sel=this.checked?${JSON.stringify(rows.map(x => x.plot_no)).replace(/"/g, "'")}:[];render()"></th>` : ''}
+    <th>${t('plot')}</th><th>${t('rc.owner')}</th><th>${t('area.marla')}</th><th>${t('rc.disc')}<div class="text-xs font-normal">${t('rc.agr')} / ${t('rc.notices')}</div></th>
+    <th>${t('rc.date')}<div class="text-xs font-normal">${t('rc.agr')} / ${t('rc.notices')}</div></th><th>${t('rc.issues')}</th><th>${t('rc.state')}</th><th>${t('rc.decision')}</th><th></th></tr>
+    ${rows.map(x => { const on = sel.includes(x.plot_no), has = k => x.issues.includes(k); return `<tr class="${on ? 'bg-teal-50' : 'hover:bg-slate-50'}" style="vertical-align:top">
+      ${admin ? `<td><input type="checkbox" ${on ? 'checked' : ''} onchange="rcTick('${esc(x.plot_no)}',this.checked)"></td>` : ''}
+      <td class="num font-medium">${x.plot_id ? `<a class="link" onclick="go('#/plot/${x.plot_id}')">${esc(x.plot_no)}</a>` : esc(x.plot_no)}</td>
+      <td style="max-width:240px"><div class="${has('owner_diff') ? 'text-red-600 font-semibold' : ''}">${esc(x.owner || '—')}</div><div class="text-xs text-slate-500">${esc(x.customer || '—')} · ${esc(x.agr_buyer || '—')}</div></td>
+      <td class="num">${two(esc(x.marla || '—'), esc([x.plot_marla, x.agr_marla].filter(Boolean).join(' · ')), has('marla_diff'))}</td>
+      <td class="num">${two(money(x.agr_disc), fmt(x.cd_total) + (x.cd_id ? `<div>${esc(x.cd_stages.split('/').map(v => fmt(v)).join(' / '))}</div>` : ''), has('disc_diff') || has('stage_diff'))}${x.agr_stages ? `<div class="text-xs text-slate-500">${t('rc.agr')}: ${esc(x.agr_stages.split('/').map(v => fmt(v)).join(' / '))}</div>` : ''}</td>
+      <td class="num whitespace-nowrap">${two(dmy(x.agr_date) || '—', dmy(x.cd_date) || '—', has('date_diff'))}</td>
+      <td style="max-width:260px"><div class="flex flex-wrap gap-1">${x.issues.map(i => `<span class="chip" style="background:#fee2e2;color:#991b1b">${t('rc.i_' + i)}</span>`).join('') || '<span class="text-slate-400">—</span>'}</div>
+        ${x.agr_note ? `<div class="text-xs text-slate-600 mt-1">${esc(x.agr_note)}</div>` : ''}</td>
+      <td>${rcChip(x.state)}</td>
+      <td style="max-width:240px" class="text-xs">${x.status ? `<div>${esc(x.remark)}</div><div class="text-slate-500">${esc(x.authority)} · ${esc(x.decided_by)} · ${dmy(String(x.decided_at).slice(0, 10))}</div>` : '—'}</td>
+      <td class="whitespace-nowrap">${x.agr_url ? `<a class="inp text-xs" href="${esc(x.agr_url)}" target="_blank" rel="noopener">📄 ${t('rc.pdf')}</a> ` : ''}<button class="inp text-xs" onclick="rcEdit('${esc(x.plot_no)}')">✎ ${t('rc.edit')}</button></td></tr>`; }).join('') || `<tr><td colspan="10" class="text-slate-500">${t('rc.none')}</td></tr>`}</table></div>`;
+}
+function rcFilter(k) { rcF().filter = k; rcF().sel = []; render(); }
+function rcTick(no, on) { const f = rcF(); f.sel = f.sel.filter(x => x !== no); if (on) f.sel.push(no); render(); }
+async function rcSeed() {
+  if (!confirm(t('rc.seed_q'))) return;
+  try { const n = await call('rcSeed', { project_id: S.projectId }); toast(t('rc.seeded', { n })); await load(true); } catch (e) { toast(e.message, true); }
+}
+function rcEdit(no) {
+  const x = (S.data.recon || []).find(r => r.plot_no === no) || { plot_no: no };
+  const inp = (n, v, type, ph) => `<input name="${n}" ${type ? `type="${type}"` : ''} class="inp w-full ${type === 'date' ? '' : 'num'}" value="${esc(v || '')}" placeholder="${esc(ph || '')}">`;
+  modal(`✎ ${t('rc.edit')} · ${esc(no)}`, `<form class="space-y-2 text-sm" onsubmit="return rcSave(event,'${esc(no)}')">
+    <label class="block">${t('rc.f_url')}${inp('agr_url', x.agr_url, 'url', 'drive.google.com/file/d/…')}</label>
+    <div class="grid grid-cols-2 gap-2"><label>${t('rc.f_date')}${inp('agr_date', x.agr_date, 'date')}</label><label>${t('rc.f_marla')}${inp('agr_marla', x.agr_marla)}</label></div>
+    <label class="block">${t('rc.f_buyer')}<input name="agr_buyer" class="inp w-full" value="${esc(x.agr_buyer || '')}"></label>
+    <label class="block">${t('rc.f_disc')}${inp('agr_disc', x.agr_disc)}<span class="text-xs text-slate-500">${t('rc.f_disc_help')}</span></label>
+    <label class="block">${t('rc.f_stages')}${inp('agr_stages', x.agr_stages)}</label>
+    <label class="block">${t('rc.f_note')}<textarea name="agr_note" class="inp w-full" rows="3">${esc(x.agr_note || '')}</textarea></label>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function rcSave(ev, no) {
+  ev.preventDefault();
+  try { await call('rcSave', Object.assign(formData(ev.target), { project_id: S.projectId, plot_no: no })); closeModal(); toast(t('saved')); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
+}
+function rcDecideBox(status) {
+  const nos = rcF().sel;
+  modal(t('rc.d_title', { n: nos.length }), `<form class="space-y-2 text-sm" onsubmit="return rcDecide(event)">
+    <div class="font-semibold">${status === 'ok' ? '✔ ' + t('rc.d_ok') : status === 'hold' ? '⏸ ' + t('rc.d_hold') : '↺ ' + t('rc.d_reopen')}</div>
+    <div class="num text-slate-600">${esc(nos.join(', '))}</div><input type="hidden" name="status" value="${status}">
+    ${status ? `<label class="block">${t('rc.authority')}<input name="authority" class="inp w-full" list="rc-auth" placeholder="${t('rc.authority_ph')}" required>
+      <datalist id="rc-auth"><option value="Director"><option value="MD"><option value="Admin"></datalist></label>` : ''}
+    <label class="block">${t('rc.remark')}<textarea name="remark" class="inp w-full" rows="3" ${status ? 'required' : ''}></textarea></label>
+    <div class="text-xs text-slate-500">${t('rc.d_help')}</div>
+    <div class="flex justify-end"><button type="submit" class="btn bg-p">${t('save')}</button></div></form>`);
+}
+async function rcDecide(ev) {
+  ev.preventDefault();
+  try { await call('rcDecide', Object.assign(formData(ev.target), { project_id: S.projectId, plot_nos: rcF().sel })); closeModal(); rcF().sel = []; toast(t('saved')); await load(true); } catch (e) { toast(e.message, true); }
+  return false;
+}
+// the list is worked out on the server each time: refresh when the person comes back to the tab
+if (typeof window !== 'undefined') window.addEventListener('focus', () => { if (S.view === 'notices' && S.token && !document.getElementById('modal').innerHTML) load(true); });
 
 /** One plot's full story: every stage, every letter, how it was sent, when it came back, the receiving scan (user, 12 Dec 2026). */
 /** Sale details of the plot (from the Plots tab): when it was sold, to whom, through whom, who entered it, and every change after. */
@@ -2546,7 +2659,7 @@ async function cnMake(ev) {
   try {
     const r = await call('cnCreate', Object.assign(fd, { stage: cnStage(S.data), ids: cnF().sel }));
     closeModal();
-    if (r.skipped.length) toast(t('cn.skipped', { list: r.skipped.join(', ') }), true); else toast(t('saved'));
+    if ((r.blocked || []).length) toast(t('rc.blocked', { list: r.blocked.join(', ') }), true); else if (r.skipped.length) toast(t('cn.skipped', { list: r.skipped.join(', ') }), true); else toast(t('saved'));
     await load(true);
     if (r.made.length) cnPrint(r.made, w); else if (w) w.close();
   } catch (e) { if (w) w.close(); toast(e.message, true); btn.disabled = false; }

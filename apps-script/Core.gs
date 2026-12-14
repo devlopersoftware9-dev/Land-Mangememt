@@ -248,6 +248,10 @@ var API = {
   cnAddSold: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.addSold(u, p); } },
   cnSaveConfig: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.saveConfig(u, p); } },
   cnSaveEnvelope: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.saveEnvelope(u, p); } },
+  rcList: { fn: function (u, p) { Auth.need(u, 'notices'); return Notices.recon(u, p.project_id); } },
+  rcSave: { write: true, fn: function (u, p) { Auth.need(u, 'notices'); return Notices.reconSave(u, p); } },
+  rcDecide: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.reconDecide(u, p); } },
+  rcSeed: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.reconSeed(u, p); } },
   cnImport: { write: true, fn: function (u, p) { Auth.require(u, 'admin'); return Notices.importRows(u, p); } },
 
   // land

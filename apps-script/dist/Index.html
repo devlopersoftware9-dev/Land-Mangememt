@@ -870,8 +870,13 @@ function render() {
   if (!S.token) { app.innerHTML = viewLogin(); return; }
   if (!S.data) return;
   const be = document.getElementById('boot-error'); if (be) be.remove();
+  // same screen re-drawn (e.g. a tick): keep the page and the table where they were scrolled (user, 14 Dec 2026)
+  const hash = typeof location !== 'undefined' ? location.hash : '', same = S._lastView === S.view && S._lastHash === hash, keepY = same ? window.scrollY : 0;
+  const keepT = same ? [...app.querySelectorAll('.scroll-table')].map(e => [e.scrollTop, e.scrollLeft]) : [];
   app.innerHTML = (VIEWS[S.view] || (() => ''))(S.data);
+  S._lastView = S.view; S._lastHash = hash;
   afterRender();
+  if (same) { app.querySelectorAll('.scroll-table').forEach((e, i) => { if (keepT[i]) { e.scrollTop = keepT[i][0]; e.scrollLeft = keepT[i][1]; } }); if (keepY) window.scrollTo(0, keepY); }
 }
 
 // ===================================================================== actions
@@ -2529,7 +2534,7 @@ VIEWS.notices = d => {
 // ===================================================================== reconciliation: sale agreement vs Notices (user, 14 Dec 2026)
 const RC_COL = { open: '#dc2626', changed: '#ea580c', hold: '#7c3aed', approved: '#0f766e', clear: '#16a34a', separate: '#64748b' };
 const rcF = () => (S.rcf = S.rcf || { filter: 'open', q: '', sel: [] });
-const rcChip = s => `<span class="chip" style="background:${RC_COL[s]}1a;color:${RC_COL[s]};border:1px solid ${RC_COL[s]}55">${t('rc.st_' + s)}</span>`;
+const rcChip = s => `<span class="chip" style="white-space:nowrap;background:${RC_COL[s]}1a;color:${RC_COL[s]};border:1px solid ${RC_COL[s]}55">${t('rc.st_' + s)}</span>`;
 function rcButton(d) {
   const n = (d.recon || []).filter(x => !x.ok && x.state !== 'separate').length;
   return `<button class="inp" style="${n ? 'border-color:#dc2626;color:#b91c1c' : ''}" onclick="cnF().mode='recon';render()">🧾 ${t('rc.btn')}${n ? ` · ${t('rc.open_n', { n })}` : ''}</button>`;
@@ -2570,7 +2575,7 @@ function rcView(d) {
       <td class="num">${two(esc(x.marla || '—'), esc([x.plot_marla, x.agr_marla].filter(Boolean).join(' · ')), has('marla_diff'))}</td>
       <td class="num">${two(money(x.agr_disc), fmt(x.cd_total) + (x.cd_id ? `<div>${esc(x.cd_stages.split('/').map(v => fmt(v)).join(' / '))}</div>` : ''), has('disc_diff') || has('stage_diff'))}${x.agr_stages ? `<div class="text-xs text-slate-500">${t('rc.agr')}: ${esc(x.agr_stages.split('/').map(v => fmt(v)).join(' / '))}</div>` : ''}</td>
       <td class="num whitespace-nowrap">${two(dmy(x.agr_date) || '—', dmy(x.cd_date) || '—', has('date_diff'))}</td>
-      <td style="max-width:260px"><div class="flex flex-wrap gap-1">${x.issues.map(i => `<span class="chip" style="background:#fee2e2;color:#991b1b">${t('rc.i_' + i)}</span>`).join('') || '<span class="text-slate-400">—</span>'}</div>
+      <td style="min-width:190px;max-width:260px"><div class="flex flex-wrap gap-1">${x.issues.map(i => `<span class="chip" style="background:#fee2e2;color:#991b1b;border-radius:6px;line-height:1.35;padding:2px 8px">${t('rc.i_' + i)}</span>`).join('') || '<span class="text-slate-400">—</span>'}</div>
         ${x.agr_note ? `<div class="text-xs text-slate-600 mt-1">${esc(x.agr_note)}</div>` : ''}</td>
       <td>${rcChip(x.state)}</td>
       <td style="max-width:240px" class="text-xs">${x.status ? `${x.reason ? `<div class="font-semibold">${t('fl.r_' + x.reason)}</div>` : ''}<div>${esc(x.remark)}</div><div class="text-slate-500">${esc(x.authority)} · ${esc(x.decided_by)} · ${dmy(String(x.decided_at).slice(0, 10))}</div>` : '—'}</td>

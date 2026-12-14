@@ -2867,10 +2867,11 @@ var Notices = (function () {
     if (st < 1 || st > 5) fail('err.required', { field: 'stage' });
     if (KINDS.indexOf(kind) < 0) fail('err.required', { field: 'kind' });
     var letterNo = required(p.letter_no, 'letter_no'), date = validDate(p.letter_date, 'letter_date');
-    var made = [], skipped = [], blocked = [], okBy = {};
-    if ((p.ids || []).length) reconRows(String(Db.get('ConstructionDiscounts', p.ids[0]).project_id)).forEach(function (x) { okBy[x.plot_no] = x.ok; });
+    var made = [], skipped = [], blocked = [], okBy = {}, sepBy = {};
+    if ((p.ids || []).length) reconRows(String(Db.get('ConstructionDiscounts', p.ids[0]).project_id)).forEach(function (x) { okBy[x.plot_no] = x.ok; sepBy[x.plot_no] = x.state === 'separate'; });
     (p.ids || []).forEach(function (id) {
       var r = Db.get('ConstructionDiscounts', id);
+      if (sepBy[r.plot_no]) { skipped.push(r.plot_no); return; }
       if (!okBy[r.plot_no]) { blocked.push(r.plot_no); return; }
       var has = Db.where('Notices', 'cd_id', r.id).some(function (n) { return String(n.stage) === String(st) && n.kind === kind; });
       if (has && !bool(p.again)) { skipped.push(r.plot_no); return; }
@@ -3063,7 +3064,8 @@ var Notices = (function () {
         agr_disc: str(rec.agr_disc), agr_stages: str(rec.agr_stages), agr_note: str(rec.agr_note),
         status: str(rec.status), remark: str(rec.remark), authority: str(rec.authority), decided_by: str(rec.decided_by), decided_at: str(rec.decided_at), issues: issues };
       var fp = fingerprint(x);
-      x.state = rec.status === 'hold' ? 'hold' : !issues.length ? 'clear' : rec.status === 'ok' && rec.snapshot === fp ? 'approved' : rec.status === 'ok' ? 'changed' : 'open';
+      // 'separate': booked for an owner, no proper sale entry, no construction discount: stays listed, never gets a notice (user, 14 Dec 2026)
+      x.state = rec.status === 'separate' ? 'separate' : rec.status === 'hold' ? 'hold' : !issues.length ? 'clear' : rec.status === 'ok' && rec.snapshot === fp ? 'approved' : rec.status === 'ok' ? 'changed' : 'open';
       x.ok = x.state === 'clear' || x.state === 'approved';
       return x;
     });
@@ -3089,7 +3091,7 @@ var Notices = (function () {
   /** OK (notices may go), hold (stop notices) or reopen, with a remark and the authority who allowed it. */
   function reconDecide(u, p) {
     var pid = String(required(p.project_id, 'project')), status = str(p.status);
-    if (['ok', 'hold', ''].indexOf(status) < 0) fail('err.required', { field: 'status' });
+    if (['ok', 'hold', 'separate', ''].indexOf(status) < 0) fail('err.required', { field: 'status' });
     var remark = status ? required(p.remark, 'remark') : str(p.remark), authority = status ? required(p.authority, 'authority') : '';
     var rows = reconRows(pid), recs = {};
     Db.where('Reconcile', 'project_id', pid).forEach(function (r) { recs[r.plot_no] = r; });

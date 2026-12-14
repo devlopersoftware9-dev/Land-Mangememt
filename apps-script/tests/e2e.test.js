@@ -502,6 +502,13 @@ let cnData;
   ok(api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === '21.30').state === 'approved', 'back to the approved data: approved again');
   api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'hold', remark: 'pending by director', authority: 'Director' });
   ok(api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === '22.05').state === 'hold', 'hold');
+  // owner booking: kept apart, stays listed, never a notice, not counted as to clear (user, 14 Dec 2026)
+  api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'separate', remark: 'booked for owner', authority: 'Director' });
+  { const rs = api(fd, 'rcList', { project_id: pid }).find(x => x.plot_no === '22.05'); ok(rs && rs.state === 'separate' && !rs.ok, 'kept apart, still listed');
+    const Ls = api(fd, 'cnList', { project_id: pid }), bs = Ls.rows.find(x => x.plot_no === '22.05');
+    ok(ux.cnState(bs, 2, Object.assign({}, Ls, { today: '2026-12-12' })).state === 'separate', 'notices row shows kept apart');
+    const cs = api(fd, 'cnCreate', { stage: 2, kind: 'termination', letter_no: 'Z', letter_date: '2026-12-12', ids: [bs.id] });
+    ok(!cs.made.length && !cs.blocked.length && cs.skipped[0] === '22.05', 'no letter for a plot kept apart: ' + JSON.stringify(cs)); }
   api(admin, 'rcDecide', { project_id: pid, plot_nos: ['22.05'], status: 'ok', remark: 'released', authority: 'Director' });
   const sd = api(admin, 'rcSeed', { project_id: pid });
   ok(sd > 70 && api(admin, 'rcSeed', { project_id: pid }) === 0, 'agreement check loads once: ' + sd);

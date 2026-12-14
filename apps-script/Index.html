@@ -188,7 +188,7 @@ en: {
     add_plot: 'Plot', add_sold: 'All sold plots', import: 'Import old tracker', config: 'Stages & letter text', stage: 'Stage', deadline: 'Deadline', months_after: '{m} months after possession {d}', due_n: '{n} letters due',
     lost_total: 'Discount lost / to be withdrawn', search: 'Plot no or owner', selected: '{n} selected', make: 'Make letter', mark: 'Sent / received', print: 'Print', labels: 'Address labels', envelope: 'Envelope', env_title: 'Print address on envelopes', env_size: 'Envelope size', env_custom: 'Custom', env_w: 'Width (mm)', env_h: 'Height (mm)', env_x: 'Address from left (mm)', env_y: 'Address from top (mm)', env_bw: 'Address box width (mm)', env_font: 'Text size', env_save: 'Save settings', env_print: 'Print {n} envelopes', env_test: 'Test print (1)', env_help: 'In the print window pick the same paper size as the envelope (or Custom), Margins: None, and turn off Headers and footers. Do a test print on plain paper first, then move the address box with the numbers above.', env_to: 'To', env_house: 'House / plot no', env_phone: 'Phone', mark_done: 'Stage done',
     tick_help: 'Tick plots to make or mark letters.', owner: 'Owner', disc_marla: 'Discount / marla', disc_total: 'Total discount', status: 'Status', letters: 'Letters', empty: 'No plots yet – use “Import old tracker” or “All sold plots”.',
-    st_recon: 'Reconcile first', f_recon: 'Reconcile first', st_done: 'Stage done', st_na: 'No discount', st_lost: 'Discount withdrawn', st_need_notice: 'Notice due', st_need_reminder: 'Reminder due', st_need_termination: 'Deadline passed – withdraw', st_waiting: 'Waiting for deadline',
+    st_recon: 'Reconcile first', f_recon: 'Reconcile first', st_separate: 'Kept apart (owner booking)', f_separate: 'Kept apart', st_done: 'Stage done', st_na: 'No discount', st_lost: 'Discount withdrawn', st_need_notice: 'Notice due', st_need_reminder: 'Reminder due', st_need_termination: 'Deadline passed – withdraw', st_waiting: 'Waiting for deadline',
     f_all: 'All', f_due: 'Letter due', f_need_notice: 'Notice due', f_need_reminder: 'Reminder due', f_need_termination: 'Withdrawal due', f_unsent: 'Made, not sent', f_not_received: 'Sent, not received', f_waiting: 'Waiting', f_lost: 'Withdrawn', f_done: 'Done', f_na: 'No discount',
     history: 'History', hist_title: 'Plot history – construction discount', hist_kept: 'Discount still open', hist_lost: 'Discount withdrawn', hist_done_amt: 'Discount earned', hist_none: 'No letter yet', hist_print: 'Print history', hist_open: 'Open letter', hist_printed: 'Printed on', phone: 'Phone', hist_stages: 'Stages', address: 'Address', sale_block: 'Construction discount (for Notices)', sale_help: 'Discount per marla for each stage. Leave 0 / empty if this plot gets no discount for that stage. You can change it later in Notices.', sale_addr_help: 'Postal address for the letters', hist_sale: 'Sale details', hist_disc: 'Construction discount', hist_buyer: 'Buyer', hist_via: 'Sold through', hist_by: 'Entered by', hist_paid: 'Payment cleared', hist_imported: 'Old data (imported)', hist_no_plot: 'This plot is not in the Plots list, so sale details are not shown.', hist_agree: 'Agreement date', hist_poss: 'Possession date', hist_done_on: 'Completed on', hist_sent_on: 'Sent on', hist_recv_on: 'Received on',
     k_notice: 'Notice', k_reminder: 'Reminder', k_termination: 'Discount withdrawn', kind: 'Letter', letter_no: 'Letter no', letter_date: 'Letter date', again: 'Make again even if this letter was already made', for_n: 'For {n} plots',
@@ -201,8 +201,9 @@ en: {
     import_help: 'Open the old House Construction Tracker sheet, select all cells (Ctrl+A), copy (Ctrl+C) and paste here. Plots already in the list are updated; letters already here are not added twice.', import_bad: 'Could not find the “Plot No” header row in the pasted text.', import_done: '{a} plots added, {u} updated, {l} letters brought in.' },
   rc: { btn: 'Reconciliation', title: 'Reconciliation – sale agreements vs Notices', intro: 'Every sold plot is checked against its sale agreement before any notice can go: sold in Plots, in the Notices list, the agreement construction discount equals the 5 stage discounts, same marla, owner and agreement date, PDF linked. A plot with a difference stays blocked until an admin approves it with a remark and who allowed it, or puts it on hold. If the data changes after that, it is blocked again. This list is worked out fresh every time it opens.',
     open_n: '{n} to clear', back: 'Back to notices', refresh: 'Refresh', seed: 'Load agreement check (13 Dec)', seed_q: 'Load the agreement details read on 13 Dec 2026 for the plots not in this list yet?', seeded: '{n} plots loaded', add_sold: 'Add missing sold plots to Notices',
-    f_all: 'All', f_open: 'To clear', f_changed: 'Changed after OK', f_hold: 'On hold', f_approved: 'Approved', f_clear: 'Clear',
-    st_open: 'To clear', st_changed: 'Changed after OK', st_hold: 'On hold', st_approved: 'Approved', st_clear: 'Clear',
+    f_all: 'All', f_open: 'To clear', f_changed: 'Changed after OK', f_hold: 'On hold', f_approved: 'Approved', f_clear: 'Clear', f_separate: 'Kept apart (owner booking)',
+    st_open: 'To clear', st_changed: 'Changed after OK', st_hold: 'On hold', st_approved: 'Approved', st_clear: 'Clear', st_separate: 'Kept apart',
+    separate: 'Keep apart', d_separate: 'Keep apart – booked for an owner, no proper sale entry, no construction discount. Stays in this list, never gets a notice.',
     i_not_sold: 'Not sold in Plots', i_no_plot: 'Plot not in Plots', i_no_notice: 'Not in Notices', i_no_agr: 'Agreement discount not entered', i_no_pdf: 'No agreement PDF', i_disc_diff: 'Discount differs', i_stage_diff: 'Stage split differs', i_marla_diff: 'Marla differs', i_owner_diff: 'Owner differs', i_date_diff: 'Agreement date differs',
     owner: 'Owner (Notices / Plots / agreement)', agr: 'Agreement', notices: 'Notices', disc: 'Construction discount /M', date: 'Agreement date', issues: 'Differences', state: 'Status', decision: 'Remark · allowed by', pdf: 'PDF', edit: 'Agreement details', ok: 'OK', hold: 'Hold', reopen: 'Reopen',
     f_url: 'Agreement PDF link', f_date: 'Agreement date', f_buyer: 'Buyer in agreement', f_marla: 'Marla in agreement', f_disc: 'Construction discount /M in agreement (total)', f_disc_help: 'Leave empty if the agreement does not say. Write 0 if it says no construction discount.', f_stages: 'Stage split /M (5 numbers, e.g. 80000/40000/40000/40000/100000)', f_note: 'Note',
@@ -310,7 +311,7 @@ ur: {
     add_plot: 'پلاٹ', add_sold: 'تمام فروخت شدہ پلاٹ', import: 'پرانا ٹریکر امپورٹ', config: 'مراحل اور خط کی عبارت', stage: 'مرحلہ', deadline: 'آخری تاریخ', months_after: 'قبضہ {d} سے {m} ماہ', due_n: '{n} خط باقی',
     lost_total: 'ختم ہونے والی رعایت', search: 'پلاٹ نمبر یا مالک', selected: '{n} منتخب', make: 'خط بنائیں', mark: 'بھیجا / وصول', print: 'پرنٹ', labels: 'پتے کے لیبل', envelope: 'لفافہ', env_title: 'لفافوں پر پتہ پرنٹ کریں', env_size: 'لفافے کا سائز', env_custom: 'اپنا سائز', env_w: 'چوڑائی (ملی میٹر)', env_h: 'اونچائی (ملی میٹر)', env_x: 'پتہ بائیں سے (ملی میٹر)', env_y: 'پتہ اوپر سے (ملی میٹر)', env_bw: 'پتے کے خانے کی چوڑائی (ملی میٹر)', env_font: 'لکھائی کا سائز', env_save: 'سیٹنگ محفوظ کریں', env_print: '{n} لفافے پرنٹ کریں', env_test: 'ٹیسٹ پرنٹ (1)', env_help: 'پرنٹ ونڈو میں وہی کاغذ کا سائز چنیں جو لفافے کا ہے (یا Custom)، Margins: None، اور Headers and footers بند کریں۔ پہلے سادہ کاغذ پر ٹیسٹ پرنٹ کریں، پھر اوپر والے نمبروں سے پتے کی جگہ ٹھیک کریں۔', env_to: 'بخدمت', env_house: 'مکان / پلاٹ نمبر', env_phone: 'فون', mark_done: 'مرحلہ مکمل',
     tick_help: 'خط بنانے یا مارک کرنے کے لیے پلاٹ ٹک کریں۔', owner: 'مالک', disc_marla: 'رعایت فی مرلہ', disc_total: 'کل رعایت', status: 'حالت', letters: 'خطوط', empty: 'ابھی کوئی پلاٹ نہیں – “پرانا ٹریکر امپورٹ” یا “تمام فروخت شدہ پلاٹ” دبائیں۔',
-    st_recon: 'پہلے مطابقت', f_recon: 'پہلے مطابقت', st_done: 'مرحلہ مکمل', st_na: 'رعایت نہیں', st_lost: 'رعایت ختم', st_need_notice: 'نوٹس باقی', st_need_reminder: 'یاد دہانی باقی', st_need_termination: 'تاریخ گزر گئی – رعایت ختم کریں', st_waiting: 'تاریخ کا انتظار',
+    st_recon: 'پہلے مطابقت', f_recon: 'پہلے مطابقت', st_separate: 'الگ (مالک کی بکنگ)', f_separate: 'الگ', st_done: 'مرحلہ مکمل', st_na: 'رعایت نہیں', st_lost: 'رعایت ختم', st_need_notice: 'نوٹس باقی', st_need_reminder: 'یاد دہانی باقی', st_need_termination: 'تاریخ گزر گئی – رعایت ختم کریں', st_waiting: 'تاریخ کا انتظار',
     f_all: 'سب', f_due: 'خط باقی', f_need_notice: 'نوٹس باقی', f_need_reminder: 'یاد دہانی باقی', f_need_termination: 'رعایت ختم کرنا باقی', f_unsent: 'بنا مگر بھیجا نہیں', f_not_received: 'بھیجا، وصول نہیں', f_waiting: 'انتظار', f_lost: 'رعایت ختم', f_done: 'مکمل', f_na: 'رعایت نہیں',
     history: 'ہسٹری', hist_title: 'پلاٹ کی ہسٹری – تعمیراتی رعایت', hist_kept: 'باقی رعایت', hist_lost: 'ختم شدہ رعایت', hist_done_amt: 'حاصل شدہ رعایت', hist_none: 'ابھی کوئی خط نہیں', hist_print: 'ہسٹری پرنٹ کریں', hist_open: 'خط کھولیں', hist_printed: 'پرنٹ کی تاریخ', phone: 'فون', hist_stages: 'مراحل', address: 'پتہ', sale_block: 'تعمیراتی رعایت (نوٹسز کے لیے)', sale_help: 'ہر مرحلے کی فی مرلہ رعایت لکھیں۔ جس مرحلے کی رعایت نہیں، اسے خالی چھوڑ دیں۔ بعد میں نوٹسز میں بدل سکتے ہیں۔', sale_addr_help: 'خطوط بھیجنے کا پتہ', hist_sale: 'فروخت کی تفصیل', hist_disc: 'تعمیراتی رعایت', hist_buyer: 'خریدار', hist_via: 'کس کے ذریعے بکا', hist_by: 'کس نے درج کیا', hist_paid: 'ادائیگی کلیئر', hist_imported: 'پرانا ڈیٹا (امپورٹ)', hist_no_plot: 'یہ پلاٹ پلاٹس کی لسٹ میں نہیں، اس لیے فروخت کی تفصیل نہیں دکھائی جا سکتی۔', hist_agree: 'ایگریمنٹ کی تاریخ', hist_poss: 'قبضہ کی تاریخ', hist_done_on: 'مکمل ہونے کی تاریخ', hist_sent_on: 'بھیجنے کی تاریخ', hist_recv_on: 'وصولی کی تاریخ',
     k_notice: 'نوٹس', k_reminder: 'یاد دہانی', k_termination: 'رعایت ختم', kind: 'خط', letter_no: 'خط نمبر', letter_date: 'خط کی تاریخ', again: 'دوبارہ بنائیں چاہے یہ خط پہلے بن چکا ہو', for_n: '{n} پلاٹس کے لیے',
@@ -323,8 +324,9 @@ ur: {
     import_help: 'پرانی House Construction Tracker شیٹ کھولیں، سب خانے منتخب کریں (Ctrl+A)، کاپی کریں (Ctrl+C) اور یہاں پیسٹ کریں۔ پہلے سے موجود پلاٹ اپڈیٹ ہوں گے، خط دوبارہ نہیں بنیں گے۔', import_bad: 'پیسٹ میں “Plot No” والی سطر نہیں ملی۔', import_done: '{a} پلاٹ شامل، {u} اپڈیٹ، {l} خط آ گئے۔' },
   rc: { btn: 'مطابقت', title: 'مطابقت – سیل ایگریمنٹ اور نوٹسز', intro: 'ہر فروخت شدہ پلاٹ کو نوٹس سے پہلے اس کے ایگریمنٹ سے ملایا جاتا ہے۔ جس پلاٹ میں فرق ہو، وہ تب تک رکا رہتا ہے جب تک ایڈمن ریمارکس اور منظوری دینے والے کے نام کے ساتھ OK نہ کرے یا ہولڈ نہ کرے۔ بعد میں ڈیٹا بدلے تو پلاٹ پھر رک جاتا ہے۔',
     open_n: '{n} کلیئر کرنے ہیں', back: 'نوٹسز پر واپس', refresh: 'ریفریش', seed: 'ایگریمنٹ چیک لوڈ کریں (13 دسمبر)', seed_q: '13 دسمبر 2026 کو پڑھے گئے ایگریمنٹس کی تفصیل لوڈ کریں؟', seeded: '{n} پلاٹ لوڈ ہوئے', add_sold: 'نوٹسز میں رہ جانے والے فروخت شدہ پلاٹ شامل کریں',
-    f_all: 'سب', f_open: 'کلیئر کرنے ہیں', f_changed: 'OK کے بعد بدلا', f_hold: 'ہولڈ', f_approved: 'منظور', f_clear: 'کلیئر',
-    st_open: 'کلیئر کرنے ہیں', st_changed: 'OK کے بعد بدلا', st_hold: 'ہولڈ', st_approved: 'منظور', st_clear: 'کلیئر',
+    f_all: 'سب', f_open: 'کلیئر کرنے ہیں', f_changed: 'OK کے بعد بدلا', f_hold: 'ہولڈ', f_approved: 'منظور', f_clear: 'کلیئر', f_separate: 'الگ (مالک کی بکنگ)',
+    st_open: 'کلیئر کرنے ہیں', st_changed: 'OK کے بعد بدلا', st_hold: 'ہولڈ', st_approved: 'منظور', st_clear: 'کلیئر', st_separate: 'الگ',
+    separate: 'الگ کریں', d_separate: 'الگ – مالک کی طرف سے بک، سیل کی درست انٹری نہیں، تعمیراتی رعایت نہیں۔ اس فہرست میں نظر آتا رہے گا، نوٹس کبھی نہیں جائے گا۔',
     i_not_sold: 'پلاٹس میں فروخت شدہ نہیں', i_no_plot: 'پلاٹس میں نہیں', i_no_notice: 'نوٹسز میں نہیں', i_no_agr: 'ایگریمنٹ کی رعایت درج نہیں', i_no_pdf: 'ایگریمنٹ PDF نہیں', i_disc_diff: 'رعایت مختلف', i_stage_diff: 'مراحل کی تقسیم مختلف', i_marla_diff: 'مرلے مختلف', i_owner_diff: 'مالک مختلف', i_date_diff: 'ایگریمنٹ کی تاریخ مختلف',
     owner: 'مالک (نوٹسز / پلاٹس / ایگریمنٹ)', agr: 'ایگریمنٹ', notices: 'نوٹسز', disc: 'تعمیراتی رعایت فی مرلہ', date: 'ایگریمنٹ کی تاریخ', issues: 'فرق', state: 'اسٹیٹس', decision: 'ریمارکس · منظوری', pdf: 'PDF', edit: 'ایگریمنٹ کی تفصیل', ok: 'OK', hold: 'ہولڈ', reopen: 'دوبارہ کھولیں',
     d_title: '{n} پلاٹ کا فیصلہ', d_ok: 'OK – نوٹس جا سکتا ہے', d_hold: 'ہولڈ – اگلے حکم تک نوٹس نہیں', d_reopen: 'فیصلہ واپس لیں', authority: 'منظوری دینے والا', authority_ph: 'مثلاً ڈائریکٹر، MD', remark: 'ریمارکس', blocked: 'مطابقت نہیں، خط نہیں بنا: {list}', sale_help: 'ایگریمنٹ کا لنک اور اس کی رعایت مطابقت میں جاتی ہے؛ نوٹس تب شروع ہوں گے جب یہ نیچے کے مراحل کی رعایت سے ملے۔' },
@@ -2381,7 +2383,7 @@ VIEWS.roles = d => {
 
 // ===================================================================== construction discount notices
 const CN_KINDS = ['notice', 'reminder', 'termination'];
-const CN_COL = { recon: '#7c3aed', done: '#16a34a', na: '#94a3b8', lost: '#dc2626', need_notice: '#2563eb', need_reminder: '#d97706', need_termination: '#b91c1c', waiting: '#0f766e' };
+const CN_COL = { separate: '#64748b', recon: '#7c3aed', done: '#16a34a', na: '#94a3b8', lost: '#dc2626', need_notice: '#2563eb', need_reminder: '#d97706', need_termination: '#b91c1c', waiting: '#0f766e' };
 const CN_UR_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
 const cnUrDate = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${+d} ${CN_UR_MONTHS[+m - 1]} ${y}`; };
 const cnF = () => (S.cnf = S.cnf || { stage: 0, filter: 'all', q: '', sel: [] });
@@ -2397,7 +2399,8 @@ function cnState(r, s, d) {
   const ls = (r.notices || []).filter(n => String(n.stage) === String(s)).sort((a, b) => String(a.letter_date).localeCompare(String(b.letter_date)) || num(a.id) - num(b.id));
   const has = k => ls.some(n => n.kind === k), late = st.deadline && d.today > st.deadline;
   let state;
-  if (r['done_' + s]) state = 'done';
+  if (r.rc_state === 'separate') state = 'separate';   // kept apart in Reconciliation: owner booking, never a notice
+  else if (r['done_' + s]) state = 'done';
   else if (isTrue(r.excluded) || !disc) state = 'na';
   else if (r.rc_ok === false) state = 'recon';   // not reconciled with the sale agreement: no letter (user, 14 Dec 2026)
   else if (has('termination')) state = 'lost';
@@ -2442,7 +2445,7 @@ VIEWS.notices = d => {
       ${due ? `<div class="text-xs" style="color:#b45309">${t('cn.due_n', { n: due })}</div>` : ''}</button>`; }).join('')}</div>
   <div class="card mb-3 text-sm"><b>${t('cn.stage')} ${s}: ${esc(st.name)} · <span dir="rtl">${esc(st.name_ur)}</span></b> — ${t('cn.deadline')} <b class="num">${dmy(st.deadline)}</b> (${t('cn.months_after', { m: st.months, d: dmy(cfg.possession) })})
     ${lost ? ` · ${t('cn.lost_total')}: <b class="num">Rs ${fmt(lost)}</b>` : ''}</div>
-  ${chips(['all', 'due', 'recon', 'need_notice', 'need_reminder', 'need_termination', 'unsent', 'not_received', 'waiting', 'lost', 'done', 'na'].map(k => [k, t('cn.f_' + k), cnt(k), CN_COL[k]]), f.filter, 'cnFilter')}
+  ${chips(['all', 'due', 'recon', 'need_notice', 'need_reminder', 'need_termination', 'unsent', 'not_received', 'waiting', 'lost', 'done', 'na', 'separate'].map(k => [k, t('cn.f_' + k), cnt(k), CN_COL[k]]), f.filter, 'cnFilter')}
   <div class="flex flex-wrap gap-2 items-center mb-2 text-sm">
     <input class="inp" id="cn-q" placeholder="${t('cn.search')}" value="${esc(f.q)}" onchange="cnF().q=this.value;render()">
     ${sel.length ? `<span class="font-semibold">${t('cn.selected', { n: sel.length })}</span>
@@ -2468,19 +2471,19 @@ VIEWS.notices = d => {
 };
 
 // ===================================================================== reconciliation: sale agreement vs Notices (user, 14 Dec 2026)
-const RC_COL = { open: '#dc2626', changed: '#ea580c', hold: '#7c3aed', approved: '#0f766e', clear: '#16a34a' };
+const RC_COL = { open: '#dc2626', changed: '#ea580c', hold: '#7c3aed', approved: '#0f766e', clear: '#16a34a', separate: '#64748b' };
 const rcF = () => (S.rcf = S.rcf || { filter: 'open', q: '', sel: [] });
 const rcChip = s => `<span class="chip" style="background:${RC_COL[s]}1a;color:${RC_COL[s]};border:1px solid ${RC_COL[s]}55">${t('rc.st_' + s)}</span>`;
 function rcButton(d) {
-  const n = (d.recon || []).filter(x => !x.ok).length;
+  const n = (d.recon || []).filter(x => !x.ok && x.state !== 'separate').length;
   return `<button class="inp" style="${n ? 'border-color:#dc2626;color:#b91c1c' : ''}" onclick="cnF().mode='recon';render()">🧾 ${t('rc.btn')}${n ? ` · ${t('rc.open_n', { n })}` : ''}</button>`;
 }
 function rcView(d) {
   const f = rcF(), all = d.recon || [], q = f.q.trim().toLowerCase(), admin = can('admin');
   const pass = x => (!q || x.plot_no.includes(q) || [x.owner, x.customer, x.agr_buyer].join(' ').toLowerCase().includes(q))
-    && (f.filter === 'all' || (f.filter === 'open' ? !x.ok && x.state !== 'hold' : x.state === f.filter));
+    && (f.filter === 'all' || (f.filter === 'open' ? !x.ok && x.state !== 'hold' && x.state !== 'separate' : x.state === f.filter));
   const rows = all.filter(pass), sel = f.sel.filter(no => rows.some(x => x.plot_no === no));
-  const cnt = k => all.filter(x => k === 'all' ? true : k === 'open' ? !x.ok && x.state !== 'hold' : x.state === k).length;
+  const cnt = k => all.filter(x => k === 'all' ? true : k === 'open' ? !x.ok && x.state !== 'hold' && x.state !== 'separate' : x.state === k).length;
   const missing = all.filter(x => x.issues.includes('no_notice')).length, noAgr = !all.some(x => x.rec_id && x.agr_disc !== '');
   const money = v => v === '' || v === undefined ? '<span class="text-slate-400">—</span>' : fmt(v);
   const two = (a, b, diff) => `<div class="${diff ? 'text-red-600 font-semibold' : ''}">${a}</div><div class="text-xs ${diff ? 'text-red-600' : 'text-slate-500'}">${b}</div>`;
@@ -2491,12 +2494,13 @@ function rcView(d) {
       ${missing ? `<button class="inp" onclick="cnAddSold()">＋ ${t('rc.add_sold')} (${missing})</button>` : ''}
       ${admin && noAgr ? `<button class="btn bg-p" onclick="rcSeed()">⬇ ${t('rc.seed')}</button>` : ''}</div></div>
   <p class="text-sm text-slate-500 mb-3" style="max-width:90ch">${t('rc.intro')}</p>
-  ${chips(['open', 'changed', 'hold', 'approved', 'clear', 'all'].map(k => [k, t('rc.f_' + k), cnt(k), k === 'all' ? '' : RC_COL[k]]), f.filter, 'rcFilter')}
+  ${chips(['open', 'changed', 'hold', 'separate', 'approved', 'clear', 'all'].map(k => [k, t('rc.f_' + k), cnt(k), k === 'all' ? '' : RC_COL[k]]), f.filter, 'rcFilter')}
   <div class="flex flex-wrap gap-2 items-center mb-2 text-sm">
     <input class="inp" placeholder="${t('cn.search')}" value="${esc(f.q)}" onchange="rcF().q=this.value;render()">
     ${sel.length && admin ? `<span class="font-semibold">${t('cn.selected', { n: sel.length })}</span>
       <button class="btn bg-p" onclick="rcDecideBox('ok')">✔ ${t('rc.ok')}</button>
       <button class="inp" onclick="rcDecideBox('hold')">⏸ ${t('rc.hold')}</button>
+      <button class="inp" onclick="rcDecideBox('separate')">⊘ ${t('rc.separate')}</button>
       <button class="inp" onclick="rcDecideBox('')">↺ ${t('rc.reopen')}</button>
       <button class="inp" onclick="rcF().sel=[];render()">✕</button>` : admin ? `<span class="text-slate-500">${t('rc.tick_help')}</span>` : ''}</div>
   <div class="card p-0 scroll-table mb-6"><table class="t text-sm"><tr>
@@ -2542,7 +2546,7 @@ async function rcSave(ev, no) {
 function rcDecideBox(status) {
   const nos = rcF().sel;
   modal(t('rc.d_title', { n: nos.length }), `<form class="space-y-2 text-sm" onsubmit="return rcDecide(event)">
-    <div class="font-semibold">${status === 'ok' ? '✔ ' + t('rc.d_ok') : status === 'hold' ? '⏸ ' + t('rc.d_hold') : '↺ ' + t('rc.d_reopen')}</div>
+    <div class="font-semibold">${status === 'ok' ? '✔ ' + t('rc.d_ok') : status === 'hold' ? '⏸ ' + t('rc.d_hold') : status === 'separate' ? '⊘ ' + t('rc.d_separate') : '↺ ' + t('rc.d_reopen')}</div>
     <div class="num text-slate-600">${esc(nos.join(', '))}</div><input type="hidden" name="status" value="${status}">
     ${status ? `<label class="block">${t('rc.authority')}<input name="authority" class="inp w-full" list="rc-auth" placeholder="${t('rc.authority_ph')}" required>
       <datalist id="rc-auth"><option value="Director"><option value="MD"><option value="Admin"></datalist></label>` : ''}

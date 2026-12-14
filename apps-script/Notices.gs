@@ -228,7 +228,7 @@ var Notices = (function () {
   /** Take a plot off the Notices list (admin), only when it is not sold in Plots, e.g. a sale that was returned (user, 14 Dec 2026).
    *  Its letters and its reconciliation row go too; the audit log keeps a full copy. */
   function removePlot(u, p) {
-    var r = Db.get('ConstructionDiscounts', p.id), pl = plotOf(r);
+    var r = Db.get('ConstructionDiscounts', p.id), pl = Db.where('Plots', 'project_id', String(r.project_id)).filter(function (x) { return x.plot_no === r.plot_no; })[0];
     if (!str(p.reason)) fail('err.required', { field: 'remark' });
     if (pl && pl.sale_status !== 'available') fail('err.cn_sold');
     var letters = Db.where('Notices', 'cd_id', r.id), recs = Db.where('Reconcile', 'project_id', String(r.project_id)).filter(function (x) { return x.plot_no === r.plot_no; });

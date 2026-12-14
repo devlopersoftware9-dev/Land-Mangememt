@@ -870,8 +870,13 @@ function render() {
   if (!S.token) { app.innerHTML = viewLogin(); return; }
   if (!S.data) return;
   const be = document.getElementById('boot-error'); if (be) be.remove();
+  // same screen re-drawn (e.g. a tick): keep the page and the table where they were scrolled (user, 14 Dec 2026)
+  const hash = typeof location !== 'undefined' ? location.hash : '', same = S._lastView === S.view && S._lastHash === hash, keepY = same ? window.scrollY : 0;
+  const keepT = same ? [...app.querySelectorAll('.scroll-table')].map(e => [e.scrollTop, e.scrollLeft]) : [];
   app.innerHTML = (VIEWS[S.view] || (() => ''))(S.data);
+  S._lastView = S.view; S._lastHash = hash;
   afterRender();
+  if (same) { app.querySelectorAll('.scroll-table').forEach((e, i) => { if (keepT[i]) { e.scrollTop = keepT[i][0]; e.scrollLeft = keepT[i][1]; } }); if (keepY) window.scrollTo(0, keepY); }
 }
 
 // ===================================================================== actions

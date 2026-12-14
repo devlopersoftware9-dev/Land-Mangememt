@@ -2551,7 +2551,7 @@ function mrCsv() {
     return [r.plot_no, r.owner_name, dmy(r.agreement_date), r.marla].concat(stg.map(x => num(r['disc_' + x.no])),
       k.map(arr => arr.map(n => { const x = mrLetterTxt(n, true); return x.head + ' – ' + x.st + (x.scan ? ' ' + x.scan : ''); }).join(' | ')),
       f.stage ? [t('cn.st_' + cnState(r, f.stage, d).state)] : [], [mrRemarks(r, byNo[String(r.plot_no)] || {}).join(' | ')]); });
-  const csv = '﻿' + [head].concat(lines).map(l => l.map(q).join(',')).join('\r\n');
+  const csv = '\ufeff' + [head].concat(lines).map(l => l.map(q).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'master-report' + (f.stage ? '-stage-' + f.stage : '') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }

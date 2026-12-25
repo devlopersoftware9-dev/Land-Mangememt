@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">لوڈ ہو رہا ہے…</string>
+    <string name="offline">ایپ نہیں کھل سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="print">پرنٹ</string>
+    <string name="close">بند کریں</string>
+    <string name="open">کھولیں</string>
+    <string name="saved">ڈاؤن لوڈز میں محفوظ ہو گئی: %1$s</string>
+    <string name="save_failed">فائل محفوظ نہیں ہو سکی۔</string>
+    <string name="no_app">اس فون میں اسے کھولنے والی ایپ نہیں ہے۔</string>
+    <string name="back_again">بند کرنے کے لیے دوبارہ بیک دبائیں</string>
+</resources>

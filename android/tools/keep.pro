@@ -1,0 +1,4 @@
+-keep class com.royalcity.landmanagement.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-dontobfuscate
+-dontwarn **

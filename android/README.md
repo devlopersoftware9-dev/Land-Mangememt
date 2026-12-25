@@ -12,4 +12,6 @@ when the web app's `/exec` address changes (`app_url` in `res/values/strings.xml
 `VERSION` goes up by one for each APK given out. The signing key is **not** in this repository. Every
 update must be signed with the same key, or phones refuse to install it over the old one.
 
+`release/royal-city.apk` is the last APK given to users.
+
 Tests: `node test/bridge.test.js` (needs Playwright), and `test/MainActivityTest.java` with Robolectric 4.16.
